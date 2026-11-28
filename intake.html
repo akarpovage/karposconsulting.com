@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karpos Business Intake | Karpos Consulting</title>
+<meta name="description" content="Karpos Consulting client form.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F0E8"><meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='.36'%3E%3Cstop offset='0' stop-color='%23E8504A'/%3E%3Cstop offset='1' stop-color='%23FFA36C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='url(%23g)'/%3E%3Ctext x='24' y='47' font-family='Georgia,serif' font-size='40' fill='%232A2C31' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='47' cy='41' r='7' fill='%232A2C31'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap">
+
+<!-- ANALYTICS: paste your GA4 Measurement ID and HubSpot portal ID below. Nothing loads until both placeholders are replaced. -->
+<script>
+(function(){
+  var GA_ID="G-XXXXXXXXXX", HUBSPOT_ID="247909900";
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  function load(src,id){var s=document.createElement("script");s.async=true;s.src=src;if(id)s.id=id;document.head.appendChild(s);}
+  if(GA_ID.indexOf("X")===-1){load("https://www.googletagmanager.com/gtag/js?id="+GA_ID);gtag("js",new Date());gtag("config",GA_ID);}
+  if(HUBSPOT_ID!=="00000000"){load("https://js.hs-scripts.com/"+HUBSPOT_ID+".js","hs-script-loader");}
+  // kTrack(name, params): one place for every conversion event
+  window.kTrack=function(name,params){try{gtag("event",name,params||{});}catch(e){}};
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-track]");
+    if(a)kTrack(a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",label:(a.textContent||"").trim().slice(0,60),page:location.pathname});
+  });
+})();
+</script>
+<style>
+footer.site .wrap.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-block:44px 12px;font-size:15px}
+footer.site .fc{display:flex;flex-direction:column;gap:8px}
+footer.site .fc b{color:#F4F4F5;font-weight:500}
+footer.site .fc a{text-decoration:none}
+footer.site .fc a:hover{text-decoration:underline}
+footer.site .fcopy{padding-bottom:28px;opacity:.8}
+@media (max-width:800px){footer.site .wrap.fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:500px){footer.site .wrap.fcols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: one calm column, a step rail on top, one section per screen; the services they pick decide which sections appear */
+:root{
+  --ground:#FAF6F0; --card:#FFFFFF; --field:#FFFFFF; --ink:#2A2C31; --muted:#4A4D54; --slate:#8C9BAF; --line:#DDDFE3;
+  --accent-text:#B23A2E; --sand:#F6F0E8; --focus:#E8504A; color-scheme:light;
+  --sunset:linear-gradient(110deg,#E8504A 0%,#FFA36C 100%);
+  --display:"Marcellus",Georgia,"Times New Roman",serif;
+  --label:"Josefin Sans","Futura","Century Gothic",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:26px;margin:0}
+.bar{height:6px;background:var(--sunset)}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:36px 80px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.1}
+h2{font-size:28px;line-height:34px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:21px}
+.mark{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+.word{font-family:var(--display);font-size:28px;display:flex;align-items:flex-end;gap:1px;line-height:1}
+.word svg{width:17px;height:22px;color:var(--ink);margin-bottom:2px}
+.tag{font-family:var(--label);font-weight:600;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;background:var(--ink);color:var(--ground);padding:4px 8px 2px;border-radius:4px}
+.preview{background:var(--sand);border-radius:6px;padding:10px 14px;font-size:14px;line-height:21px;margin-bottom:28px}
+.intro{display:grid;gap:14px;margin-bottom:28px}
+
+.rail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.rail span{font-size:13px;line-height:18px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.rail span.on{border-color:var(--ink);color:var(--ink);font-weight:500}
+.rail span.done{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;gap:22px}
+.eyebrow{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-text)}
+.q{display:grid;gap:8px;min-width:0}
+.q > label,.q > .qlab{font-weight:500;font-size:16px;line-height:23px}
+.q .help{font-size:13.5px;line-height:20px;color:var(--muted)}
+.req{color:var(--accent-text)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid #CFD3D9;border-radius:6px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,.opt input:focus-visible+span{outline:2px solid var(--focus);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;font-size:15px;line-height:22px;background:var(--field)}
+.opt input{margin-top:4px;accent-color:#E8504A}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt b{font-weight:500;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+button{font:inherit;font-size:15px;font-weight:500;border-radius:6px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink)}
+.primary{background:var(--ink);color:var(--ground)}
+.ghost{background:transparent;color:var(--ink)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.err{color:var(--accent-text);font-size:14px}
+.opt-tag{color:var(--muted);font-weight:400;font-size:14px}
+.q.bad input:not([type=checkbox]),.q.bad select,.q.bad textarea,.q.bad .opts{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.q.bad .bad-msg{color:var(--accent-text);font-size:14px}
+.steptxt{margin:-12px 0 20px}
+.trust{font-size:14px;line-height:21px;color:var(--muted)}
+.result{display:grid;gap:14px}
+.summary{display:grid;gap:16px}
+.heard{background:var(--sand);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.heard dt{font-size:12.5px;line-height:18px;color:var(--accent-text);font-weight:500}
+.heard dd{margin:0 0 4px}
+.next ol{margin:0;padding-left:20px;display:grid;gap:6px}
+details summary{cursor:pointer}
+.prefilled{background:var(--sand);border-radius:6px;padding:8px 12px;font-size:14px;line-height:21px}
+.result pre{background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:14px;font-size:13px;line-height:19px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.q.fu{border-left:3px solid #FFA36C;padding-left:14px;animation:fu .25s ease-out}
+.q.fu .fu-tag{font-family:var(--label);font-weight:600;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-text)}
+@keyframes fu{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.q.fu{animation:none}}
+.foot{margin-top:40px;font-size:13px;color:var(--muted)}
+@media (max-width:600px){.opts,.two{grid-template-columns:minmax(0,1fr)}.panel{padding:20px}}
+</style>
+
+<div class="bar"></div>
+<div class="wrap">
+  <div class="mark" aria-label="Karpos Consulting">
+    <span class="word">Karpos<svg viewBox="0 0 22 28" aria-hidden="true"><defs><linearGradient id="kf" x1="0" y1="0" x2="1" y2="0.36"><stop offset="0" stop-color="#E8504A"/><stop offset="1" stop-color="#FFA36C"/></linearGradient></defs><circle cx="10" cy="19.5" r="8.5" fill="url(#kf)"/><path d="M10.6 11.4 C13 7.6 17.2 7 19.8 8.6 C18 12 14 13.8 10.6 11.4 Z" fill="currentColor"/></svg></span>
+    <span class="tag">Consulting</span>
+  </div>
+
+  <p class="preview"><b>Preview.</b> This is the design and question flow. Submitting shows what would be saved to HubSpot; nothing is sent yet.</p>
+
+  <div class="intro">
+    <h1 id="hello">Let's figure out what to fix first</h1>
+    <p class="muted">You're booked. This short form helps me show up to our call with ideas for your business. It takes about 8 minutes. Pick what you want help with, and you'll only see questions about what you pick.</p>
+    <p class="trust">Free, no obligation. Only Alex sees your answers. I use AI tools to help organize them into your plan, and nothing is ever sold or shared.</p>
+  </div>
+
+  <div class="rail" id="rail" aria-label="Progress"></div>
+  <p class="small muted steptxt" id="steptxt" aria-live="polite"></p>
+
+  <form id="intake" novalidate>
+    <div class="panel" id="panel"></div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="nav">
+      <button type="button" class="ghost" id="back">Back</button>
+      <button type="button" class="primary" id="next">Next</button>
+    </div>
+  </form>
+
+  <div class="panel result" id="done" hidden>
+    <span class="eyebrow">Thank you</span>
+    <h2 id="doneTitle">Got it. Your plan is next.</h2>
+    <div id="summary" class="summary"></div>
+    <details class="small muted"><summary>Preview only: what gets saved to HubSpot</summary><pre id="out"></pre></details>
+    <button type="button" class="ghost" id="restart">Start over</button>
+  </div>
+
+  <p class="foot">Karpos Consulting · Business systems, built with you. · Don't include bank account numbers, card numbers or Social Security numbers anywhere in this form.</p>
+</div>
+
+<script>
+// Question format: [id, label, type, required, options, help, showIf]
+// showIf: {f:"field", in:[...]} | {f, not:[...]} (answered, and not one of these) | {f, has:[...]} (checkbox includes any) | {f, empty:true}; an array means all must match
+const o=a=>a.map(x=>({v:x,t:x}));
+const AREAS=[
+ {v:"smb",t:"Start or set up my business right",d:"Start Strong Playbook"},
+ {v:"br",t:"Plan and launch a new product, service or program",d:"Build Right"},
+ {v:"pm",t:"Get organized so things stop slipping",d:"Run Smoother"},
+ {v:"fa",t:"Capture leads and follow up automatically",d:"Grow Smarter"},
+ {v:"mp",t:"Take card payments, or pay less to take them",d:"Grow Smarter"},
+ {v:"unsure",t:"Not sure yet",d:"We'll figure it out together"}
+];
+const PM_APPS=["Asana","Monday.com","Trello","ClickUp","Jobber / ServiceTitan / similar"];
+const S={
+ about:{name:"About you",eyebrow:"Almost done",title:"A little about you and your business",q:[
+  ["two",[["firstname","First name","text",1],["lastname","Last name","text",1]]],
+  ["two",[["email","Email","email",1],["phone","Phone","tel",0,null,"Any format."]]],
+  ["company","Business name (or working name)","text",0],
+  ["website","Website or social link","url",0],
+  ["industry","What does your business do?","select",1,["Trades / construction","Home services","Retail","Food and hospitality","Professional services","Health and wellness","Creator / online business","Nonprofit or church","Other"]],
+  ["industry_other","Tell me what you do in a sentence","text",1,null,null,{f:"industry",in:["Other"]}],
+  ["two",[["years_in_business","Years in business","select",0,["Not started yet","Under 1","1 to 3","3 to 10","10+"]],["team_size","People on the team (including you)","select",1,["Just me","2 to 5","6 to 15","16 to 50","50+"]]]],
+  ["annual_revenue_range","Annual revenue","select",1,["Not started yet","Under $100K","$100K to $250K","$250K to $500K","$500K to $1M","$1M to $2M","$2M+","Prefer not to say"],"A range is fine. It is only used to size the plan to your business."],
+  ["city_state","City and state","text",0]
+ ]},
+ goals:{name:"Goals",eyebrow:"Where you are and where you want to be",title:"In your own words",q:[
+  ["biggest_bottleneck","What's frustrating you most in the business right now?","textarea",1,null,"A sentence or two is plenty. This is the problem the plan starts with."],
+  ["top_goals","If that got fixed, what would the next 12 months look like?","textarea",1,null,"Two or three goals is perfect."],
+  ["why_now","Why now? What made you book this call?","textarea",1,null,"A busy season coming, a new hire, a deadline, or you're just tired of it. Honestly, this is the most useful answer on the form."],
+  ["tried_before","What have you already tried?","textarea",0],
+  ["two",[["start_timing","When do you want to start?","select",1,["This month","Next 1 to 3 months","3 to 6 months","Just exploring"]],["investment_range","Investment range you're considering","select",1,["Under $1,500","$1,500 to $3,000","$3,000 to $6,000","$6,000 to $10,000","$10,000+","Not sure"],"So I only suggest options that fit. You can also pick just the pieces you need, and do-it-yourself kits start at $27."]]],
+  ["exploring_trigger","What would need to be true for this to be a yes?","textarea",0,null,null,{f:"start_timing",in:["Just exploring"]}],
+  ["decision_style","How do you usually decide on an investment like this?","select",1,["Compare a few options","Need to see the return first","Once I trust the person","Need my spouse or partner on board","Other"],null,{f:"investment_range",in:["Not sure"]}],
+  ["decision_makers","Who else is part of this decision?","text",0]
+ ]},
+ numbers:{name:"Your numbers",eyebrow:"Rough is fine",title:"A few quick numbers",q:[
+  ["two",[["admin_hours","Hours a week on admin","select",1,["Under 5","5 to 10","10 to 20","20+","Not sure"],"Email, scheduling, quotes, invoices, chasing people."],["hour_value","What an hour of your time is worth","select",1,["Under $50","$50 to $100","$100 to $200","$200+","Not sure"],"What you charge, or what you'd pay someone to do the work."]]],
+  ["two",[["leads_per_month","New inquiries or leads per month","select",1,["Under 10","10 to 30","30 to 100","100+","Don't know","Not open yet"]],["leads_no_followup","Out of 10 quotes, how many never get a follow-up?","select",0,["None","1 to 2","3 to 5","More than half","Don't know"]]]],
+  ["avg_job_value","Average job or sale value","select",0,["Under $250","$250 to $1K","$1K to $5K","$5K to $20K","$20K+","Not open yet"]]
+ ]},
+ areas:{name:"What you need",eyebrow:"Start here",title:"What do you want help with?",q:[
+  ["services_interest","Pick everything that applies. You'll only get questions about what you pick.","checks",1,AREAS]
+ ]},
+ triage:{name:"Quick check",eyebrow:"Not sure? Easy.",title:"Which of these sound like you?",q:[
+  ["tri_pm","Jobs, tasks or my team's work fall through the cracks","select",1,["Yes","Somewhat","No"]],
+  ["tri_fa","Leads come in but follow-up is slow or inconsistent","select",1,["Yes","Somewhat","No"]],
+  ["tri_smb","My business isn't fully set up (LLC, bank, books, contracts)","select",1,["Yes","Somewhat","No"]],
+  ["tri_mp","I take cards and think I'm paying too much","select",1,["Yes","Somewhat","No"]],
+  ["tri_br","I have an idea for a new product or service but no clear plan to build it","select",1,["Yes","Somewhat","No"]]
+ ]},
+ pm:{name:"Getting organized",eyebrow:"Run Smoother",title:"How work gets done today",q:[
+  ["pm_current_tools","How do you track jobs and tasks now?","checks",1,o(["Paper or whiteboard","Spreadsheets","Texts and email",...PM_APPS,"Nothing consistent"])],
+  ["pm_tool_review","What works about your current app, and what doesn't?","textarea",0,null,null,{f:"pm_current_tools",has:PM_APPS}],
+  ["pm_tool_keep","Do you want to keep using it?","select",1,["Yes, make it work better","Open to switching","I want to switch"],null,{f:"pm_current_tools",has:PM_APPS}],
+  ["pm_slip_story","Think of the last thing that slipped. What happened?","textarea",0,null,"A missed callback, a late order, a double-booked crew. One example helps a lot.",{f:"pm_current_tools",has:["Paper or whiteboard","Texts and email","Nothing consistent"]}],
+  ["pm_team_assign","How does your team get their assignments?","select",1,["Group text","In person / at the shop","Email","An app","It varies"],null,{f:"team_size",not:["Just me"]}],
+  ["pm_active_projects","Jobs or projects running at once","select",1,["1 to 3","4 to 10","11 to 25","25+"]],
+  ["pm_admin_tasks","Which admin eats the most time?","checks",1,o(["Scheduling","Quotes and estimates","Invoicing and collections","Follow-up calls and texts","Ordering materials","Payroll and timesheets","Email"]),null,{f:"admin_hours",in:["10 to 20","20+"]}],
+  ["pm_dropped_balls","Where do things fall through the cracks?","textarea",0],
+  ["pm_best_hours","When in the day do you do your best work?","select",0,["Early morning","Late morning","Afternoon","Evening","It changes"]],
+  ["pm_energy_drain","What usually drains your energy during the week?","text",0,null,null,{f:"pm_best_hours",in:["It changes"]}]
+ ]},
+ fa:{name:"Leads",eyebrow:"Grow Smarter",title:"How customers find you and what happens next",q:[
+  ["fa_lead_sources","Where do your leads come from?","checks",1,o(["Referrals","Google","Facebook / Instagram","Website form","Phone calls","Walk-ins","Ads","Marketplaces (Angi, Thumbtack, etc.)"])],
+  ["two",[["fa_ad_spend","Monthly ad spend","select",1,["Under $500","$500 to $2K","$2K to $5K","$5K+"]],["fa_ad_platforms","Which platforms?","text",0]],{f:"fa_lead_sources",has:["Ads"]}],
+  ["fa_marketplace_cost","About what do you pay marketplaces per lead or per month?","text",0,null,null,{f:"fa_lead_sources",has:["Marketplaces (Angi, Thumbtack, etc.)"]}],
+  ["fa_referral_system","Do you ask for referrals?","select",0,["No","Sometimes, by hand","Yes, I have a system"],null,{f:"fa_lead_sources",has:["Referrals"]}],
+  ["fa_response_time","How fast do you usually reply to a new lead?","select",1,["Under 1 hour","Same day","1 to 2 days","Longer","Depends"]],
+  ["fa_close_rate","Out of 10 leads, about how many become customers?","select",0,["0 to 1","2 to 3","4 to 5","6+","Don't know"],null,{f:"leads_per_month",not:["Don't know","Not open yet"]}],
+  ["fa_reply_blocker","Who answers new leads, and what slows the reply down?","textarea",0,null,null,{f:"fa_response_time",in:["1 to 2 days","Longer","Depends"]}],
+  ["fa_crm","Where do you keep customer info?","select",1,["Nowhere consistent","Spreadsheet","Phone contacts","HubSpot","Other customer system"]],
+  ["fa_hubspot_tier","Which HubSpot plan are you on?","select",0,["Free","Starter","Professional","Don't know"],null,{f:"fa_crm",in:["HubSpot"]}],
+  ["fa_crm_other","Which system do you use, and do you like it?","text",1,null,null,{f:"fa_crm",in:["Other customer system"]}],
+  ["fa_past_customers","About how many past customers do you have?","select",0,["Under 50","50 to 250","250 to 1,000","1,000+","Don't know"],"Past customers are often the fastest win: a simple follow-up email to them.",{f:"fa_crm",in:["Nowhere consistent","Spreadsheet","Phone contacts"]}],
+  ["fa_website_platform","What is your website built on?","select",0,["No website","Wix","Squarespace","WordPress","GoDaddy","Shopify","Custom","Don't know"]],
+  ["fa_domain_owned","Do you own a domain name (yourbusiness.com)?","select",0,["Yes","No","Not sure"],null,{f:"fa_website_platform",in:["No website"]}],
+  ["fa_site_form","Where do website form submissions go?","select",0,["No form on the site","My email","A CRM","Don't know"],null,{f:"fa_website_platform",not:["No website"]}],
+  ["fa_have","What do you already have that works?","checks",0,o(["Website or landing page","Contact or intake form","Customer list or CRM","Automatic follow-up emails or texts","Review requests","Online booking","None of these yet"]),"I'll only quote the pieces you actually need."],
+  ["fa_copy_help","Do you want help with the words (website, emails, ads)?","select",0,["Yes, write it for me","Help me polish what I have","No, I've got it"]],
+  ["fa_wish_automation","If one thing happened automatically, what would it be?","textarea",0]
+ ]},
+ br:{name:"New product",eyebrow:"Build Right",title:"What you want to build",q:[
+  ["br_idea","What do you want to build or launch?","textarea",1,null,"A new service, app, course, program or product. A few sentences is plenty."],
+  ["br_who","Who is it for, and what problem does it solve for them?","textarea",1],
+  ["br_stage","Where is it today?","select",1,["Just an idea","Notes or sketches","Started building","Launched, needs a real plan"]],
+  ["two",[["br_builder","Who will build it?","select",1,["Just me","My team","A contractor or agency","Not sure yet"]],["br_launch","Target launch date","text",0]]],
+  ["br_budget","Rough budget to build it","select",0,["Under $5K","$5K to $25K","$25K to $100K","$100K+","Not sure"]],
+  ["br_tools","Where do you track work today?","checks",0,o(["Nothing yet","Spreadsheets",...PM_APPS])],
+  ["br_win","What would make this launch a win?","textarea",0]
+ ]},
+ smb:{name:"Starting up",eyebrow:"Getting set up",title:"Where you are in getting set up",q:[
+  ["smb_stage","Where are you today?","select",1,["Just an idea","Side hustle, no LLC yet","Operating without an LLC","LLC formed, setup unfinished"]],
+  ["smb_validated","Has anyone paid you for this yet?","select",1,["Not yet","A few people","Yes, regularly"],null,{f:"smb_stage",in:["Just an idea"]}],
+  ["two",[["smb_revenue_12mo","About what it made in the last 12 months","select",0,["Under $10K","$10K to $50K","$50K to $100K","$100K+"]],["smb_mixed_money","Business and personal money mixed?","select",1,["Yes","Somewhat","No, they're separate"]]],{f:"smb_stage",in:["Side hustle, no LLC yet","Operating without an LLC"]}],
+  ["two",[["smb_formed_when","State and month it was formed","text",1],["smb_formed_by","Who filed it?","select",0,["I did, on the state site","An online service","An attorney or CPA"]]],{f:"smb_stage",in:["LLC formed, setup unfinished"]}],
+  ["two",[["smb_state","State you'll operate in","text",1],["smb_name_chosen","Have a business name?","select",1,["Yes, checked it's available","Yes, not checked","Still deciding"]]]],
+  ["smb_business_name","What's the name?","text",1,null,null,{f:"smb_name_chosen",in:["Yes, checked it's available","Yes, not checked"]}],
+  ["smb_done","What's already done?","checks",0,o(["LLC filed","Operating Agreement","EIN","Business bank account","Business credit card","Bookkeeping","Insurance","Domain and email","Contracts"])],
+  ["smb_co_owners","Will anyone else own part of it?","select",1,["Just me","Spouse","Business partner","Not sure"]],
+  ["two",[["smb_split","Expected ownership split","select",1,["50 / 50","Majority me","Not decided"]],["smb_partner_role","What will each person do?","text",0]],{f:"smb_co_owners",in:["Spouse","Business partner"]}],
+  ["smb_offer","What will you sell, and roughly at what price?","textarea",0],
+  ["smb_launch_date","When do you want to open?","text",0]
+ ]},
+ mp:{name:"Payments",eyebrow:"Grow Smarter",title:"How you get paid",q:[
+  ["mp_processor","Who processes your cards now?","select",1,["Not taking cards yet","Square","Stripe","Clover","PayPal","Bank processor","Other","Don't know"]],
+  ["mp_processor_other","Which processor?","text",1,null,null,{f:"mp_processor",in:["Other"]}],
+  ["mp_start_when","When do you want to start taking cards?","select",1,["Right away","In 1 to 3 months","Later this year"],null,{f:"mp_processor",in:["Not taking cards yet"]}],
+  ["mp_rate_type","Do you know how you're charged?","select",0,["Same flat rate on every sale","Rates change by card type","Don't know"],null,{f:"mp_processor",in:["Square","Stripe","PayPal"]}],
+  ["two",[["mp_contract","Are you under a contract?","select",1,["Yes, with a cancellation fee","Yes, no fee that I know of","Month to month","Don't know"]],["mp_equipment","Is your card terminal owned or leased?","select",0,["Owned","Leased","No terminal","Don't know"]]],{f:"mp_processor",in:["Clover","Bank processor","Other","Don't know"]}],
+  ["mp_contract_end","About when does the contract end?","text",0,null,"A rough month and year is fine. It decides the best time to switch.",{f:"mp_contract",in:["Yes, with a cancellation fee"]}],
+  ["two",[["mp_monthly_volume","Monthly card sales (or expected)","select",1,["Under $5K","$5K to $20K","$20K to $50K","$50K to $150K","$150K+"]],["mp_avg_ticket","Average sale","select",0,["Under $25","$25 to $100","$100 to $500","$500 to $2K","$2K+"]]]],
+  ["mp_monthly_fees","About what you pay in fees each month","select",0,["Don't know","Under $200","$200 to $500","$500 to $1,500","$1,500+"],null,{f:"mp_processor",not:["Not taking cards yet"]}],
+  ["mp_channels","How do customers pay (or how will they)?","checks",1,o(["In person (tap or swipe)","Online checkout","Invoices","Over the phone (keyed in)","Recurring / subscriptions"])],
+  ["mp_online_platform","What runs your online checkout?","text",0,null,"Shopify, WooCommerce, a booking app, a payment link...",{f:"mp_channels",has:["Online checkout"]}],
+  ["mp_recurring_count","How many active subscriptions or memberships?","text",0,null,null,{f:"mp_channels",has:["Recurring / subscriptions"]}],
+  ["mp_statement_ok","Can you share last month's card processing statement?","select",0,["Yes, I'll email it","Yes, but I need help finding it","No"],"Black out full account numbers first. The statement is how I find the savings.",{f:"mp_processor",not:["Not taking cards yet"]}]
+ ]},
+ wrap:{name:"Finish",eyebrow:"Last step",title:"Anything else?",q:[
+  ["heard_about","How did you hear about Karpos Consulting?","select",0,["Instagram","Facebook","LinkedIn","Referral","Google","Weekly email","Other"]],
+  ["referred_by","Who referred you? I'd like to thank them.","text",0,null,null,{f:"heard_about",in:["Referral"]}],
+  ["heard_about_other","Where did you hear about us?","text",0,null,null,{f:"heard_about",in:["Other"]}],
+  ["anything_else","Anything else I should know before we talk?","textarea",0],
+  ["two",[["preferred_contact","Best way to reach you","select",1,["Email","Text","Phone call"]],["best_time","Best time","select",0,["Mornings","Afternoons","Evenings"]]]],
+  ["phone_confirm","Best number to reach you","tel",1,null,"You picked text or a call, and the phone field was left blank.",[{f:"preferred_contact",in:["Text","Phone call"]},{f:"phone",empty:true}]],
+  ["consent","Contact permission","checks",1,[{v:"yes",t:"Karpos Consulting may email me about my plan and send its weekly email. I can unsubscribe anytime."}]]
+ ]}
+};
+const BASE=["areas","goals","numbers"],END=["about","wrap"];
+let order=[...BASE,...END],i=0;
+const panel=document.getElementById("panel"),rail=document.getElementById("rail"),err=document.getElementById("err");
+const form=document.getElementById("intake");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// flatten: every field knows its showIf (a pair's showIf applies to both halves)
+function fieldsOf(k){const out=[];S[k].q.forEach(f=>{
+  if(f[0]==="two"){f[1].forEach(g=>{const c=[...g];c[6]=c[6]||f[2];out.push(c)});}else out.push(f);});return out}
+const ALL={};Object.keys(S).forEach(k=>fieldsOf(k).forEach(f=>ALL[f[0]]=f));
+
+function field(f,inPair){
+  const [id,label,type,req,opts,help,show]=f;
+  const star=req?' <span class="req" aria-hidden="true">*</span>':' <span class="opt-tag">(optional)</span>';
+  const h=help?`<span class="help">${esc(help)}</span>`:"";
+  const cls="q"+(show&&!inPair?" fu":"");
+  const tag=show&&!inPair?'<span class="fu-tag">Follow-up</span>':"";
+  const attr=`data-q="${id}"`+(show&&!inPair?" hidden":"");
+  if(type==="textarea") return `<div class="${cls}" ${attr}>${tag}<label for="${id}">${esc(label)}${star}</label>${h}<textarea id="${id}" name="${id}"></textarea></div>`;
+  if(type==="select") return `<div class="${cls}" ${attr}>${tag}<label for="${id}">${esc(label)}${star}</label>${h}<select id="${id}" name="${id}"><option value="">Choose one</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`;
+  if(type==="checks") return `<div class="${cls}" ${attr} role="group" aria-labelledby="${id}_l">${tag}<span class="qlab" id="${id}_l">${esc(label)}${star}</span>${h}<div class="opts">${opts.map((o,k)=>`<label class="opt"><input type="checkbox" id="${id}_${k}" name="${id}" value="${esc(o.v)}"><span>${o.d?`<b>${esc(o.t)}</b><span class="small muted">${esc(o.d)}</span>`:esc(o.t)}</span></label>`).join("")}</div></div>`;
+  return `<div class="${cls}" ${attr}>${tag}<label for="${id}">${esc(label)}${star}</label>${h}<input type="${type}" id="${id}" name="${id}"></div>`;
+}
+function block(f){
+  if(f[0]!=="two") return field(f,false);
+  const show=f[2];
+  const inner=`<div class="two">${f[1].map(g=>field(g,true)).join("")}</div>`;
+  if(!show) return inner;
+  return `<div class="q fu" data-pair="${f[1].map(g=>g[0]).join(" ")}" hidden><span class="fu-tag">Follow-up</span>${inner}</div>`;
+}
+
+// ---- conditional logic ----
+function val(id){
+  const f=ALL[id]; if(!f) return "";
+  if(f[2]==="checks") return [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value);
+  const el=document.getElementById(id); return el?el.value.trim():"";
+}
+function isShown(id){
+  const f=ALL[id]; if(!f||!f[6]) return !!document.querySelector(`[data-q="${id}"]`);
+  return test(f[6]);
+}
+function test(c){
+  if(Array.isArray(c)) return c.every(test);
+  const v=val(c.f);
+  if(c.empty) return !v;
+  if(!isShown(c.f)) return false;            // a follow-up to a hidden question stays hidden
+  if(c.in) return c.in.includes(v);
+  if(c.not) return v!=="" && v.length!==0 && !c.not.includes(v);
+  if(c.has) return Array.isArray(v) && v.some(x=>c.has.includes(x));
+  return false;
+}
+function applyConds(){
+  Object.values(ALL).forEach(f=>{
+    if(!f[6]) return;
+    const show=test(f[6]);
+    const box=document.querySelector(`[data-q="${f[0]}"]`); if(!box) return;
+    const pair=box.closest("[data-pair]");
+    (pair||box).hidden=!show;
+  });
+}
+function visible(id){
+  const box=document.querySelector(`[data-q="${id}"]`); if(!box) return false;
+  const pair=box.closest("[data-pair]");
+  return !box.hidden && !(pair&&pair.hidden);
+}
+
+const PRE=(()=>{const o={};try{const q=new URLSearchParams(location.search);["firstname","lastname","email","phone","company","website"].forEach(k=>{const v=(q.get(k)||"").trim().slice(0,120);if(v)o[k]=v;});}catch(e){}return o;})();
+if(PRE.firstname)document.getElementById("hello").textContent=`Hi ${PRE.firstname}. Let's figure out what to fix first.`;
+const MIN={about:1,goals:2,numbers:1,areas:.5,triage:.5,pm:1.5,fa:1.5,smb:1.5,mp:1.5,wrap:1};
+function render(){
+  rail.innerHTML=order.map((k,n)=>`<span class="${n<i?"done":n===i?"on":""}">${esc(S[k].name)}</span>`).join("");
+  [...panel.children].forEach(c=>c.hidden=true);
+  const k=order[i];
+  let sec=document.getElementById("sec_"+k);
+  if(!sec){
+    sec=document.createElement("div");sec.id="sec_"+k;sec.style.display="grid";sec.style.gap="22px";
+    sec.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">${esc(S[k].eyebrow)}</span><h2>${esc(S[k].title)}</h2></div>`+S[k].q.map(block).join("");
+    panel.appendChild(sec);
+    // fill anything we already know from the booking link (?firstname=&email=...)
+    let filled=0;
+    Object.entries(PRE).forEach(([id,v])=>{const el=sec.querySelector("#"+id);if(el&&!el.value){el.value=v;filled++;}});
+    if(filled){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in from your booking. Change anything that's off.";sec.children[0].after(n);}
+  }
+  sec.hidden=false;
+  applyConds();
+  // before they pick what they need, count one topic section so the total doesn't jump later
+  const pending=order.length===BASE.length+END.length&&k==="areas"?1:0;
+  const left=order.slice(i).reduce((a,x)=>a+(MIN[x]||1.5),0)+pending*1.5;
+  document.getElementById("steptxt").textContent=`Step ${i+1} of ${order.length+pending} · about ${Math.max(1,Math.round(left))} min left`;
+  document.getElementById("back").style.visibility=i===0?"hidden":"visible";
+  document.getElementById("next").textContent=i===order.length-1?"Submit":"Next";
+  err.hidden=true;
+}
+function check(k){
+  for(const f of fieldsOf(k)){
+    if(!f[3]||!visible(f[0]))continue;
+    const v=val(f[0]);
+    if(!v.length){markBad(f[0],f[2]==="checks"?"Pick at least one.":"This one's needed.");return f[1];}
+    if(f[2]==="email"&&!/^\S+@\S+\.\S+$/.test(v)){markBad(f[0],"That email looks incomplete. Example: name@business.com");return "a valid email";}
+  }
+  return null;
+}
+function clearBad(){document.querySelectorAll(".q.bad").forEach(q=>{q.classList.remove("bad");q.querySelector(".bad-msg")?.remove();});}
+function markBad(id,msg){
+  clearBad();
+  const box=document.querySelector(`[data-q="${id}"]`);if(!box)return;
+  box.classList.add("bad");
+  const m=document.createElement("span");m.className="bad-msg";m.textContent=msg;box.appendChild(m);
+  const el=box.querySelector("input,select,textarea");
+  if(el){el.focus({preventScroll:true});box.scrollIntoView({block:"center",behavior:"smooth"});}
+}
+function collect(){
+  const out={};
+  order.forEach(k=>fieldsOf(k).forEach(f=>{
+    if(!visible(f[0]))return;             // answers to hidden follow-ups are never sent
+    const v=val(f[0]);
+    if(Array.isArray(v)){if(v.length)out[f[0]]=v.join("; ");}else if(v)out[f[0]]=v;
+  }));
+  return out;
+}
+const NAMES={smb:"Start Strong Playbook",br:"Build Right",pm:"Run Smoother",fa:"Grow Smarter",mp:"Grow Smarter"};
+function showSummary(d){
+  const box=document.getElementById("summary");box.innerHTML="";
+  const areas=[...new Set(order.filter(x=>NAMES[x]).map(x=>NAMES[x]))];
+  const first=d.firstname||PRE.firstname;
+  if(first)document.getElementById("doneTitle").textContent=`Thanks, ${first}. Your plan is next.`;
+  const dl=document.createElement("dl");dl.className="heard";
+  const add=(t,v)=>{if(!v)return;const dt=document.createElement("dt");dt.textContent=t;const dd=document.createElement("dd");dd.textContent=v;dl.append(dt,dd);};
+  const h=document.createElement("span");h.className="eyebrow";h.textContent="Here's what I heard";dl.append(h);
+  add("You want help with",areas.length?areas.join(", "):"Figuring out where to start");
+  add("What's in the way",d.biggest_bottleneck);
+  add("Where you want to be",d.top_goals);
+  add("Why now",d.why_now);
+  add("Timing",d.start_timing);
+  box.append(dl);
+  const nx=document.createElement("div");nx.className="next";
+  const ht=document.createElement("span");ht.className="eyebrow";ht.textContent="What happens next";
+  const ol=document.createElement("ol");
+  ["Alex reads every answer himself.",
+   "Before your call, he builds a plan around what you wrote: what to fix first, what it takes, and one quick win you can do this week.",
+   "On the call, you walk through it together and decide what makes sense. No pressure."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ol.append(li);});
+  nx.append(ht,ol);box.append(nx);
+  if(d.start_timing==="Just exploring"){const p=document.createElement("p");p.className="muted";p.textContent="No rush. You'll also get a short weekly email with practical tips while you decide.";box.append(p);}
+}
+form.addEventListener("change",()=>{applyConds();clearBad();err.hidden=true;});
+form.addEventListener("input",e=>{if(e.target.matches("input[type=tel],textarea"))applyConds()});
+document.getElementById("next").addEventListener("click",()=>{
+  const k=order[i],miss=check(k);
+  if(miss){err.textContent="One more thing on this page: "+miss;err.hidden=false;return;}
+  clearBad();
+  if(k==="areas"){
+    const picked=val("services_interest");
+    const mid=["smb","br","pm","fa","mp"].filter(x=>picked.includes(x));
+    order=picked.includes("unsure")?["areas","triage","goals","numbers",...mid,...END]:[...BASE,...mid,...END];
+  }
+  if(k==="triage"){
+    // "Yes" opens a section; if nothing is a clear yes, "Somewhat" does; all "No" skips straight to the end
+    const picked=val("services_interest"),keys=["smb","br","pm","fa","mp"];
+    let mid=keys.filter(x=>picked.includes(x)||val("tri_"+x)==="Yes");
+    if(!mid.length) mid=keys.filter(x=>val("tri_"+x)==="Somewhat");
+    order=["areas","triage","goals","numbers",...mid,...END];
+  }
+  if(i<order.length-1){i++;render();window.scrollTo({top:0,behavior:"smooth"});return;}
+  const data=collect();
+  data.lead_source="Master intake form";
+  data.form_version="2026-10-26";
+  data.submitted_at=new Date().toISOString();
+  data.services_named=[...new Set(order.filter(x=>NAMES[x]).map(x=>NAMES[x]))].join("; ")||"Not sure yet";
+  showSummary(data);
+  document.getElementById("out").textContent=JSON.stringify(data,null,2);
+  form.hidden=true;rail.hidden=true;document.getElementById("steptxt").hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("back").addEventListener("click",()=>{if(i>0){i--;render();}});
+document.getElementById("restart").addEventListener("click",()=>{location.reload()});
+form.addEventListener("submit",e=>e.preventDefault());
+render();
+</script>
+</body>
+</html>
