@@ -305,7 +305,7 @@ const miss=!t?"Pick when you want this fixed.":!rv?"Pick your annual revenue ran
 if(miss){$("gerr").textContent=miss;$("gerr").hidden=false;return;}
 $("gerr").hidden=true;
 const btn=e.submitter||$("gateform").querySelector("button[type=submit]");btn.disabled=true;const label=btn.textContent;btn.textContent="Sending...";
-kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timing:t,annual_revenue_range:rv,offer_interest:OFFER[season()],lead_source:"health_check"})
+kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timing:t,annual_revenue_range:rv,offer_interest:OFFER[season()],season:season(),hc_answers:ans.join(""),lead_source:"health_check"})
 .then(()=>{if(window.kTrack)kTrack("generate_lead",{form:"health_check",season:season(),timing:t,offer_interest:OFFER[season()]});renderResult(f,t,"");})
 .catch(x=>{$("gerr").textContent=x.message;$("gerr").hidden=false;btn.disabled=false;btn.textContent=label;});
 });
