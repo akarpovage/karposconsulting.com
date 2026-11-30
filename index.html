@@ -461,6 +461,18 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 @media (max-width:1100px){.jbody .tiles.seasons>.tile{flex-basis:calc((100% - 16px)/2)}}
 /* Problem section (Oct 26): research-backed problem, then before/after */
 .pb-head{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.pb-top{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}
+.pb-top .pb-head{flex:1 1 380px;min-width:0}
+.pb-art{flex:1 1 360px;max-width:480px;margin:0;display:flex;flex-direction:column;gap:8px}
+.pb-art svg{width:100%;height:auto;display:block}
+.pb-art figcaption{font-size:14px;line-height:20px;color:#5A4E47;text-align:center}
+.hub-line{stroke:#E8504A;stroke-width:1.6;stroke-dasharray:4 5;opacity:.55}
+.hub-glow{fill:#FDEEE5}
+.hub-you{font-family:var(--f-display);font-size:26px;fill:#2A2C31}
+.hub-node rect{fill:#FFFFFF;stroke:#EBD8C6;stroke-width:1.5}
+.hub-node text{font-family:var(--f-body);font-size:14px;font-weight:500;fill:#2A2C31}
+@media (prefers-reduced-motion:no-preference){.hub-line{animation:hubflow 1.6s linear infinite}@keyframes hubflow{to{stroke-dashoffset:-18}}}
+@media (max-width:700px){.pb-top{gap:20px}.pb-art{max-width:400px;margin-inline:auto}}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .pstat{border-top:2px solid #FFA36C;padding-top:20px;display:flex;flex-direction:column;gap:8px}
 .pstat b{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#FFA36C}
@@ -565,9 +577,24 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
   <section class="band" id="problem" aria-labelledby="pb-h">
     <div class="wrap">
+      <div class="pb-top">
       <div class="pb-head">
         <h2 id="pb-h">Most businesses run on the owner</h2>
         <p class="lede">If you're the one who knows how everything works, the business slows down when you do. Here's what that looks like in the numbers.</p>
+      </div>
+        <figure class="pb-art">
+          <svg viewBox="0 0 460 330" role="img" aria-labelledby="hub-t hub-d">
+            <title id="hub-t">Everything runs through the owner</title>
+            <desc id="hub-d">A diagram with the owner in the center and leads, jobs, invoices, the schedule, team questions and the numbers all connected only to the owner.</desc>
+            <defs><linearGradient id="hub-sun" x1="0" y1="0" x2="1" y2="0.36"><stop offset="0" stop-color="#E8504A"/><stop offset="1" stop-color="#FFA36C"/></linearGradient></defs>
+            <line x1="230" y1="165" x2="230" y2="52" class="hub-line"/><line x1="230" y1="165" x2="375" y2="108" class="hub-line"/><line x1="230" y1="165" x2="375" y2="222" class="hub-line"/><line x1="230" y1="165" x2="230" y2="278" class="hub-line"/><line x1="230" y1="165" x2="85" y2="222" class="hub-line"/><line x1="230" y1="165" x2="85" y2="108" class="hub-line"/>
+            <circle cx="230" cy="165" r="64" class="hub-glow"/>
+            <circle cx="230" cy="165" r="50" fill="url(#hub-sun)"/>
+            <text x="230" y="173" text-anchor="middle" class="hub-you">You</text>
+            <g class="hub-node"><rect x="194" y="35" width="71" height="34" rx="17"/><text x="230" y="57" text-anchor="middle">Leads</text></g><g class="hub-node"><rect x="344" y="91" width="62" height="34" rx="17"/><text x="375" y="113" text-anchor="middle">Jobs</text></g><g class="hub-node"><rect x="327" y="205" width="97" height="34" rx="17"/><text x="375" y="227" text-anchor="middle">Invoices</text></g><g class="hub-node"><rect x="182" y="261" width="97" height="34" rx="17"/><text x="230" y="283" text-anchor="middle">Schedule</text></g><g class="hub-node"><rect x="11" y="205" width="148" height="34" rx="17"/><text x="85" y="227" text-anchor="middle">Team questions</text></g><g class="hub-node"><rect x="19" y="91" width="131" height="34" rx="17"/><text x="85" y="113" text-anchor="middle">Your numbers</text></g>
+          </svg>
+          <figcaption>Every question, lead and invoice waits on one person.</figcaption>
+        </figure>
       </div>
       <!-- RESEARCH: every number here comes from "Karpos Problem Messaging" in the Claude project. Re-check sources each January. -->
       <div class="pstats rail" aria-label="The problem in numbers, swipe for more">
