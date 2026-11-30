@@ -213,6 +213,10 @@ nav.main a.nl:hover{color:var(--accent)}
 .book-card li{display:flex;gap:12px;align-items:center}
 .book-card .r{flex:1 1 380px;min-width:0;padding:40px;display:flex}
 .panel{flex:1;background:rgba(255,255,255,.55);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.cal-embed{flex:1;min-width:0;background:#fff;border-radius:16px;overflow:hidden;min-height:620px}
+.cal-embed .meetings-iframe-container{width:100%}
+.book-card .pick{font-size:16px;line-height:24px}
+@media (max-width:600px){.cal-embed{min-height:680px}}
 .panel .t{font-family:var(--f-display);font-size:24px}
 .panel .s{font-size:14px;opacity:.8}
 @media (max-width:600px){.book-card .l{padding:40px 24px}.book-card .r{padding:0 16px 24px}}
@@ -740,9 +744,12 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       <div class="l">
         <h2 id="book-h">Ready to get organized?</h2>
         <p>30 minutes on Google Meet. You'll leave with a clear next step, even if we don't work together.</p>
-        <div><a class="btn btn-dark" href="/book.html" data-track="book_call_click" data-loc="final-band">Book my free call</a></div>
+        <p class="pick"><strong>Pick a time</strong> on the calendar. You'll get a short form right after so I can come ready with ideas.</p>
       </div>
-      <div class="r" aria-hidden="true"><div class="panel"><span class="t">Free call · 30 min</span><span class="s">Google Meet · Pick any open time</span></div></div>
+      <div class="r"><div class="cal-embed">
+        <div class="meetings-iframe-container" id="hs-meetings" data-src="https://meetings-na2.hubspot.com/alex-karpovage?embed=true"></div>
+        <noscript><p style="padding:24px">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
+      </div></div>
     </div>
   </section>
 </main>
@@ -759,5 +766,25 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 (function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
 </script>
 
+<script>
+// pass UTM tags through to the booking calendar
+(function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
+</script>
+<script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<script>
+// a booking fires book_call_complete, then sends the visitor to the intake form with name and email filled in
+var kBooked=false;
+window.addEventListener("message",function(e){
+  if(kBooked||!e.data||e.data.meetingBookSucceeded!==true)return;
+  kBooked=true;
+  var q=new URLSearchParams();
+  try{var c=e.data.meetingsPayload.bookingResponse.postResponse.contact||{};
+    if(c.firstName)q.set("firstname",c.firstName);if(c.lastName)q.set("lastname",c.lastName);if(c.email)q.set("email",c.email);}catch(x){}
+  var url="/intake.html"+(q.toString()?"?"+q.toString():"");
+  var go=function(){if(go.done)return;go.done=true;location.href=url;};
+  try{gtag("event","book_call_complete",{source:"hubspot_meetings",location:"home",event_callback:go});}catch(x){}
+  setTimeout(go,1500);
+});
+</script>
 </body>
 </html>
