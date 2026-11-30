@@ -491,9 +491,9 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
   #problem .pstat .src{margin-top:4px}
 }
 /* Two photos until the intro video is filmed */
-.stage.two-up{grid-template-columns:1fr 2.4fr;max-width:1180px;padding:0}
+.stage.two-up{grid-template-columns:1fr 2.4fr;max-width:1180px}
 .stage.two-up .ph{padding:0}
-.stage.two-up .fruit{right:-14px}
+.stage.two-up .fruit{right:calc(max(24px,env(safe-area-inset-right,0px)) + 16px);top:-30px}
 @media (max-width:860px){.stage.two-up{grid-template-columns:1fr 1fr;padding-inline:max(24px,env(safe-area-inset-left,0px))}.stage.two-up .side{grid-column:1 / -1;aspect-ratio:4/3}}
 </style>
 
