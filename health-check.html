@@ -12,23 +12,35 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap">
 <link rel="canonical" href="https://karposconsulting.com/health-check.html">
 <meta property="og:title" content="Free Business Health Check | Karpos Consulting"><meta property="og:description" content="Take the free 3 minute Business Health Check. See what is working, what to fix first, and get a free guide to start on it."><meta property="og:image" content="https://karposconsulting.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<!-- ANALYTICS: paste your GA4 Measurement ID and HubSpot portal ID below. Nothing loads until both placeholders are replaced. -->
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXDYTY34CY"></script>
 <script>
-(function(){
-  var GA_ID="G-XXXXXXXXXX", HUBSPOT_ID="247909900";
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments);};
-  function load(src,id){var s=document.createElement("script");s.async=true;s.src=src;if(id)s.id=id;document.head.appendChild(s);}
-  if(GA_ID.indexOf("X")===-1){load("https://www.googletagmanager.com/gtag/js?id="+GA_ID);gtag("js",new Date());gtag("config",GA_ID);}
-  if(HUBSPOT_ID!=="00000000"){load("https://js.hs-scripts.com/"+HUBSPOT_ID+".js","hs-script-loader");}
-  // kTrack(name, params): one place for every conversion event
-  window.kTrack=function(name,params){try{gtag("event",name,params||{});}catch(e){}};
-  document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest("[data-track]");
-    if(a)kTrack(a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",label:(a.textContent||"").trim().slice(0,60),page:location.pathname});
-  });
-})();
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-EXDYTY34CY");
+// kTrack(name, params): one place for every GA4 event
+window.kTrack=function(name,params){try{gtag("event",name,params||{});}catch(e){}};
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest("[data-track]");
+if(!a||a.disabled||a.getAttribute("aria-disabled")==="true")return;
+var p={location:a.getAttribute("data-loc")||"",page:location.pathname};
+if(a.getAttribute("data-guide"))p.guide=a.getAttribute("data-guide");
+if(a.getAttribute("data-product"))p.product=a.getAttribute("data-product");
+kTrack(a.getAttribute("data-track"),p);
+});
+// Keep UTM tags when someone clicks through to the booking page
+document.addEventListener("DOMContentLoaded",function(){
+try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
+q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});
+var s=u.toString();if(!s)return;
+document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
+}catch(e){}
+});
 </script>
+<!-- HubSpot tracking -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/247909900.js"></script>
+<style>.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;filter:none}</style>
 <style>
 /* Shared Karpos Consulting styles for inner pages: same tokens, type and buttons as the homepage */
 :root{
@@ -206,11 +218,11 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
     <p class="steptxt">Last step</p>
     <h2 style="margin-bottom:12px">Where should I send your results?</h2>
     <p class="muted" style="margin-bottom:24px">Your results and free guide show up right away. I'll also email you a copy.</p>
-    <!-- HUBSPOT: submit this form to the HubSpot Business Health Check form (fields: firstname, email, season, start_timing, offer_interest, hc_answers). Lead source: Business Health Check. -->
-    <form id="gateform" class="form-grid" novalidate>
-      <label class="field" for="timing">When do you want this fixed?<select id="timing" name="start_timing"><option value="">Choose one</option><option>This month</option><option>In the next 1 to 3 months</option><option>Just exploring</option></select></label>
-      <div class="two">
-        <label class="field" for="fname">First name<input id="fname" name="firstname" type="text" autocomplete="given-name"></label>
+        <form id="gateform" class="form-grid" novalidate>
+      <label class="field" for="timing">When do you want this fixed?<select id="timing" name="start_timing"><option value="">Choose one</option><option>This month</option><option>Next 1 to 3 months</option><option>Just exploring</option></select></label>
+<label class="field" for="revenue">Annual revenue<select id="revenue" name="annual_revenue_range"><option value="">Choose one</option><option>Not started yet</option><option>Under $100K</option><option>$100K to $250K</option><option>$250K to $500K</option><option>$500K to $1M</option><option>$1M to $2M</option><option>$2M+</option><option>Prefer not to say</option></select><span class="help">A range is fine. It helps me point you to the right next step.</span></label>
+<div class="two">
+<label class="field" for="fname">First name<input id="fname" name="firstname" type="text" autocomplete="given-name"></label>
         <label class="field" for="email">Email<input id="email" name="email" type="email" autocomplete="email"></label>
       </div>
       <p class="trust">You'll get your results, a short welcome series and my weekly email with practical tips. Unsubscribe anytime.</p>
@@ -224,12 +236,13 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
 <footer class="site"><div class="wrap fcols">
   <div class="fc"><span class="motto">Business systems, built with you.</span>
-  <p class="small">Business systems consulting for owners in Sarasota, Bradenton, Lakewood Ranch, Venice, North Port, Tampa, St. Petersburg and Clearwater, and anywhere on Google Meet.</p><a href="small-business-consulting.html">Small business consulting in Sarasota &amp; Tampa Bay</a></div>
+  <p class="small">Business systems consulting for owners in Sarasota, Bradenton, Lakewood Ranch, Venice, North Port, Tampa, St. Petersburg and Clearwater, and anywhere on Google Meet.</p><a href="small-business-consulting.html">Business consulting in Sarasota &amp; Tampa Bay</a></div>
   <nav class="fc" aria-label="Services"><b>Services</b><a href="build-right.html">Build Right</a><a href="run-smoother.html">Run Smoother</a><a href="grow-smarter.html">Grow Smarter</a><a href="stay-healthy.html">Stay Healthy</a></nav>
   <nav class="fc" aria-label="Free resources"><b>Resources</b><a href="health-check.html" data-track="health_check_click" data-loc="footer">Business Health Check</a><a href="start-right.html">Start Your Business Right checklist</a><a href="start-strong.html">Start Strong Playbook</a><a href="resources.html">Resource library</a></nav>
-  <div class="fc"><b>Karpos Consulting, LLC</b><span>Sarasota &amp; Tampa Bay, Florida</span><a href="book.html" data-track="book_call_click" data-loc="footer">Book my free call</a><a href="privacy.html">Privacy</a></div>
+  <div class="fc"><b>Karpos Consulting, LLC</b><span>Sarasota &amp; Tampa Bay, Florida</span><a href="/book.html" data-track="book_call_click" data-loc="footer">Book my free call</a><a href="privacy.html">Privacy</a></div>
 </div><div class="wrap"><p class="small fcopy fdisc" style="opacity:.8;max-width:900px;margin-bottom:10px">Karpos Consulting provides business systems consulting and educational resources. We are not a law firm, CPA firm or financial advisor, and nothing on this site is legal, tax, accounting or financial advice. Results depend on your business and the work you put in. Asana, Zapier, HubSpot and other product names belong to their owners. We are not affiliated with them.</p><p class="small fcopy">© 2026 Karpos Consulting, LLC · <a href="terms.html">Terms of sale</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
+<script src="/forms.js"></script>
 <script>
 const Q=[
  {t:"Where is your business today?",a:["It's an idea or a side hustle","It's running, but everything runs through me","It's running well, and I want more customers","It runs smoothly. I want it to keep running without me"]},
@@ -240,26 +253,26 @@ const Q=[
 ];
 const SEASONS=["plant","root","grow","harvest"];
 const R={
- plant:{name:"Plant",line:"You're getting started. Right now, focus on setting the business up right so you don't have to redo it later.",proof:"About 1 in 5 new businesses close in their first year.",src:"U.S. Bureau of Labor Statistics",
+ plant:{url:"https://drive.google.com/file/d/1zf-VEtBYp2RWU38YJugrssVLgJqIvcev/view",name:"Plant",line:"You're getting started. Right now, focus on setting the business up right so you don't have to redo it later.",proof:"About 1 in 5 new businesses close in their first year.",src:"U.S. Bureau of Labor Statistics",
   fixes:["Form your LLC and get your tax ID (EIN)","Open a business bank account and keep business money separate","Pick one simple way to send invoices and get paid"],
   guide:"Start Your Business Right checklist",guideDesc:"Every step from LLC to bank account, in order, so nothing gets missed.",
   svc:"the Start Strong Playbook",svcDesc:"A self-serve guide, videos and templates that walk you through the setup in the right order. General education, not legal or tax advice.",
-  prod:{name:"Business Setup Kit",price:"$27",desc:"The setup order, example budgets, a deadline calendar and a tax set-aside calculator."}},
- root:{name:"Root",line:"The work is coming in, but it all runs through you. Next step: get it out of your head and into a system your team can run.",proof:"The average owner spends about 16 hours a week on admin.",src:"Time etc / Censuswide, 2023",
+  prod:{name:"Business Setup Kit",desc:"The setup order, example budgets, a deadline calendar and a tax set-aside calculator."}},
+ root:{url:"https://drive.google.com/file/d/1Pkoa_APMIHbNHq63BjRiQnI2KXbgLL-g/view",name:"Root",line:"The work is coming in, but it all runs through you. Next step: get it out of your head and into a system your team can run.",proof:"The average owner spends about 16 hours a week on admin.",src:"Time etc / Censuswide, 2023",
   fixes:["Get every job and to-do into one list, not texts and sticky notes","Write down the steps for the job you do most often","Set a short weekly check-in to see what's on track and what's late"],
   guide:"Weekly Ops Board",guideDesc:"Your week on one page: what repeats, this week’s priorities and a daily Top 3. PDF plus a Google Sheet.",
   svc:"Run Smoother",svcDesc:"I map how work moves today and build one simple system your team will actually use.",
-  prod:{name:"Project Rhythm Kit",price:"$27",desc:"A two-week sprint plan, meeting agendas and a copy-ready ops board."}},
- grow:{name:"Grow",line:"People are reaching out. Next step: get every inquiry into one place, follow up fast and make getting paid easy.",proof:"Reaching customers is the top operational challenge business owners report.",src:"Federal Reserve Small Business Credit Survey, 2026",
+  prod:{name:"Project Rhythm Kit",desc:"A two-week sprint plan, meeting agendas and a copy-ready ops board."}},
+ grow:{url:"https://drive.google.com/file/d/15Ac6QAQt245xaVH0lVIsn5PVmXJc9lRd/view",name:"Grow",line:"People are reaching out. Next step: get every inquiry into one place, follow up fast and make getting paid easy.",proof:"Reaching customers is the top operational challenge business owners report.",src:"Federal Reserve credit survey, 2026",
   fixes:["Send every inquiry to one place","Reply to new leads within an hour","Set up one automatic follow-up email for people who don't answer"],
   guide:"Quote Follow-Up Texts",guideDesc:"Copy-and-paste texts and emails for the two weeks after you send a quote.",
   svc:"Grow Smarter",svcDesc:"A web page and contact form that collect your leads in one place, automatic follow-up, and card payments set up right.",
-  prod:{name:"Follow-Up & Reviews Kit",price:"$47",desc:"After-the-job scripts, review and referral asks, and a tracker that shows who needs a nudge."}},
- harvest:{name:"Harvest",line:"Your systems are working. Next step: keep them running as you grow.",proof:"76% of businesses surveyed use AI, but only 14% have it working in their core operations.",src:"Goldman Sachs 10,000 Small Businesses, 2026",
+  prod:{name:"Follow-Up & Reviews Kit",desc:"After-the-job scripts, review and referral asks, and a tracker that shows who needs a nudge."}},
+ harvest:{url:"https://drive.google.com/file/d/1ZwYSufcRLgNxzyfXya3x_tjihw1jTV5F/view",name:"Harvest",line:"Your systems are working. Next step: keep them running as you grow.",proof:"76% of businesses surveyed use AI, but only 14% have it working in their core operations.",src:"Goldman Sachs survey of 1,256 owners, 2026",
   fixes:["Review your numbers once a month, on the calendar","Write down the processes only you know","Decide what you'd do with 10 more free hours a week, then protect them"],
   guide:"30-Minute Monthly Review",guideDesc:"Cash, customers, profit and time, once a month, plus the one thing to fix next.",
   svc:"Stay Healthy",svcDesc:"Monthly help as you grow: a check-in on your systems and numbers, with fixes as things change.",
-  prod:{name:"Fees & Reconciliation Kit",price:"$47",desc:"A fee audit sheet that does the math and a weekly check that every payment landed."}}
+  prod:{name:"Fees & Reconciliation Kit",desc:"A fee audit sheet that does the math and a weekly check that every payment landed."}}
 };
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
@@ -287,25 +300,26 @@ $("back").addEventListener("click",()=>{if(i>0){i--;renderQ();}});
 $("gback").addEventListener("click",()=>{i=Q.length-1;show("quiz");renderQ();});
 $("gateform").addEventListener("submit",e=>{
   e.preventDefault();
-  const f=$("fname").value.trim(),em=$("email").value.trim(),t=$("timing").value;
-  const miss=!t?"Pick when you want this fixed.":!f?"Add your first name.":!/^\S+@\S+\.\S+$/.test(em)?"That email looks incomplete. Example: name@business.com":"";
-  if(miss){$("gerr").textContent=miss;$("gerr").hidden=false;return;}
-  $("gerr").hidden=true;
-  // HUBSPOT: submit firstname, email, season, start_timing, offer_interest (OFFER[season()]) and hc_answers (ans.join("")) to the HubSpot form here
-  if(window.kTrack)kTrack("generate_lead",{form:"health_check",season:season(),timing:t,offer_interest:OFFER[season()]});
-  renderResult(f,t,"");
+const f=$("fname").value.trim(),em=$("email").value.trim(),t=$("timing").value,rv=$("revenue").value;
+const miss=!t?"Pick when you want this fixed.":!rv?"Pick your annual revenue range.":!f?"Add your first name.":!/^\S+@\S+\.\S+$/.test(em)?"That email looks incomplete. Example: name@business.com":"";
+if(miss){$("gerr").textContent=miss;$("gerr").hidden=false;return;}
+$("gerr").hidden=true;
+const btn=e.submitter||$("gateform").querySelector("button[type=submit]");btn.disabled=true;const label=btn.textContent;btn.textContent="Sending...";
+kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timing:t,annual_revenue_range:rv,offer_interest:OFFER[season()],lead_source:"health_check"})
+.then(()=>{if(window.kTrack)kTrack("generate_lead",{form:"health_check",season:season(),timing:t,offer_interest:OFFER[season()]});renderResult(f,t,"");})
+.catch(x=>{$("gerr").textContent=x.message;$("gerr").hidden=false;btn.disabled=false;btn.textContent=label;});
 });
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function renderResult(first,timing,bottleneck){
   const s=R[season()],ready=timing!=="Just exploring";
-  const call=`<div class="card"><h3>Talk it through with Alex</h3><p class="muted">A free 30 minute call about your business. You'll leave with a clear next step, whether you work with me or not.</p><a class="btn ${ready?"btn-sun":"btn-line"}" href="book.html" data-track="book_call_click" data-loc="health-check-${s.name}">Book my free call</a></div>`;
-  const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><span class="price">${s.prod.price}</span><a class="btn btn-line" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
+  const call=`<div class="card"><h3>Talk it through with Alex</h3><p class="muted">A free 30 minute call about your business. You'll leave with a clear next step, whether you work with me or not.</p><a class="btn ${ready?"btn-sun":"btn-line"}" href="/book.html" data-track="book_call_click" data-loc="health-check-${s.name}">Book my free call</a></div>`;
+  const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><a class="btn btn-line" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
   $("result").innerHTML=`
    <div class="r-hero"><span class="kicker">${esc(first)}, your business is in</span><h1>The <em>${s.name}</em> season</h1><p>${s.line}</p></div>
    <p class="muted small" style="border-left:3px solid #E8504A;padding-left:12px">You're not alone. ${s.proof} <span style="opacity:.8">(${s.src})</span></p>
    ${bottleneck?`<p class="heard">You said: "${esc(bottleneck)}" I'll keep that in mind if we talk.</p>`:""}
    <div class="fixes"><h2>Fix these first</h2><ol>${s.fixes.map(x=>`<li>${x}</li>`).join("")}</ol></div>
-   <div class="guide"><div class="t"><span class="small">Your free guide</span><h3>${s.guide}</h3><p>${s.guideDesc}</p></div><!-- DOWNLOAD: link to the guide file in HubSpot --><a class="btn btn-dark" href="#" data-track="guide_download" data-loc="${s.name}">Download the free guide</a></div>
+   <div class="guide"><div class="t"><span class="small">Your free guide</span><h3>${s.guide}</h3><p>${s.guideDesc}</p></div><a class="btn btn-dark" href="${s.url}" target="_blank" rel="noopener" data-track="guide_download" data-guide="${s.guide}" data-loc="health-check-${s.name}">Download the free guide</a></div>
    <div><h2 style="margin-bottom:8px">Your next step</h2><p class="muted" style="margin-bottom:20px">The best next step right now is <strong style="color:var(--text);font-weight:500">${s.svc}</strong>. ${s.svcDesc} Planning a new product or service too? Ask about Build Right on the call.</p>
    <div class="next rail">${ready?call+prod:prod+call}</div></div>
    <p class="muted small">A copy of your results is on its way to your inbox, along with a few short emails over the next two weeks. Unsubscribe anytime.</p>`;
