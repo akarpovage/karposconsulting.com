@@ -142,6 +142,18 @@ footer .motto{color:#FFA36C}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .err{color:var(--accent);font-size:14px}
 .trust{font-size:14px;color:var(--muted)}
+/* Teaser */
+.teaser{background:#fff;border-radius:16px;padding:24px 26px;margin:6px 0 30px;box-shadow:0 1px 0 var(--border);position:relative;overflow:hidden}
+.teaser::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--sun)}
+.teaser .k{font-size:14px;color:var(--muted)}
+.teaser h3{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.15;margin:4px 0 8px}
+.teaser h3 em{font-style:normal;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em}
+.teaser p{color:var(--muted);margin:0 0 16px}
+.teaser .lock{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:14px}
+.teaser .lock div{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:15px;align-items:start}
+.teaser .lock strong{display:block;font-weight:500}
+.teaser .lock span.b{display:block;filter:blur(4px);user-select:none;color:var(--muted);font-size:14px}
+.teaser .lock svg{width:16px;height:16px;margin-top:3px;color:#E8504A}
 /* Result */
 .result{display:flex;flex-direction:column;gap:28px}
 .r-hero{border-radius:16px;padding:40px;background:var(--band);color:#F4F4F5;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
@@ -217,8 +229,9 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   <section id="gate" hidden>
     <div class="progress" aria-hidden="true"><i style="width:100%"></i></div>
     <p class="steptxt">Last step</p>
-    <h2 style="margin-bottom:12px">Where should I send your results?</h2>
-    <p class="muted" style="margin-bottom:24px">Your results and free guide show up right away. I'll also email you a copy.</p>
+    <div id="teaser" class="teaser"></div>
+    <h2 style="margin-bottom:12px">Where should I send your full report?</h2>
+    <p class="muted" style="margin-bottom:24px">Your full report and free guide show up right here as soon as you hit the button. I'll also email you a copy!</p>
         <form id="gateform" class="form-grid" novalidate>
       <label class="field" for="timing">When do you want this fixed?<select id="timing" name="start_timing"><option value="">Choose one</option><option>This month</option><option>Next 1 to 3 months</option><option>Just exploring</option></select></label>
 <label class="field" for="revenue">Annual revenue<select id="revenue" name="annual_revenue_range"><option value="">Choose one</option><option>Not started yet</option><option>Under $100K</option><option>$100K to $250K</option><option>$250K to $500K</option><option>$500K to $1M</option><option>$1M to $2M</option><option>$2M+</option><option>Prefer not to say</option></select><span class="help">A range is fine. It helps me point you to the right next step.</span></label>
@@ -228,7 +241,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       </div>
       <p class="trust">You'll get your results, a short welcome series and my weekly email with practical tips. Unsubscribe anytime.</p>
       <p class="err" id="gerr" role="alert" hidden></p>
-      <div class="cta-row"><button class="btn btn-sun" type="submit">Show my results</button><button class="linkbtn" type="button" id="gback">Back</button></div>
+      <div class="cta-row"><button class="btn btn-sun" type="submit">Unlock my full report</button><button class="linkbtn" type="button" id="gback">Back</button></div>
     </form>
   </section>
 
@@ -278,6 +291,15 @@ const R={
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
 function show(id){["start","quiz","gate","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo({top:0,behavior:"smooth"});}
+function renderTeaser(){
+  const s=R[season()];
+  const lk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  $("teaser").innerHTML=`<span class="k">Your result is ready!</span><h3>Your business is in the <em>${s.name}</em> season</h3><p>${s.line}</p>
+   <div class="lock"><div>${lk}<span><strong>Your top 3 fixes</strong><span class="b">${s.fixes[0]}</span></span></div>
+   <div>${lk}<span><strong>Free guide for your season</strong><span class="b">${s.guide}</span></span></div>
+   <div>${lk}<span><strong>Your best next step</strong><span class="b">${s.svc}</span></span></div></div>`;
+  if(window.kTrack)kTrack("health_check_teaser",{season:season()});
+}
 function renderQ(){
   const q=Q[i];
   $("bar").style.width=(i/Q.length*100+8)+"%";
@@ -285,7 +307,7 @@ function renderQ(){
   $("qbox").innerHTML=`<h2>${q.t}</h2><div class="choices">`+q.a.map((a,k)=>`<button type="button" class="choice" data-k="${k}" aria-pressed="${ans[i]===k}"><span class="dot"></span><span>${a}</span></button>`).join("")+`</div>`;
   $("back").style.visibility=i===0?"hidden":"visible";
   $("qbox").querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{ans[i]=+b.dataset.k;
-    b.setAttribute("aria-pressed","true");setTimeout(()=>{if(i<Q.length-1){i++;renderQ();}else show("gate");},180);}));
+    b.setAttribute("aria-pressed","true");setTimeout(()=>{if(i<Q.length-1){i++;renderQ();}else{renderTeaser();show("gate");}},180);}));
   const first=$("qbox").querySelector(".choice");if(first)first.focus({preventScroll:true});
 }
 function season(){
