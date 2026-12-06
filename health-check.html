@@ -213,7 +213,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   <section id="start" class="intro">
     <span class="muted">Free Business Health Check</span>
     <h1>Free business health check</h1>
-    <p class="lede">Answer 5 quick questions about your business. You'll see what stage you're in, the three things to fix first, and get a free guide to start on it. It takes about 3 minutes.</p>
+    <p class="lede">Answer 7 quick questions about your business. You'll see what stage you're in, the three things to fix first, and get a free guide to start on it. It takes about 3 minutes.</p>
     <div class="seasons-row" aria-hidden="true"><span>Plant</span><span>Root</span><span>Grow</span><span>Harvest</span></div>
     <div><button class="btn btn-sun" type="button" id="go">Start my free health check</button></div>
     <p class="trust">Free. Only Alex sees your answers, and nothing is sold or shared. Your results are general information based on your answers, not legal, tax or financial advice.</p>
@@ -263,8 +263,11 @@ const Q=[
  {t:"If you took a week off, what would happen?",a:["There's not much to step away from yet","Things would fall behind fast","Mostly fine, but new leads and sales would slow down","It would run fine without me"]},
  {t:"How do you keep track of jobs and to-dos?",a:["I don't have much to track yet","My head, texts and sticky notes","I have a system, but leads and customers live somewhere else","One system my team actually uses"]},
  {t:"When someone reaches out about your business, what happens?",a:["I don't get many inquiries yet","I reply when I get a chance","I reply, but follow-up is hit or miss","Replies and follow-up mostly happen on their own"]},
- {t:"How do customers pay you?",a:["I'm not set up to take payments yet","Cash, checks, Venmo, whatever works","Cards, but fees and slow invoices bug me","Payments are easy and come in on time"]}
+ {t:"How do customers pay you?",a:["I'm not set up to take payments yet","Cash, checks, Venmo, whatever works","Cards, but fees and slow invoices bug me","Payments are easy and come in on time"]},
+ {p:"industry",t:"Two quick ones! What kind of business is it?",a:["Home services or trades","Health, fitness or wellness","Professional services","Retail or online store","Food or hospitality","Creative or marketing","Something else"]},
+ {p:"team_size",t:"Last one! How many people work in the business?",a:["Just me","2 to 5","6 to 15","16 to 50","50+"]}
 ];
+const SCORED=Q.filter(q=>!q.p).length;
 const SEASONS=["plant","root","grow","harvest"];
 const R={
  plant:{url:"https://karposconsulting.com/downloads/start-your-business-right-checklist.pdf",name:"Plant",line:"You're getting started. Right now, focus on setting the business up right so you don't have to redo it later.",proof:"About 1 in 5 new businesses close in their first year.",src:"U.S. Bureau of Labor Statistics",
@@ -312,7 +315,7 @@ function renderQ(){
 }
 function season(){
   // Most common answer wins. On a tie, Q1 (where they say they are) decides if it's one of the tied seasons; otherwise the earlier season wins, so the foundation gets fixed first.
-  const c=[0,0,0,0];ans.forEach(k=>c[k]++);
+  const c=[0,0,0,0];ans.slice(0,SCORED).forEach(k=>c[k]++);
   const max=Math.max(...c),tied=[0,1,2,3].filter(k=>c[k]===max);
   return SEASONS[tied.includes(ans[0])?ans[0]:tied[0]];
 }
@@ -328,7 +331,7 @@ const miss=!t?"Pick when you want this fixed.":!rv?"Pick your annual revenue ran
 if(miss){$("gerr").textContent=miss;$("gerr").hidden=false;return;}
 $("gerr").hidden=true;
 const btn=e.submitter||$("gateform").querySelector("button[type=submit]");btn.disabled=true;const label=btn.textContent;btn.textContent="Sending...";
-kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timing:t,annual_revenue_range:rv,offer_interest:OFFER[season()],season:season(),hc_answers:ans.join(""),lead_source:"health_check"})
+kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timing:t,annual_revenue_range:rv,offer_interest:OFFER[season()],season:season(),hc_answers:ans.slice(0,SCORED).join(""),industry:Q[SCORED].a[ans[SCORED]],team_size:Q[SCORED+1].a[ans[SCORED+1]],lead_source:"health_check"})
 .then(()=>{if(window.kTrack)kTrack("generate_lead",{form:"health_check",season:season(),timing:t,offer_interest:OFFER[season()]});renderResult(f,t,"");})
 .catch(x=>{$("gerr").textContent=x.message;$("gerr").hidden=false;btn.disabled=false;btn.textContent=label;});
 });
