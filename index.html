@@ -452,6 +452,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 .trust li{display:flex;gap:12px;align-items:flex-start;padding-block:11px;border-top:1px solid var(--border);font-size:16px;line-height:24px;font-weight:500}
 .trust li:first-child{border-top:0;padding-top:4px}
 .trust .ico{width:20px;height:20px;color:#E8504A;stroke-width:2.2;margin-top:2px}
+.trust .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 4px}
+.trust .stat{border:0;box-shadow:none;background:var(--bg);border-radius:14px;padding:12px 8px 11px;text-align:center}
+.trust .stat b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.05;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.trust .stat span{display:block;font-size:13px;line-height:17px;color:var(--muted);margin-top:4px}
+.trust li strong{font-weight:700}
+@media (max-width:420px){.trust .stat b{font-size:24px}.trust .stat span{font-size:12px;line-height:16px}}
 /* Customer journey */
 .journey{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
 .journey::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,#E8504A,#FFA36C)}
@@ -659,13 +665,16 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       </div>
       <div class="trust" id="experience">
         <h3>Why business owners trust me</h3>
+        <div class="stats">
+          <div class="stat"><b>10+</b><span>years in ops, product and finance</span></div>
+          <div class="stat"><b>$1M+</b><span>budgets managed</span></div>
+          <div class="stat"><b>1,000s</b><span>served at events I ran</span></div>
+        </div>
         <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>10+ years across operations, product, projects and finance</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Background in product, finance and church ministry</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Managed seven-figure budgets</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Built and trained teams</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Set up the SOPs, automations and reporting that keep work moving</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Ran operations for leadership teams and events serving thousands of people</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Built and trained teams</strong> from the ground up</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>SOPs, automations and reporting</strong> that keep work moving without you</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Background in church ministry,</strong> so people always come first</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Hands-on and local</strong> in Sarasota and Tampa Bay, and online anywhere</span></li>
         </ul>
       </div>
     </div>
