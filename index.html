@@ -456,6 +456,11 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 .trust .stat{border:0;box-shadow:none;background:var(--bg);border-radius:14px;padding:12px 8px 11px;text-align:center}
 .trust .stat b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.05;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 .trust .stat span{display:block;font-size:13px;line-height:17px;color:var(--muted);margin-top:4px}
+.trust .tools{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.trust .tools .tl{font-size:13px;font-weight:700;color:var(--muted)}
+.trust .chips{display:flex;flex-wrap:wrap;gap:6px}
+.trust .chips span{background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;line-height:18px;font-weight:500}
+.trust .nofit{margin:2px 0 0;font-size:14px;line-height:21px;color:var(--muted);font-style:italic}
 .trust li strong{font-weight:700}
 @media (max-width:420px){.trust .stat b{font-size:24px}.trust .stat span{font-size:12px;line-height:16px}}
 /* Customer journey */
@@ -675,8 +680,11 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>SOPs, automations and reporting</strong> that keep work moving without you</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>You own everything we build,</strong> and I train your team to run it</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Clear plan and price before we start,</strong> no surprises</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Asana Ambassador certified,</strong> so your projects get set up the right way</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Hands-on and local</strong> in Sarasota and Tampa Bay, and online anywhere</span></li>
         </ul>
+        <div class="tools"><span class="tl">Tools I set up</span><span class="chips"><span>HubSpot</span><span>Asana</span><span>Zapier</span><span>QuickBooks</span><span>Google Workspace</span></span></div>
+        <p class="nofit">Not the right fit? I'll tell you on the call and point you to who is.</p>
       </div>
     </div>
   </section>
