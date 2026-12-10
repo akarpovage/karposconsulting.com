@@ -535,15 +535,15 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 #problem .ba .before li{color:#5A4E47}
 #problem .ba .before .ico{color:#A3352B}
 #problem .note{color:#5A4E47}
-/* Dec 10: problem stats sit on a sunset panel with graphite type */
-#problem .pstats{background:var(--sun);border-radius:0 48px 0 48px;padding:40px 44px 36px}
-#problem .pstat{border-top-color:rgba(42,44,49,.55)}
-#problem .pstat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#2A2C31;padding-bottom:0}
-#problem .pstat span,#problem .pstats .src{color:#2A2C31}
-#problem .pstats .src{opacity:.85}
+/* Dec 10: problem stats sit on a graphite panel with sunset numbers */
+#problem .pstats{background:#2A2C31;border-radius:0 48px 0 48px;padding:40px 44px 36px}
+#problem .pstat{border-top-color:#E8504A}
+#problem .pstat b{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em}
+#problem .pstat span{color:#F6F0E8}
+#problem .pstats .src{color:#B9A99C}
 @media (max-width:700px){
   #problem .pstats{background:none;border-radius:0;padding:0 max(24px,env(safe-area-inset-left,0px)) 4px}
-  #problem .pstat{background:var(--sun);border-top:0;border-radius:0 28px 0 28px;padding:22px 22px 20px}
+  #problem .pstat{background:#2A2C31;border-top:0;border-radius:0 28px 0 28px;padding:22px 22px 20px}
   #problem .pstat b{font-size:40px}
   #problem .pstats.rail{align-items:stretch}
 }
