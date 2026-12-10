@@ -270,6 +270,21 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   .pb-feature .item.pb>.peek img{height:100%}
 }
 @media (max-width:700px){.season:not(.free-s) .items.rail{flex-wrap:nowrap;justify-content:flex-start}.season:not(.free-s) .items>.item{min-width:0}.pb-feature{margin-top:28px}}
+/* Dec 10: free guides: the Start Your Business Right checklist is featured full width, the other four sit in one even row */
+.free-s .items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.free-s .items>.item.free:first-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;row-gap:10px;align-content:center;padding:32px;border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--sun) border-box}
+.free-s .items>.item.free:first-child>*{grid-column:2}
+.free-s .items>.item.free:first-child>.peek{grid-column:1;grid-row:1 / span 5;align-self:center;margin:0}
+.free-s .items>.item.free:first-child h3{font-size:28px}
+.free-s .items>.item.free:first-child .btn{justify-self:start;align-self:start}
+.free-s .items>.item.free:not(:first-child) .fmt{margin-top:auto}
+@media (max-width:1000px){.free-s .items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .free-s .items{grid-template-columns:1fr}
+  .free-s .items>.item.free:first-child{grid-template-columns:1fr;padding:24px}
+  .free-s .items>.item.free:first-child>*,.free-s .items>.item.free:first-child>.peek{grid-column:1;grid-row:auto}
+  .free-s .items>.item.free:first-child h3{font-size:24px}
+}
 </style>
 </head>
 <body>
