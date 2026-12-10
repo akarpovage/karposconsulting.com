@@ -239,7 +239,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <label class="field" for="fname">First name<input id="fname" name="firstname" type="text" autocomplete="given-name"></label>
         <label class="field" for="email">Email<input id="email" name="email" type="email" autocomplete="email"></label>
       </div>
-      <p class="trust">You'll get your results, a short welcome series and my weekly email with practical tips. Unsubscribe anytime.</p>
+      <p class="trust">You'll see your results right away and get your free guide by email. Now and then I'll send practical tips too. Unsubscribe anytime.</p>
       <p class="err" id="gerr" role="alert" hidden></p>
       <div class="cta-row"><button class="btn btn-sun" type="submit">Unlock my full report</button><button class="linkbtn" type="button" id="gback">Back</button></div>
     </form>
@@ -348,7 +348,7 @@ function renderResult(first,timing,bottleneck){
    <div class="guide"><div class="t"><span class="small">Your free guide</span><h3>${s.guide}</h3><p>${s.guideDesc}</p></div><a class="btn btn-dark" href="${s.url}" target="_blank" rel="noopener" data-track="guide_download" data-guide="${s.guide}" data-loc="health-check-${s.name}">Download the free guide</a></div>
    <div><h2 style="margin-bottom:8px">Your next step</h2><p class="muted" style="margin-bottom:20px">The best next step right now is <strong style="color:var(--text);font-weight:500">${s.svc}</strong>. ${s.svcDesc} Planning a new product or service too? Ask about Build Right on the call.</p>
    <div class="next rail">${ready?call+prod:prod+call}</div></div>
-   <p class="muted small">A copy of your results is on its way to your inbox, along with a few short emails over the next two weeks. Unsubscribe anytime.</p>`;
+   <p class="muted small">Your free guide is on its way to your inbox too. Unsubscribe anytime.</p>`;
   show("result");
 }
 </script>

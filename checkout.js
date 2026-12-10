@@ -2,9 +2,9 @@
    Fill one in and every button for that product on the site (Resource library, Start Strong page) turns into a live checkout button. */
 var KARPOS_PAYMENT_LINKS = {
   "The Start Strong Playbook": "https://247909900.hs-sites-na2.com/hs/payments/4rNQchg2tTkj?referrer=PAYMENT_LINK",
-  "The Build Right Playbook": "",
-  "The Run Smoother Playbook": "",
-  "The Grow Smarter Playbook": "",
+  "The Build Right Playbook": "https://247909900.hs-sites-na2.com/hs/payments/6SXNDQk2?referrer=PAYMENT_LINK",
+  "The Run Smoother Playbook": "https://247909900.hs-sites-na2.com/hs/payments/kSZ2xMr2YcJZxWJQ?referrer=PAYMENT_LINK",
+  "The Grow Smarter Playbook": "https://247909900.hs-sites-na2.com/hs/payments/QYfkxX2TFpSXK?referrer=PAYMENT_LINK",
   "Business Setup Kit": "https://247909900.hs-sites-na2.com/hs/payments/KYZjVNzbC?referrer=PAYMENT_LINK",
   "Tech Stack Kit": "https://247909900.hs-sites-na2.com/hs/payments/rNJQH9GptKvykVs?referrer=PAYMENT_LINK",
   "Claude Business Setup Kit": "https://247909900.hs-sites-na2.com/hs/payments/kNQc7772kpq?referrer=PAYMENT_LINK",
@@ -77,7 +77,7 @@ var KARPOS_PAYMENT_LINKS = {
     bg.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ck-h">'
       + '<button class="x" type="button" aria-label="Close">&times;</button>'
       + '<h2 id="ck-h">Great pick!</h2>'
-      + '<p>Tell me who the <strong>' + esc(product) + '</strong> is for. You\'ll pay on the next screen, and your files open right after.</p>'
+      + '<p>Tell me who the <strong>' + esc(product) + '</strong> is for. You\'ll pay on the next screen, and your files open right after. A copy comes by email too.</p>'
       + '<form novalidate>'
       + '<label for="ck-f">First name</label><input id="ck-f" type="text" autocomplete="given-name">'
       + '<label for="ck-e">Email</label><input id="ck-e" type="email" autocomplete="email">'
@@ -85,7 +85,7 @@ var KARPOS_PAYMENT_LINKS = {
       + STAGES.map(function(s){ return '<button type="button" class="chip" aria-pressed="false" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join("")
       + '</div><p class="err" hidden></p>'
       + '<div class="row"><button class="go" type="submit">Continue to checkout</button><button class="skip" type="button">Skip</button></div>'
-      + '<p class="fine">I\'ll only email you about this purchase and practical tips. Unsubscribe anytime.</p>'
+      + '<p class="fine">I\'ll only email you about this purchase (plus one reminder if you don\'t finish) and practical tips. Unsubscribe anytime.</p>'
       + '</form></div>';
     document.body.appendChild(bg);
     var f = bg.querySelector("#ck-f"), e = bg.querySelector("#ck-e"), err = bg.querySelector(".err"), go = bg.querySelector(".go");
@@ -111,7 +111,7 @@ var KARPOS_PAYMENT_LINKS = {
       var miss = !fn ? "Add your first name." : !/^\S+@\S+\.\S+$/.test(em) ? "That email looks incomplete. Example: name@business.com" : "";
       if (miss){ err.textContent = miss; err.hidden = false; return; }
       err.hidden = true; go.disabled = true; go.textContent = "One sec...";
-      var done = function(){ location.href = href; };
+      var done = function(){ location.href = href + (href.indexOf("?") < 0 ? "?" : "&") + "email=" + encodeURIComponent(em); };
       if (!window.kSubmit){ done(); return; }
       kSubmit(FORM, {firstname: fn, email: em, checkout_product: product, checkout_stage: stage})
         .then(function(){ if (window.kTrack) kTrack("checkout_details", {product: product, stage: stage}); })
