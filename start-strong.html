@@ -203,6 +203,52 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   .alex-card .name{font-size:26px}.alex-card .hello{font-size:23px}
   .alex-more{display:inline-block;margin:12px 0 0}
 }
+
+/* Dec 9 visuals pass: real kit pages instead of more boxes */
+.hero-s.has-art{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 48px;align-items:center;max-width:none}
+.hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero-art{position:relative;height:420px}
+.hero-art img{position:absolute;width:62%;height:auto;border-radius:10px;box-shadow:0 24px 48px -20px rgba(42,44,49,.55)}
+.hero-art img:nth-child(1){left:0;top:24px;transform:rotate(-5deg);z-index:2}
+.hero-art img:nth-child(2){right:0;top:0;transform:rotate(4deg);z-index:1}
+.hero-art.three img{width:52%}
+.hero-art.three img:nth-child(1){left:0;top:40px}
+.hero-art.three img:nth-child(2){left:24%;top:0;transform:rotate(0deg);z-index:3}
+.hero-art.three img:nth-child(3){right:0;top:48px;transform:rotate(5deg);z-index:1}
+.hero-art::after{content:"";position:absolute;inset:auto 8% -10px 8%;height:44%;background:var(--sun);border-radius:24px;opacity:.9;z-index:0}
+.peek-s{margin-top:56px;background:var(--sun);border-radius:28px;padding:40px;color:#2A2C31}
+.peek-s h2{margin-bottom:6px}
+.peek-s>p{max-width:40em;margin-bottom:24px}
+.peek-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.peek-row.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.peek-row figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.peek-row img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 36px -18px rgba(42,44,49,.6);background:#fff}
+.peek-row figcaption{font-family:var(--f-display);font-size:19px;line-height:1.3}
+.wyg{border-top:3px solid #E8504A;padding-top:22px}
+.wyg h2{font-size:30px;margin-bottom:16px}
+.grid-s.solo .wyg .checks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.more.covers a{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center}
+.more.covers a img{grid-row:span 2;width:72px;height:auto;border-radius:6px;box-shadow:0 8px 18px -10px rgba(42,44,49,.6)}
+@media (max-width:900px){
+  .hero-s.has-art{grid-template-columns:1fr}
+  .hero-art{height:300px;max-width:340px;width:100%;margin:8px auto 0}
+}
+@media (max-width:700px){
+  .peek-s{padding:28px 20px;border-radius:22px}
+  .peek-row,.peek-row.two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
+  .peek-row::-webkit-scrollbar{display:none}
+  .peek-row figure{flex:0 0 72%;scroll-snap-align:start}
+  .grid-s.solo .wyg .checks{grid-template-columns:1fr}
+}
+
+/* Dec 9: fewer checkmarks. Lists use a small sunset dot instead of a check icon */
+.checks li>svg.ico,.gets li>svg.ico,.perks li>svg.ico,.credit>svg.ico{display:none}
+.checks li::before,.gets li::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--sun);margin-top:10px}
+.gets li::before{margin-top:8px}
+.perks{gap:6px 0}
+.perks li{font-weight:500}
+.perks li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:#E8504A;margin:0 14px;flex:0 0 5px}
+.credit:not([style]){background:transparent;border-radius:0;border-left:3px solid #E8504A;padding:4px 0 4px 16px}
 </style>
 </head>
 <body>
@@ -231,14 +277,14 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
 <main class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / <a href="resources.html">Resources</a> / Start Strong Playbook</p>
-  <section class="hero-s">
+  <section class="hero-s has-art"><div class="hero-copy">
     <span class="eyebrow">Starting from scratch</span>
     <h1>Start Strong Playbook: set up your new business in the right order</h1>
     <p class="lede">The setup steps I followed to start Karpos Consulting, in order, with a written guide, the official link for every step and templates. Work through it at your own pace.</p>
     <div class="facts"><span>Guide, links and templates</span><span>Yours to keep</span><span>Kit purchases count toward it within 30 days</span></div>
     <div class="cta-row" style="margin-top:8px"><!-- CHECKOUT: swap this Coming soon button for the Playbook's HubSpot payment link when it exists (keep data-product). -->
 <button class="btn btn-sun" type="button" disabled aria-disabled="true" data-track="begin_checkout" data-product="The Start Strong Playbook">Coming soon</button><span class="muted small">Checkout opens soon. Book a free call in the meantime.</span></div>
-  </section>
+  </div><div class="hero-art" aria-hidden="true"><img class="" src="/images/kits/cover-start-strong-playbook.jpg" alt="Start Strong Playbook cover" width="612" height="792"><img class="" src="/images/kits/cover-business-setup.jpg" alt="Business Setup Kit cover" width="612" height="792"></div></section>
 
   <div class="grid-s">
     <section class="card"><h2>What's inside</h2><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Write down why you're starting and who you serve, before the paperwork</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>The setup order, so nothing waits on something else (EIN before the bank)</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Common business structures explained, with the questions to bring to your CPA</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Bank, bookkeeping and a tax set-aside calculator</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Startup budget, break-even and a value-based pricing sheet</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Florida and federal deadline calendar, dated and sourced</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Business Setup Kit, Tech Stack Kit and Claude Business Setup Kit included</span></li></ul>

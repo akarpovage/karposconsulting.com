@@ -203,6 +203,56 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   .alex-card .name{font-size:26px}.alex-card .hello{font-size:23px}
   .alex-more{display:inline-block;margin:12px 0 0}
 }
+
+/* Dec 9 visuals pass: real kit pages instead of more boxes */
+.hero-s.has-art{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 48px;align-items:center;max-width:none}
+.hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero-art{position:relative;height:420px}
+.hero-art img{position:absolute;width:62%;height:auto;border-radius:10px;box-shadow:0 24px 48px -20px rgba(42,44,49,.55)}
+.hero-art img:nth-child(1){left:0;top:24px;transform:rotate(-5deg);z-index:2}
+.hero-art img:nth-child(2){right:0;top:0;transform:rotate(4deg);z-index:1}
+.hero-art.three img{width:52%}
+.hero-art.three img:nth-child(1){left:0;top:40px}
+.hero-art.three img:nth-child(2){left:24%;top:0;transform:rotate(0deg);z-index:3}
+.hero-art.three img:nth-child(3){right:0;top:48px;transform:rotate(5deg);z-index:1}
+.hero-art::after{content:"";position:absolute;inset:auto 8% -10px 8%;height:44%;background:var(--sun);border-radius:24px;opacity:.9;z-index:0}
+.peek-s{margin-top:56px;background:var(--sun);border-radius:28px;padding:40px;color:#2A2C31}
+.peek-s h2{margin-bottom:6px}
+.peek-s>p{max-width:40em;margin-bottom:24px}
+.peek-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.peek-row.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.peek-row figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.peek-row img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 36px -18px rgba(42,44,49,.6);background:#fff}
+.peek-row figcaption{font-family:var(--f-display);font-size:19px;line-height:1.3}
+.wyg{border-top:3px solid #E8504A;padding-top:22px}
+.wyg h2{font-size:30px;margin-bottom:16px}
+.grid-s.solo .wyg .checks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.more.covers a{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center}
+.more.covers a img{grid-row:span 2;width:72px;height:auto;border-radius:6px;box-shadow:0 8px 18px -10px rgba(42,44,49,.6)}
+@media (max-width:900px){
+  .hero-s.has-art{grid-template-columns:1fr}
+  .hero-art{height:300px;max-width:340px;width:100%;margin:8px auto 0}
+}
+@media (max-width:700px){
+  .peek-s{padding:28px 20px;border-radius:22px}
+  .peek-row,.peek-row.two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
+  .peek-row::-webkit-scrollbar{display:none}
+  .peek-row figure{flex:0 0 72%;scroll-snap-align:start}
+  .grid-s.solo .wyg .checks{grid-template-columns:1fr}
+}
+.more a.pb-link{position:relative;background:#2A2C31;color:#F4F4F5;border-color:#2A2C31}
+.more a.pb-link span:not(.best){color:#E3D6CA}
+.more .best{position:absolute;top:-11px;right:14px;background:var(--sun);color:#2A2C31;font:600 12px/1 var(--f-body);padding:7px 12px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(232,80,74,.7)}
+.more.covers a.pb-link{grid-template-columns:1fr}
+
+/* Dec 9: fewer checkmarks. Lists use a small sunset dot instead of a check icon */
+.checks li>svg.ico,.gets li>svg.ico,.perks li>svg.ico,.credit>svg.ico{display:none}
+.checks li::before,.gets li::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--sun);margin-top:10px}
+.gets li::before{margin-top:8px}
+.perks{gap:6px 0}
+.perks li{font-weight:500}
+.perks li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:#E8504A;margin:0 14px;flex:0 0 5px}
+.credit:not([style]){background:transparent;border-radius:0;border-left:3px solid #E8504A;padding:4px 0 4px 16px}
 </style>
 </head>
 <body>
@@ -231,17 +281,19 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
 <main class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#services">Services</a> / Run Smoother</p>
-  <section class="hero-s">
+  <section class="hero-s has-art"><div class="hero-copy">
     <span class="eyebrow">Up and running, but messy</span>
     <h1>Run Smoother: project management for your projects, jobs and team</h1>
     <p class="lede">Your projects, jobs and team rhythm set up in Asana, with big work planned in sprints (a sprint is two weeks of work with one clear goal), so your team can run it. Four weeks, done with you, and you own all of it!</p>
     <div class="facts"><span>4 weeks</span><span>Built on Asana or your tool</span><span>Team training included</span><span>6 weeks with Grow Smarter</span></div>
     <div class="cta-row" style="margin-top:8px"><a class="btn btn-sun" href="/book.html" data-track="book_call_click" data-loc="run-smoother.html-hero">Book my free call</a><span class="muted small">Free 30-minute call on Google Meet. You get one price and one deadline in writing before we start.</span></div>
-  </section>
+  </div><div class="hero-art" aria-hidden="true"><img class="" src="/images/kits/cover-project-rhythm.jpg" alt="Project Rhythm Kit cover" width="612" height="792"><img class="" src="/images/kits/rhythm-sprint.jpg" alt="Project Rhythm Kit page: two-week sprints" width="612" height="792"></div></section>
 
   <section class="pb-s" aria-labelledby="pb-h"><h2 id="pb-h">Sound familiar?</h2><p class="pb-lede">Your business is up and running and the work keeps coming. Now you need a system so jobs, questions and decisions don't all land on your desk. You want your team to know what's next without asking.</p><div class="pb-stat"><b>The average owner spends about 16 hours a week on admin.</b><span class="small muted">Time etc / Censuswide survey of 251 U.S. owners, 2023</span></div><p class="pb-turn">Run Smoother gets every project, job and to-do into one system your team runs without you.</p></section>
 
-  <div class="grid-s solo"><section class="card"><h2>What you get</h2><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>A map of how work moves today, and where it slips</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Every project, job and to-do in Asana, or the tool you already use</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sprint plans that break big projects into short, clear chunks</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Templates for the work you repeat</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Written steps for your top 3 processes</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>A weekly check-in rhythm for you and your team</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Team training, so they use it without you</span></li></ul></section></div>
+  <div class="grid-s solo"><section class="wyg"><h2>What you get</h2><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>A map of how work moves today, and where it slips</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Every project, job and to-do in Asana, or the tool you already use</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sprint plans that break big projects into short, clear chunks</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Templates for the work you repeat</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Written steps for your top 3 processes</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>A weekly check-in rhythm for you and your team</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Team training, so they use it without you</span></li></ul></section></div>
+
+  <section class="peek-s" aria-labelledby="peek-h"><h2 id="peek-h">A look inside</h2><p>Real pages from the Project Rhythm Kit. It's the same method I set up with clients, so you can see how I work before we ever talk.</p><div class="peek-row"><figure><img class="" src="/images/kits/rhythm-sprint.jpg" alt="Project Rhythm Kit page: two-week sprints" width="612" height="792" loading="lazy"><figcaption>Two-week sprints, same five steps</figcaption></figure><figure><img class="" src="/images/kits/rhythm-board.jpg" alt="Project Rhythm Kit page: one board, five columns" width="612" height="792" loading="lazy"><figcaption>One board, five columns</figcaption></figure><figure><img class="" src="/images/kits/rhythm-retro.jpg" alt="Project Rhythm Kit page: the retrospective" width="612" height="792" loading="lazy"><figcaption>Keep, change, try</figcaption></figure></div></section>
 
   <section class="blk"><h2>How it works</h2><ol class="journey-s"><li><span class="jn">1</span><div><h3>Map it</h3><p>We map how work moves today and find where it slips.</p></div></li><li><span class="jn">2</span><div><h3>Build it</h3><p>One system for projects, jobs and to-dos, sprint plans for the big work, templates for repeat work and written steps for your key processes.</p></div></li><li><span class="jn">3</span><div><h3>Hand it off</h3><p>Your team gets trained, the weekly check-in starts, and we measure the before and after.</p></div></li></ol></section>
 
@@ -259,7 +311,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
   
 
-  <section class="blk diy-s"><h2>Rather start on your own?</h2><p class="muted" style="margin-bottom:16px;max-width:46em">These walk you through the same steps I use with clients. What you pay for a kit counts toward the Playbook, and the Playbook counts toward Run Smoother within 30 days.</p><div class="more"><a href="resources.html#run-smoother"><b>Project Rhythm Kit</b><span>Two-week sprint plans and short meetings</span></a><a href="resources.html#run-smoother"><b>Inbox &amp; Priorities Kit</b><span>Less of your morning in email</span></a><a href="resources.html#run-smoother"><b>Timeline Kit</b><span>Stop jobs from slipping</span></a><a href="resources.html#run-smoother"><b>Intake &amp; Estimate Kit</b><span>Collect it up front, quote faster</span></a><a href="resources.html#run-smoother"><b>The Run Smoother Playbook</b><span>All four kits included</span></a></div></section>
+  <section class="blk diy-s covers"><h2>Rather start on your own?</h2><p class="muted" style="margin-bottom:16px;max-width:46em">These walk you through the same steps I use with clients. What you pay for a kit counts toward the Playbook, and the Playbook counts toward Run Smoother within 30 days.</p><div class="more covers"><a href="resources.html#run-smoother"><img class="" src="/images/kits/cover-project-rhythm.jpg" alt="Project Rhythm Kit cover" width="612" height="792" loading="lazy"><b>Project Rhythm Kit</b><span>Two-week sprint plans and short meetings</span></a><a href="resources.html#run-smoother"><img class="" src="/images/kits/cover-inbox-priorities.jpg" alt="Inbox and Priorities Kit cover" width="612" height="792" loading="lazy"><b>Inbox &amp; Priorities Kit</b><span>Less of your morning in email</span></a><a href="resources.html#run-smoother"><img class="" src="/images/kits/cover-timeline.jpg" alt="Timeline Kit cover" width="612" height="792" loading="lazy"><b>Timeline Kit</b><span>Stop jobs from slipping</span></a><a href="resources.html#run-smoother"><img class="" src="/images/kits/cover-intake-estimate.jpg" alt="Intake and Estimate Kit cover" width="612" height="792" loading="lazy"><b>Intake &amp; Estimate Kit</b><span>Collect it up front, quote faster</span></a><a class="pb-link" href="resources.html#run-smoother"><span class="best">Best value</span><b>The Run Smoother Playbook</b><span>All four kits included</span></a></div></section>
 
   <section class="blk"><h2>Other services</h2><div class="more"><a href="build-right.html"><b>Build Right</b><span>Product roadmap</span></a><a href="grow-smarter.html"><b>Grow Smarter</b><span>Systems setup: leads, follow-up and payments</span></a><a href="stay-healthy.html"><b>Stay Healthy</b><span>Monthly support, I stay in your corner</span></a></div></section>
 

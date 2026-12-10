@@ -145,6 +145,15 @@ footer.site .fc a:hover{text-decoration:underline}
 footer.site .fcopy{padding-bottom:28px;opacity:.8}
 @media (max-width:800px){footer.site .wrap.fcols{grid-template-columns:1fr 1fr}}
 @media (max-width:500px){footer.site .wrap.fcols{grid-template-columns:1fr}}
+
+/* Dec 9: fewer checkmarks. Lists use a small sunset dot instead of a check icon */
+.checks li>svg.ico,.gets li>svg.ico,.perks li>svg.ico,.credit>svg.ico{display:none}
+.checks li::before,.gets li::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--sun);margin-top:10px}
+.gets li::before{margin-top:8px}
+.perks{gap:6px 0}
+.perks li{font-weight:500}
+.perks li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:#E8504A;margin:0 14px;flex:0 0 5px}
+.credit:not([style]){background:transparent;border-radius:0;border-left:3px solid #E8504A;padding:4px 0 4px 16px}
 </style>
 </head>
 <body>
