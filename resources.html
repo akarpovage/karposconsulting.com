@@ -227,7 +227,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 .how .k{font-size:13px;font-weight:600;color:var(--accent)}
 .how h2{font-size:26px;line-height:1.15}
 .how p{color:var(--muted);font-size:16px;line-height:25px}
-.how .best-col{border-top-color:#2A2C31}
+.how .best-col{border:3px solid transparent;border-radius:0 28px 0 28px;padding:18px 20px 20px;background:linear-gradient(#2A2C31,#2A2C31) padding-box,var(--sun) border-box}
+.how .best-col .k{color:#FFA36C}.how .best-col h2{color:#fff}.how .best-col p{color:#E9E1DA}
 .why{background:#2A2C31;color:#F4F4F5;border-radius:24px;padding:28px 32px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
 .why::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--sun)}
 .why h2{font-size:26px;color:#F4F4F5}
@@ -276,6 +277,11 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 @media (max-width:1000px){.items.kits>.item{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:860px){.pbs{grid-template-columns:1fr}}
 @media (max-width:700px){.pbs.rail{padding-top:18px;align-items:stretch}.items.kits.rail{flex-wrap:nowrap;justify-content:flex-start;align-items:stretch}}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--border);border-radius:999px;background:#fff;color:var(--text);text-decoration:none;font-weight:500}
+.jump a:first-child{border-color:#E8504A}
+.jump a:hover{border-color:#E8504A}
+#playbooks,#kits,#free{scroll-margin-top:24px}
 </style>
 </head>
 <body>
@@ -306,6 +312,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   <section class="intro">
     <h1>Resource library</h1>
     <p class="lede">Do-it-yourself versions of the work I do with clients. Each one fixes one specific problem in your business, with a step-by-step guide, real filled-in examples and the template you'll actually use.</p>
+    <nav class="jump" aria-label="On this page"><a href="#playbooks">Playbooks</a><a href="#kits">Kits</a><a href="#free">Free guides</a></nav>
     <div class="how">
       <div class="best-col"><span class="k">Best value</span><h2>Playbooks</h2><p>A whole service, on your own. The full plan in the right order, with every kit for that service included. Pick this if you want the complete setup.</p></div>
       <div><span class="k">Fix one thing</span><h2>Kits</h2><p>One problem, solved. A PDF guide that walks you through it in plain English, plus a Google Sheet you copy and use (and an Asana project where it fits). Most take an afternoon.</p></div>

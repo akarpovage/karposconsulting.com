@@ -1,3 +1,40 @@
+/* PAYMENT LINKS: paste each HubSpot payment link between the quotes. Leave it empty and the button stays "Coming soon".
+   Fill one in and every button for that product on the site (Resource library, Start Strong page) turns into a live checkout button. */
+var KARPOS_PAYMENT_LINKS = {
+  "The Start Strong Playbook": "",
+  "The Build Right Playbook": "",
+  "The Run Smoother Playbook": "",
+  "The Grow Smarter Playbook": "",
+  "Business Setup Kit": "",
+  "Tech Stack Kit": "",
+  "Claude Business Setup Kit": "",
+  "Product Roadmap Kit": "",
+  "Project Rhythm Kit": "",
+  "Inbox & Priorities Kit": "",
+  "Timeline Kit": "",
+  "Intake & Estimate Kit": "",
+  "Get Found Kit": "",
+  "Follow-Up & Reviews Kit": "",
+  "Fees & Reconciliation Kit": ""
+};
+(function(){
+  function swap(){
+    document.querySelectorAll('button[data-product][disabled]').forEach(function(b){
+      var name = b.getAttribute("data-product"), url = (KARPOS_PAYMENT_LINKS[name] || "").trim();
+      if (!/^https:\/\//.test(url)) return;
+      var a = document.createElement("a");
+      a.className = b.className; a.href = url;
+      a.setAttribute("data-track", "begin_checkout"); a.setAttribute("data-product", name);
+      if (b.hasAttribute("data-loc")) a.setAttribute("data-loc", b.getAttribute("data-loc"));
+      a.textContent = /Playbook/.test(name) ? "Get the Playbook" : "Get the kit";
+      b.replaceWith(a);
+      document.querySelectorAll('[data-soon-for]').forEach(function(n){ if (n.getAttribute("data-soon-for") === name) n.hidden = true; });
+      document.querySelectorAll('[data-live-for]').forEach(function(n){ if (n.getAttribute("data-live-for") === name) n.hidden = false; });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
+})();
+
 /* Karpos Consulting: short step before checkout.
    Any live checkout link (<a data-track="begin_checkout" data-product="..." href="PAYMENT LINK">) opens this first.
    It asks for first name, email and what they're working on, sends that to the HubSpot
