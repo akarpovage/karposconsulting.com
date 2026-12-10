@@ -55,6 +55,9 @@ document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttri
 .story-top .inner .sig.sig-top .ph{width:132px;height:132px}
 @media (max-width:700px){.story-top .inner .sig.sig-top{flex-direction:column;align-items:flex-start;gap:14px}.story-top .inner .sig.sig-top .ph{width:140px;height:140px}}
 .book{padding-bottom:0}
+.stage.solo{display:block;max-width:960px}
+.stage.solo .fruit{right:-14px}
+@media (max-width:860px){.stage.solo .fruit{right:10px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -596,13 +599,10 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
         <a class="btn btn-sun" href="/book.html" data-track="book_call_click" data-loc="hero">Book my free call</a>
       </div>
     </div>
-    <!-- LAUNCH: photo and video stage hidden until the family photos and founder video are ready. Remove style="display:none" to show. -->
-    <div class="stage" aria-label="Photos of Alex and his family" style="display:none">
-      <!-- PHOTOS: every real photo needs alt text, e.g. alt="Alex Karpovage with his wife Lauren and son Callahan in Sarasota". -->
-      <div class="ph side left">Family photo</div>
-      <!-- VIDEO: replace with a click-to-play thumbnail of Alex (face + play button) that opens the 75-second intro video. No autoplay. -->
-      <a class="ph main video" href="#story" data-track="video_click" data-loc="hero" aria-label="Watch a 75 second intro from Alex"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlabel"><strong>Meet Alex</strong>75 second intro video</span></a>
-      <div class="ph side right">Alex with Callahan</div>
+    <!-- LAUNCH: welcome video hidden until it's filmed. Remove style="display:none" to show. Video only, no side photos (Dec 9 2026). -->
+    <div class="stage solo" aria-label="Welcome video from Alex" style="display:none">
+      <!-- VIDEO: replace with a click-to-play thumbnail of Alex (face + play button) that opens the 75-second welcome video. No autoplay. -->
+      <a class="ph main video" href="#story" data-track="video_click" data-loc="hero" aria-label="Watch a 75 second welcome video from Alex"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlabel"><strong>Meet Alex</strong>75 second welcome video</span></a>
       <svg class="fruit" viewBox="0 0 22 28" aria-hidden="true"><use href="#kp-fruit"/></svg>
     </div>
   </section>
