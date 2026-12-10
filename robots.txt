@@ -3,5 +3,6 @@ Allow: /
 Disallow: /book.html
 Disallow: /intake.html
 Disallow: /onboarding.html
+Disallow: /thanks/
 
 Sitemap: https://karposconsulting.com/sitemap.xml
