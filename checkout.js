@@ -1,21 +1,21 @@
 /* PAYMENT LINKS: paste each HubSpot payment link between the quotes. Leave it empty and the button stays "Coming soon".
    Fill one in and every button for that product on the site (Resource library, Start Strong page) turns into a live checkout button. */
 var KARPOS_PAYMENT_LINKS = {
-  "The Start Strong Playbook": "",
+  "The Start Strong Playbook": "https://247909900.hs-sites-na2.com/hs/payments/4rNQchg2tTkj?referrer=PAYMENT_LINK",
   "The Build Right Playbook": "",
   "The Run Smoother Playbook": "",
   "The Grow Smarter Playbook": "",
-  "Business Setup Kit": "",
-  "Tech Stack Kit": "",
-  "Claude Business Setup Kit": "",
-  "Product Roadmap Kit": "",
-  "Project Rhythm Kit": "",
-  "Inbox & Priorities Kit": "",
-  "Timeline Kit": "",
-  "Intake & Estimate Kit": "",
-  "Get Found Kit": "",
-  "Follow-Up & Reviews Kit": "",
-  "Fees & Reconciliation Kit": ""
+  "Business Setup Kit": "https://247909900.hs-sites-na2.com/hs/payments/KYZjVNzbC?referrer=PAYMENT_LINK",
+  "Tech Stack Kit": "https://247909900.hs-sites-na2.com/hs/payments/rNJQH9GptKvykVs?referrer=PAYMENT_LINK",
+  "Claude Business Setup Kit": "https://247909900.hs-sites-na2.com/hs/payments/kNQc7772kpq?referrer=PAYMENT_LINK",
+  "Product Roadmap Kit": "https://247909900.hs-sites-na2.com/hs/payments/4rnD6KKW6?referrer=PAYMENT_LINK",
+  "Project Rhythm Kit": "https://247909900.hs-sites-na2.com/hs/payments/qFGZrdWdp9zZp?referrer=PAYMENT_LINK",
+  "Inbox & Priorities Kit": "https://247909900.hs-sites-na2.com/hs/payments/bthKsbX6M?referrer=PAYMENT_LINK",
+  "Timeline Kit": "https://247909900.hs-sites-na2.com/hs/payments/qt9zFqdfzV?referrer=PAYMENT_LINK",
+  "Intake & Estimate Kit": "https://247909900.hs-sites-na2.com/hs/payments/PfYwp4FHDHV?referrer=PAYMENT_LINK",
+  "Get Found Kit": "https://247909900.hs-sites-na2.com/hs/payments/2pkRskF76dqyv?referrer=PAYMENT_LINK",
+  "Follow-Up & Reviews Kit": "https://247909900.hs-sites-na2.com/hs/payments/nzWXJMZP6SDs?referrer=PAYMENT_LINK",
+  "Fees & Reconciliation Kit": "https://247909900.hs-sites-na2.com/hs/payments/Nm6FPGDqC7ts?referrer=PAYMENT_LINK"
 };
 (function(){
   function swap(){
