@@ -77,7 +77,7 @@ var KARPOS_PAYMENT_LINKS = {
     bg.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ck-h">'
       + '<button class="x" type="button" aria-label="Close">&times;</button>'
       + '<h2 id="ck-h">Great pick!</h2>'
-      + '<p>Where should I send the <strong>' + esc(product) + '</strong>? You\'ll head to secure checkout next.</p>'
+      + '<p>Tell me who the <strong>' + esc(product) + '</strong> is for. You\'ll pay on the next screen, and your files open right after.</p>'
       + '<form novalidate>'
       + '<label for="ck-f">First name</label><input id="ck-f" type="text" autocomplete="given-name">'
       + '<label for="ck-e">Email</label><input id="ck-e" type="email" autocomplete="email">'
