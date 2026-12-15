@@ -52,3 +52,30 @@ header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
 /* ---- 4. Founder letter greeting on the graphite card ----
    Brand rule: no coral (or coral gradient) text on graphite. Solid peach instead. */
 .hello{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--peach)}
+
+/* ---- 5. Homepage visuals (Dec 15 2026) ---- */
+
+/* Journey steps: icons in the sunset circles instead of numbers */
+.jnum.jicon .ico{width:20px;height:20px;stroke:var(--graphite);stroke-width:2}
+
+/* Five-layer setup graphic under the journey */
+.layers{margin:32px auto 8px;max-width:760px}
+.layers img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
+.layers figcaption{margin-top:12px;text-align:center;color:#5A4E47;font-size:15px;line-height:22px}
+
+/* Kit strip: 4 cover cards in a row; swipes sideways on phones */
+.kitstrip{padding-block:64px}
+.kitstrip h2{margin:0 0 8px}
+.kitstrip>p.muted{margin:0 0 24px;max-width:620px}
+.kitrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kitcard{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:16px;padding:10px 10px 14px;text-decoration:none;color:var(--graphite);font-weight:500;font-size:15px;line-height:20px;transition:transform .15s ease}
+.kitcard:hover{transform:translateY(-2px)}
+.kitcard img{display:block;width:100%;height:auto;border-radius:10px}
+.kitcard span{padding-inline:4px}
+.kitcard em{font-style:normal;color:#A3352B;margin-left:6px}
+.kitstrip .textlink{display:inline-block;margin-top:20px;color:#A3352B;text-decoration:underline}
+@media (max-width:860px){
+  .kitrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .kitcard{flex:0 0 72vw;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.kitcard{transition:none}}
