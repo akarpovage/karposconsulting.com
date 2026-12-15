@@ -52,3 +52,10 @@ header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
 /* ---- 4. Founder letter greeting on the graphite card ----
    Brand rule: no coral (or coral gradient) text on graphite. Solid peach instead. */
 .hello{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--peach)}
+
+/* ---- 5. Topographic lines behind the tan grounds (Dec 15 2026) ----
+   /images/topo-lines.svg: soft graphite contour lines with one sunset line per tile,
+   like a map (a nod to the family's cartography roots). It repeats with no seams.
+   Cards stay solid white or graphite on top, so text always sits on a clean surface. */
+body{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;background-repeat:repeat}
+#problem,.services{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;background-position:400px 200px}
