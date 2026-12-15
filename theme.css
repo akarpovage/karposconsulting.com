@@ -82,3 +82,16 @@ body{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;
   .hero .copy{padding:32px 22px;margin-inline:12px}
   #problem>.wrap,.services>.wrap,.faq{margin-inline:12px;padding:44px 22px}
 }
+
+/* ---- 6. Booking card: fill the left side next to the calendar (Dec 15 2026) ----
+   The calendar is tall because HubSpot keeps room for the time slots that appear after
+   someone picks a day, so the left side gets a short "what we'll cover" list, centered. */
+.book-card .l{justify-content:center}
+.book-card .l h2{margin:0}
+.book-card .l>p:first-of-type{font-size:18px;line-height:27px}
+.book-card .cover-h{font-family:var(--f-display);font-weight:400;font-size:22px;margin:16px 0 0}
+.book-card .cover{gap:16px;padding-top:4px}
+.book-card .cover li{font-size:17px;line-height:25px;gap:12px;align-items:flex-start}
+.book-card .cover .ico{width:20px;height:20px;flex:none;margin-top:3px}
+.book-card .alt-contact{margin-top:12px;padding-top:20px;border-top:1px solid rgba(42,44,49,.2);font-size:15px}
+.book-card .alt-contact a{color:inherit}
