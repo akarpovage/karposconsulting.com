@@ -48,3 +48,7 @@ header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
 /* ---- 3. Big white panels become tan ---- */
 #problem{background:var(--tan-deep)}  /* homepage "problem" band */
 .pb-s{background:var(--tan-deep)}     /* large panels on the service pages */
+
+/* ---- 4. Founder letter greeting on the graphite card ----
+   Brand rule: no coral (or coral gradient) text on graphite. Solid peach instead. */
+.hello{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--peach)}
