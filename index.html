@@ -783,7 +783,21 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
     </div>
     <div class="cta-row">
       <span class="muted">Still have questions?</span>
-      <a class="btn btn-line" href="/book.html" data-track="book_call_click" data-loc="faq">Ask me on a free call</a>
+      <a class="btn btn-line" href="#book" data-track="book_call_click" data-loc="faq">Ask me on a free call</a>
+    </div>
+  </section>
+
+  <!-- BOOKING: HubSpot calendar right on the homepage. After someone books, HubSpot sends them to the intake form. -->
+  <section class="wrap book" id="book" aria-labelledby="book-h">
+    <div class="book-card">
+      <div class="l">
+        <h2 id="book-h">Pick a time that works</h2>
+        <p>30 minutes on Google Meet. You'll get a short form after you book so I can come ready with ideas!</p>
+      </div>
+      <div class="r"><div class="cal-embed">
+        <div class="meetings-iframe-container" id="hs-meetings" data-src="https://meetings-na2.hubspot.com/alex-karpovage?embed=true"></div>
+        <noscript><p style="padding:24px">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
+      </div></div>
     </div>
   </section>
 
@@ -821,5 +835,6 @@ window.addEventListener("message",function(e){
   setTimeout(go,1500);
 });
 </script>
+<script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 </body>
 </html>
