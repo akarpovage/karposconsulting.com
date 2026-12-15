@@ -1,0 +1,50 @@
+/* =====================================================================
+   Karpos Consulting site theme update (Dec 15, 2026)
+   Loaded last on every page, so these rules win over each page's own
+   styles. Delete this one file (and its <link> tags) to undo the change.
+
+   What it does:
+   1. Header turns graphite (the brand's one dark color), like the footer.
+   2. Page grounds shift from pale sand to a warmer tan.
+   3. Big white panels turn tan. Small cards stay white so they still pop.
+   ===================================================================== */
+
+/* ---- Brand colors used below ---- */
+:root{
+  --graphite:#2A2C31;     /* the one dark color: header, footer, text */
+  --on-graphite:#F4F4F5;  /* light text on graphite */
+  --soft-on-graphite:#E3D6CA; /* quieter links on graphite */
+  --peach:#FFA36C;        /* hover color on graphite (coral text is never used on graphite) */
+  --tan:#F1E4D3;          /* new warm page ground (was sand #F6F0E8) */
+  --tan-deep:#EADAC4;     /* big panels that used to be white */
+  --bg:var(--tan);        /* every page reads its background from --bg */
+  --alt:var(--tan-deep);  /* sections that used --alt (white) */
+}
+
+/* ---- 1. Graphite header (homepage) ---- */
+header.site{
+  background:var(--graphite);
+  backdrop-filter:none;
+  border-bottom:0;
+}
+/* the strip behind the phone's status bar matches the header */
+body::before{background:var(--graphite)}
+header.site .logo{color:var(--on-graphite)}   /* wordmark and fruit leaf turn light */
+header.site nav.main a.nl{color:var(--soft-on-graphite)}
+header.site nav.main a.nl:hover{color:var(--peach)}
+
+/* ---- 1b. Graphite header (inner pages use the smaller "mini" header) ---- */
+header.mini{background:var(--graphite)}
+header.mini .logo{color:var(--on-graphite)}
+header.mini a.back,
+header.mini nav a.nl{color:var(--soft-on-graphite)}
+header.mini a.back:hover,
+header.mini nav a.nl:hover{color:var(--peach)}
+
+/* CONSULTING tag on graphite: light-gray tag, graphite letters (brand guide rule) */
+header.site .tag,
+header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
+
+/* ---- 3. Big white panels become tan ---- */
+#problem{background:var(--tan-deep)}  /* homepage "problem" band */
+.pb-s{background:var(--tan-deep)}     /* large panels on the service pages */
