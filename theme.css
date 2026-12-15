@@ -53,9 +53,32 @@ header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
    Brand rule: no coral (or coral gradient) text on graphite. Solid peach instead. */
 .hello{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--peach)}
 
-/* ---- 5. Topographic lines behind the tan grounds (Dec 15 2026) ----
-   /images/topo-lines.svg: soft graphite contour lines with one sunset line per tile,
+/* ---- 5. Topographic lines + text in boxes (Dec 15 2026) ----
+   /images/topo-lines.svg: faint graphite contour lines with one soft sunset line per tile,
    like a map (a nod to the family's cartography roots). It repeats with no seams.
-   Cards stay solid white or graphite on top, so text always sits on a clean surface. */
+   The lines only show in the open space: every block of text sits in a solid box on top. */
 body{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;background-repeat:repeat}
-#problem,.services{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;background-position:400px 200px}
+
+/* sections drop their own full-width colors so the lines show around the boxes */
+#problem,.services{background:transparent}
+
+/* the boxes: warm sand, rounded, on the tan page */
+.hero .copy,
+#problem>.wrap,
+.services>.wrap,
+.faq{
+  background:#F6F0E8;
+  border-radius:28px;
+  box-shadow:0 1px 0 rgba(42,44,49,.06);
+}
+.hero .copy{padding:48px 56px}
+#problem>.wrap,.services>.wrap{max-width:calc(var(--max) - 48px);padding:72px 64px}
+.faq{max-width:calc(var(--max) - 48px);padding:56px 64px;margin-bottom:64px}
+#problem{padding-block:24px}
+.services{padding-block:24px}
+
+/* phones: boxes nearly full width with a small edge of lines showing */
+@media (max-width:760px){
+  .hero .copy{padding:32px 22px;margin-inline:12px}
+  #problem>.wrap,.services>.wrap,.faq{margin-inline:12px;padding:44px 22px}
+}
