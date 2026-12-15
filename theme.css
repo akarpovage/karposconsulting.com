@@ -47,7 +47,7 @@ header.mini .tag{background:var(--on-graphite);color:var(--graphite)}
 
 /* ---- 3. Big white panels become tan ---- */
 #problem{background:var(--tan-deep)}  /* homepage "problem" band */
-.pb-s{background:var(--tan-deep)}     /* large panels on the service pages */
+.pb-s{background:#F6F0E8}             /* large panels on the service pages (sand box, see section 7) */
 
 /* ---- 4. Founder letter greeting on the graphite card ----
    Brand rule: no coral (or coral gradient) text on graphite. Solid peach instead. */
@@ -95,3 +95,48 @@ body{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;
 .book-card .cover .ico{width:20px;height:20px;flex:none;margin-top:3px}
 .book-card .alt-contact{margin-top:12px;padding-top:20px;border-top:1px solid rgba(42,44,49,.2);font-size:15px}
 .book-card .alt-contact a{color:inherit}
+
+/* ---- 7. Inner pages: same boxes as the homepage (Dec 15 2026) ----
+   Every block of reading text sits in a sand box with a hairline outline, so the
+   topographic lines only show in the open space around them. Sections that already
+   have their own look (graphite "Alex" card, sunset panels, white cards) are left alone. */
+main .hero-s,
+main .pb-s,
+main .wyg,
+main .blk:not(.alex-s),
+main .card.optin,
+.rl .intro,
+.rl .season,
+.bk .copy,
+.sr .copy,
+main.sc,
+main.pp,
+.unsub,
+.rl .disc-s .credit{
+  background:#F6F0E8 !important;
+  border:1px solid rgba(42,44,49,.12);
+  border-radius:28px;
+  padding:40px 48px;
+}
+main .hero-s{max-width:none;margin-top:32px}
+main .wyg{border-top:1px solid rgba(42,44,49,.12)}   /* replaces the old coral top rule */
+main .blk:not(.alex-s){margin-top:32px}
+.rl .season{margin-top:32px}
+main.sc,main.pp{margin-block:40px 64px}
+.bk .copy{display:flex;flex-direction:column;gap:20px;align-self:start}
+@media (max-width:760px){
+  main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
+  .rl .intro,.rl .season,.bk .copy,.sr .copy,main.sc,main.pp,.unsub{padding:28px 20px;border-radius:22px}
+}
+
+/* ---- 8. Intake and onboarding forms: the whole form sits in one sand box ---- */
+.formpage>.wrap{
+  background:#F6F0E8;
+  border:1px solid rgba(42,44,49,.12);
+  border-radius:28px;
+  margin-top:40px;margin-bottom:64px;
+  padding:40px 48px 48px;
+}
+@media (max-width:760px){.formpage>.wrap{margin:16px 12px 40px;padding:28px 20px 32px;border-radius:22px}}
+/* these two pages set their own background later in the page, so this rule is more specific */
+body.formpage{background:#F1E4D3 url(/images/topo-lines.svg) 0 0/1400px 1400px repeat}
