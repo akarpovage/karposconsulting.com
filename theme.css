@@ -69,7 +69,7 @@ body{background-image:url(/images/topo-lines.svg);background-size:1400px 1400px;
 .faq{
   background:#F6F0E8;
   border-radius:28px;
-  box-shadow:0 1px 0 rgba(42,44,49,.06);
+  border:1px solid rgba(42,44,49,.12);   /* hairline outline: a crisp edge against the tan and lines */
 }
 .hero .copy{padding:48px 56px}
 #problem>.wrap,.services>.wrap{max-width:calc(var(--max) - 48px);padding:72px 64px}
