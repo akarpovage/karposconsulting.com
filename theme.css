@@ -226,13 +226,17 @@ body .story-top{align-items:stretch}
 body .sig .name{font-size:38px}
 body .letter .trust{display:flex;flex-direction:column;gap:18px}
 /* the checklist stretches to fill the card, so the card ends level with the letter (desktop) */
-@media (min-width:861px){body .letter .trust ul{flex:1;display:flex;flex-direction:column;justify-content:space-around}}
+@media (min-width:861px){
+  body .letter .trust ul{flex:1;display:flex;flex-direction:column}
+  body .letter .trust ul li{flex:1;align-items:center}   /* each line sits centered in its band, dividers evenly spaced */
+}
 body .letter .trust .stat b{font-size:clamp(26px,2.4vw,30px)}
 body .letter .trust h3{font-size:28px}
 body .letter .trust li{font-size:18px;line-height:27px}
 body .letter .trust .stat span{font-size:14px}
 body .letter .trust .nofit{font-size:16px}
 @media (max-width:860px){body .letter .trust .stat b{font-size:22px}}
+@media (max-width:480px){body .letter .trust .stat{padding-inline:6px}body .letter .trust .stat b{font-size:19px}body .letter .trust .stat span{font-size:12.5px;line-height:16px}}
 @media (max-width:700px){body .letter{padding-block:24px}body .sig .name{font-size:32px}}
 
 /* 9g. FAQ: centered heading, bigger questions, less padding (questions stay left-aligned) */
@@ -273,8 +277,29 @@ main .blk:not(.alex-s),main .hero-s,.rl .season{margin-top:24px}
 body section.blk{margin-top:24px}
 main .pb-s,main .wyg,main .peek-s,main .cta-band{margin-top:24px}
 main .blk>h2,main .wyg>h2,main .pb-s>h2,main .peek-s>h2{text-align:center}
-main .pb-s p,main .wyg li,main .blk>p{font-size:17px;line-height:27px}
+main .wyg li{font-size:17px;line-height:27px}
+main .blk>p{font-size:17px;line-height:27px;text-align:center;margin-inline:auto;max-width:44em}
+/* "Sound familiar?" box: centered like its heading */
+main .pb-s{align-items:center;text-align:center}
+main .pb-s .pb-stat{width:100%}
 main .peek-s>p{text-align:center;margin-inline:auto}
 main .faq-s summary{font-size:18px}
 main .faq-s details p{font-size:17px}
 main .journey-s .jn{width:44px;height:44px;flex:0 0 44px;font-size:21px}
+
+/* 9k. Service cards (homepage step 4): three across, dark title bar full width again */
+body .jbody .tiles.seasons>.tile{flex-basis:calc((100% - 48px)/3)}
+body .tiles.seasons .tile .key{align-self:stretch;text-align:center}
+body .tiles.seasons .tile .outcome{justify-content:center;text-align:left}
+
+/* 9l. Footer fine print: one centered column, no big gap before the copyright line */
+body footer.site .wrap:has(.fcopy){flex-direction:column;align-items:center;gap:6px;padding-block:20px 32px}
+body footer.site .fcopy{padding-bottom:0;margin-bottom:0 !important}
+
+/* 9m. Hide the "Loading the calendar" note as soon as HubSpot puts the calendar in */
+body .cal-embed:has(iframe) .cal-wait,body section.cal:has(iframe) .cal-wait{display:none}
+
+/* 9n. Inner pages: same gap above the "What you get" box as the others; two-column version keeps headings left like its side card */
+main .grid-s{margin-top:24px}
+main .grid-s>.wyg{margin-top:0}
+main .grid-s:not(.solo) .wyg>h2{text-align:left}
