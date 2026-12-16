@@ -142,3 +142,139 @@ main.sc,main.pp,main.dl{margin-block:40px 64px}   /* main.dl = buyer download pa
 @media (max-width:760px){.formpage>.wrap{margin:16px 12px 40px;padding:28px 20px 32px;border-radius:22px}}
 /* these two pages set their own background later in the page, so this rule is more specific */
 body.formpage{background:#F1E4D3 url(/images/topo-lines.svg) 0 0/1400px 1400px repeat}
+
+/* ---- 9. Dad's feedback, round 2 (Dec 16 2026), applied site-wide ----
+   Bigger, easier-to-read type, centered headings, a stronger service strip,
+   a logo in the footer and less empty space between sections.
+   "body" in front of a selector just makes it win over each page's own styles. */
+
+/* 9a. Header: bigger logo, bigger and heavier menu links (homepage + inner pages) */
+body header .logo .word{font-size:36px}
+body header .logo .word svg{width:20px;height:26px}
+body header .logo .tag{font-size:13.5px;letter-spacing:1.6px;padding:6px 9px 4px}
+body header.site nav.main a.nl,
+body header.mini nav a.nl{font-size:17px;font-weight:500}
+body header .btn-sm,body header nav .btn{font-size:16px}
+@media (max-width:700px){
+  body header .logo .word{font-size:29px}
+  body header .logo .word svg{width:16px;height:21px}
+  body header .logo .tag{font-size:11px;padding:5px 7px 3px}
+  body header .btn-sm,body header nav .btn{font-size:14px}
+}
+body header .btn{white-space:nowrap}
+@media (max-width:420px){
+  body header .logo .word{font-size:25px}
+  body header .logo .word svg{width:14px;height:18px}
+  body header .logo .tag{font-size:9.5px;letter-spacing:1.1px;padding:4px 6px 3px}
+  body header .btn-sm,body header nav .btn{font-size:13px;padding-inline:14px}
+}
+
+/* 9b. Hero: less space above and below, still centered */
+body .hero{padding-block:36px 40px}
+body .hero .copy{padding:44px 56px}
+@media (max-width:700px){body .hero{padding-block:16px 24px}body .hero .copy{padding:30px 22px}}
+
+/* 9c. Service strip: bigger words, graphite text on the sunset (brand rule), clear dividers */
+body .ribbon .wrap{justify-content:center;align-items:center;gap:10px 34px;padding-block:22px;font-size:30px;color:#2A2C31}
+body .ribbon .sep{display:inline-block;width:2px;height:28px;background:#2A2C31;opacity:.55;color:transparent;overflow:hidden;border-radius:2px}
+@media (max-width:700px){
+  body .ribbon .wrap{font-size:20px;gap:8px 14px;padding-block:16px}
+  body .ribbon .sep{height:18px}
+  body .ribbon .wrap>span:nth-child(4){display:none}   /* two rows of two: no divider hanging at a line end */
+  body .ribbon .wrap{max-width:360px;margin-inline:auto}
+}
+@media (max-width:420px){body .ribbon .wrap{font-size:18px;gap:8px 10px}}
+
+/* 9d. Problem section: bigger diagram and intro, centered numbers and closing line */
+body #problem{padding-block:16px}
+body #problem .pb-art{max-width:580px;width:100%}
+body #problem .pb-art figcaption{font-size:16px}
+body #problem .lede{font-size:20px;line-height:32px}
+body #problem .pstat{text-align:center;align-items:center}
+body #problem .pstat span{font-size:18px;line-height:27px}
+body #problem .pb-turn{text-align:center;margin-inline:auto;max-width:30ch}
+body #problem .ba-h{text-align:center}
+body #problem .ba .lbl{font-size:30px}
+body #problem .ba li{font-size:18px;line-height:26px}
+body #problem .cta-row{justify-content:center}
+@media (max-width:700px){
+  body #problem .lede{font-size:17px;line-height:27px}
+  body #problem .pstat span{font-size:16px;line-height:24px}
+  body #problem .ba li{font-size:16px;line-height:23px}
+  body #problem .cta-row{flex-direction:column}
+}
+
+/* 9e. How Karpos Consulting helps: bigger heading and step numbers, centered service cards */
+body .services{padding-block:16px}
+body #services .sec-head h2{font-size:clamp(36px,4.4vw,54px)}
+body #services .sec-head p{font-size:19px;line-height:29px}
+body .jnum{flex:0 0 54px;width:54px;height:54px;font-size:25px}
+body .jstep .jbody h3{font-size:26px}
+body .jstep .jbody>p{font-size:17px;line-height:27px}
+body .tiles.seasons .tile{text-align:center;align-items:center}
+body .tiles.seasons .tile p{font-size:16px;line-height:25px}
+body .tiles.seasons .tile .key{justify-content:center;text-align:center}
+@media (max-width:700px){
+  body .jnum{flex-basis:42px;width:42px;height:42px;font-size:20px}
+  body .jstep .jbody h3{font-size:22px}
+  body .jstep .jbody>p{font-size:16px;line-height:25px}
+}
+
+/* 9f. Note from Alex: bigger name, bigger trust list, both columns end together */
+body .letter{padding-block:40px}
+body .story-top{align-items:stretch}
+body .sig .name{font-size:38px}
+body .letter .trust{display:flex;flex-direction:column;gap:18px}
+/* the checklist stretches to fill the card, so the card ends level with the letter (desktop) */
+@media (min-width:861px){body .letter .trust ul{flex:1;display:flex;flex-direction:column;justify-content:space-around}}
+body .letter .trust .stat b{font-size:clamp(26px,2.4vw,30px)}
+body .letter .trust h3{font-size:28px}
+body .letter .trust li{font-size:18px;line-height:27px}
+body .letter .trust .stat span{font-size:14px}
+body .letter .trust .nofit{font-size:16px}
+@media (max-width:860px){body .letter .trust .stat b{font-size:22px}}
+@media (max-width:700px){body .letter{padding-block:24px}body .sig .name{font-size:32px}}
+
+/* 9g. FAQ: centered heading, bigger questions, less padding (questions stay left-aligned) */
+body .faq{padding:48px 64px;margin-bottom:24px;gap:24px}
+body .faq>h2,body .faq h2{text-align:center}
+body .faq summary{font-size:20px;padding-block:18px}
+body .faq details p{font-size:17px;line-height:27px}
+body .faq .cta-row{justify-content:center}
+@media (max-width:760px){body .faq{padding:36px 22px}body .faq summary{font-size:17px}}
+
+/* 9h. Booking: bigger heading (graphite on the sunset), a loading note behind the calendar */
+body .book{padding-block:16px 48px}
+body .book-card .l h2{font-size:clamp(38px,4.4vw,54px);color:#2A2C31}
+body .cal-embed,body section.cal{position:relative}
+body .cal-wait{position:absolute;inset:40% 24px auto;text-align:center;color:#F6F0E8;font-size:16px;line-height:26px;z-index:0;margin:0}
+body section.cal .cal-wait{color:#5A4E47}
+body .cal-wait a{color:inherit}
+body .meetings-iframe-container{position:relative;z-index:1}
+
+/* 9i. Footer: logo on top, bigger column headings, even columns, centered fine print */
+footer.site .fbrand{display:flex;justify-content:center;padding-block:44px 4px}
+footer.site .flogo{display:flex;flex-direction:column;align-items:center;gap:10px;color:#F4F4F5;text-decoration:none}
+footer.site .flogo .word{font-size:46px}
+footer.site .flogo .word svg{width:25px;height:32px}
+footer.site .flogo .tag{background:#F4F4F5;color:#2A2C31;font-size:14px;letter-spacing:2px;padding:6px 10px 4px}
+body footer.site .wrap.fcols{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:32px 16px}
+body footer.site .fc b{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:4px}
+body footer.site .motto{font-size:21px}
+body footer.site .fcopy{text-align:center;margin-inline:auto}
+@media (max-width:800px){body footer.site .wrap.fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:500px){
+  body footer.site .wrap.fcols{grid-template-columns:1fr}
+  footer.site .flogo .word{font-size:40px}
+}
+
+/* 9j. Inner pages: tighter gaps between boxes, centered section headings, bigger body text */
+main .blk:not(.alex-s),main .hero-s,.rl .season{margin-top:24px}
+body section.blk{margin-top:24px}
+main .pb-s,main .wyg,main .peek-s,main .cta-band{margin-top:24px}
+main .blk>h2,main .wyg>h2,main .pb-s>h2,main .peek-s>h2{text-align:center}
+main .pb-s p,main .wyg li,main .blk>p{font-size:17px;line-height:27px}
+main .peek-s>p{text-align:center;margin-inline:auto}
+main .faq-s summary{font-size:18px}
+main .faq-s details p{font-size:17px}
+main .journey-s .jn{width:44px;height:44px;flex:0 0 44px;font-size:21px}
