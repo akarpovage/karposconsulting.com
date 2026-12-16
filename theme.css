@@ -111,6 +111,7 @@ main .card.optin,
 .sr .copy,
 main.sc,
 main.pp,
+main.dl,
 .unsub,
 .rl .disc-s .credit{
   background:#F6F0E8 !important;
@@ -122,11 +123,12 @@ main .hero-s{max-width:none;margin-top:32px}
 main .wyg{border-top:1px solid rgba(42,44,49,.12)}   /* replaces the old coral top rule */
 main .blk:not(.alex-s){margin-top:32px}
 .rl .season{margin-top:32px}
-main.sc,main.pp{margin-block:40px 64px}
+main.sc,main.pp,main.dl{margin-block:40px 64px}   /* main.dl = buyer download pages */
 .bk .copy{display:flex;flex-direction:column;gap:20px;align-self:start}
 @media (max-width:760px){
   main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
-  .rl .intro,.rl .season,.bk .copy,.sr .copy,main.sc,main.pp,.unsub{padding:28px 20px;border-radius:22px}
+  .rl .intro,.rl .season,.bk .copy,.sr .copy,main.sc,main.pp,main.dl,.unsub{padding:28px 20px;border-radius:22px}
+  main.dl{margin-inline:12px}   /* keep the download box off the screen edge */
 }
 
 /* ---- 8. Intake and onboarding forms: the whole form sits in one sand box ---- */
