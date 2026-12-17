@@ -1,5 +1,4 @@
-/* =====================================================================
-   Karpos Consulting site theme update (Dec 15, 2026)
+/* ==============================================================   Karpos Consulting site theme update (Dec 15, 2026)
    Loaded last on every page, so these rules win over each page's own
    styles. Delete this one file (and its <link> tags) to undo the change.
 
@@ -308,3 +307,33 @@ main .grid-s:not(.solo) .wyg>h2{text-align:left}
 body .primary{background:linear-gradient(110deg,#E8504A 0%,#FFA36C 100%);color:#2A2C31;font-weight:500;border-color:transparent;border-radius:999px;padding-inline:26px}
 body .primary:hover{filter:brightness(1.04)}
 body .ghost{border:1.5px solid #2A2C31;border-radius:999px;padding-inline:22px}
+/* ---- 10. Homepage visuals (Dec 15 2026, live Dec 17) ---- */
+
+/* Journey steps: icons in the sunset circles instead of numbers */
+body .jnum.jicon .ico{width:24px;height:24px;stroke:var(--graphite);stroke-width:2}
+@media (max-width:700px){body .jnum.jicon .ico{width:20px;height:20px}}
+
+/* Five-layer setup graphic under the journey */
+.layers{margin:8px auto 8px;max-width:760px}
+.layers img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
+.layers figcaption{margin-top:12px;text-align:center;color:#5A4E47;font-size:15px;line-height:22px}
+
+/* Kit strip: 4 cover cards in a row; swipes sideways on phones */
+/* sits in the same sand box as the FAQ, heading and intro centered like every other section */
+body .kitstrip{background:#F6F0E8;border-radius:28px;border:1px solid rgba(42,44,49,.12);max-width:calc(var(--max) - 48px);padding:56px 64px;margin-block:24px;text-align:center}
+.kitstrip h2{margin:0 0 8px}
+.kitstrip>p.muted{margin:0 auto 28px;max-width:620px;font-size:17px;line-height:27px}
+.kitcard{text-align:left;border:1px solid rgba(42,44,49,.08)}
+.kitrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kitcard{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:16px;padding:10px 10px 14px;text-decoration:none;color:var(--graphite);font-weight:500;font-size:15px;line-height:20px;transition:transform .15s ease}
+.kitcard:hover{transform:translateY(-2px)}
+.kitcard img{display:block;width:100%;height:auto;border-radius:10px}
+.kitcard span{padding-inline:4px}
+.kitcard em{font-style:normal;color:#A3352B;margin-left:6px}
+.kitstrip .textlink{display:inline-block;margin-top:20px;color:#A3352B;text-decoration:underline}
+@media (max-width:760px){body .kitstrip{margin-inline:12px;padding:40px 22px}}
+@media (max-width:860px){
+  .kitrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .kitcard{flex:0 0 72vw;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.kitcard{transition:none}}
