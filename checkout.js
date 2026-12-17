@@ -38,7 +38,7 @@ var KARPOS_PAYMENT_LINKS = {
 /* Karpos Consulting: short step before checkout.
    Any live checkout link (<a data-track="begin_checkout" data-product="..." href="PAYMENT LINK">) opens this first.
    It asks for first name, email and what they're working on, sends that to the HubSpot
-   "Kit Checkout Started" form, then goes on to the payment page. "Skip" always goes straight to checkout.
+   "Kit Checkout Started" form, then goes on to the payment page. All three answers are required (no skip), so every buyer is in HubSpot before they pay.
    The follow-up emails for people who don't finish key off this form. Needs forms.js on the page. */
 (function(){
   var FORM = "fa6bc82f-06f2-475d-b7f7-e13ce62f0920";
@@ -61,7 +61,6 @@ var KARPOS_PAYMENT_LINKS = {
     + '.ck .chip[aria-pressed=true]{border-color:#E8504A;background:#FFF4EE}'
     + '.ck .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}'
     + '.ck .go{font:inherit;font-weight:500;border:0;border-radius:999px;padding:13px 22px;background:var(--sun,linear-gradient(110deg,#E8504A,#FFA36C));color:#2A2C31;cursor:pointer}'
-    + '.ck .skip{font:inherit;font-size:14px;color:var(--muted,#5b5d63);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}'
     + '.ck .x{position:absolute;top:14px;right:14px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#5b5d63}'
     + '.ck .err{color:#B3261E;font-size:14px;margin:-6px 0 12px}'
     + '.ck .fine{font-size:12.5px;color:var(--muted,#5b5d63);margin:14px 0 0}';
@@ -84,7 +83,7 @@ var KARPOS_PAYMENT_LINKS = {
       + '<label>What are you working on right now?</label><div class="chips">'
       + STAGES.map(function(s){ return '<button type="button" class="chip" aria-pressed="false" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join("")
       + '</div><p class="err" hidden></p>'
-      + '<div class="row"><button class="go" type="submit">Continue to checkout</button><button class="skip" type="button">Skip</button></div>'
+      + '<div class="row"><button class="go" type="submit">Continue to checkout</button></div>'
       + '<p class="fine">I\'ll only email you about this purchase (plus one reminder if you don\'t finish) and practical tips. Unsubscribe anytime.</p>'
       + '</form></div>';
     document.body.appendChild(bg);
@@ -95,10 +94,6 @@ var KARPOS_PAYMENT_LINKS = {
     document.addEventListener("keydown", onKey);
     bg.addEventListener("click", function(ev){ if (ev.target === bg) close(); });
     bg.querySelector(".x").addEventListener("click", close);
-    bg.querySelector(".skip").addEventListener("click", function(){
-      if (window.kTrack) kTrack("checkout_skip_details", {product: product});
-      location.href = href;
-    });
     bg.querySelectorAll(".chip").forEach(function(c){
       c.addEventListener("click", function(){
         bg.querySelectorAll(".chip").forEach(function(o){ o.setAttribute("aria-pressed", "false"); });
@@ -108,7 +103,7 @@ var KARPOS_PAYMENT_LINKS = {
     bg.querySelector("form").addEventListener("submit", function(ev){
       ev.preventDefault();
       var fn = f.value.trim(), em = e.value.trim();
-      var miss = !fn ? "Add your first name." : !/^\S+@\S+\.\S+$/.test(em) ? "That email looks incomplete. Example: name@business.com" : "";
+      var miss = !fn ? "Add your first name." : !/^\S+@\S+\.\S+$/.test(em) ? "That email looks incomplete. Example: name@business.com" : !stage ? "Pick what you're working on right now." : "";
       if (miss){ err.textContent = miss; err.hidden = false; return; }
       err.hidden = true; go.disabled = true; go.textContent = "One sec...";
       var done = function(){ location.href = href + (href.indexOf("?") < 0 ? "?" : "&") + "email=" + encodeURIComponent(em); };
@@ -122,7 +117,7 @@ var KARPOS_PAYMENT_LINKS = {
 
   document.addEventListener("click", function(ev){
     var a = ev.target.closest && ev.target.closest('a[data-track="begin_checkout"][href]');
-    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    if (!a) return;   // every checkout goes through this step first, even a cmd/ctrl-click
     ev.preventDefault();
     open(a);
   });
