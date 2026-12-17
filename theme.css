@@ -303,3 +303,8 @@ body .cal-embed:has(iframe) .cal-wait,body section.cal:has(iframe) .cal-wait{dis
 main .grid-s{margin-top:24px}
 main .grid-s>.wyg{margin-top:0}
 main .grid-s:not(.solo) .wyg>h2{text-align:left}
+
+/* 9o. Intake and onboarding forms: Next / Submit is the sunset primary button (brand rule: one sunset primary per screen, graphite text) */
+body .primary{background:linear-gradient(110deg,#E8504A 0%,#FFA36C 100%);color:#2A2C31;font-weight:500;border-color:transparent;border-radius:999px;padding-inline:26px}
+body .primary:hover{filter:brightness(1.04)}
+body .ghost{border:1.5px solid #2A2C31;border-radius:999px;padding-inline:22px}
