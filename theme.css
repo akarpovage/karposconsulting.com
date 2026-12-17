@@ -337,3 +337,22 @@ body .kitstrip{background:#F6F0E8;border-radius:28px;border:1px solid rgba(42,44
   .kitcard{flex:0 0 72vw;scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.kitcard{transition:none}}
+
+/* 11. Before and after transition (Dec 17 2026) */
+body #problem .ba-intro{max-width:780px;margin:56px auto 0;padding-top:48px;border-top:1px solid rgba(42,44,49,.14);text-align:center}
+body #problem .ba-intro .pb-turn{margin:0 auto;max-width:30ch}
+body #problem .ba-intro .ba-h{font-family:var(--f-body);font-weight:400;font-size:20px;line-height:30px;color:#5A4E47;margin:18px 0 0}
+body #problem .ba{display:grid;grid-template-columns:1fr 56px 1fr;gap:0 20px;align-items:stretch;margin-top:32px}
+body #problem .ba .before{background:#FFFFFF;border:1px solid rgba(42,44,49,.12)}
+body #problem .ba ul{flex:1;display:flex;flex-direction:column}
+body #problem .ba li{flex:1}
+body #problem .ba-arrow{align-self:center;width:56px;height:56px;border-radius:50%;background:#2A2C31;color:#F6F0E8;display:grid;place-items:center}
+body #problem .ba-arrow .ico{width:24px;height:24px;stroke-width:2}
+@media (max-width:860px){
+  body #problem .ba{grid-template-columns:1fr;gap:0}
+  body #problem .ba-arrow{justify-self:center;margin:-14px 0;position:relative;z-index:1;width:48px;height:48px}
+  body #problem .ba-arrow .ico{transform:rotate(90deg)}
+  body #problem .ba li{flex:0 0 auto}
+  body #problem .ba-intro{margin-top:40px;padding-top:36px}
+  body #problem .ba-intro .ba-h{font-size:17px;line-height:26px}
+}
