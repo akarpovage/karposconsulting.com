@@ -32,7 +32,7 @@ kTrack(a.getAttribute("data-track"),p);
 // Keep UTM tags when someone clicks through to the booking page
 document.addEventListener("DOMContentLoaded",function(){
 try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
-q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
 var s=u.toString();if(!s)return;
 document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
 }catch(e){}
@@ -396,6 +396,8 @@ function visible(id){
 }
 
 const PRE=(()=>{const o={};try{const q=new URLSearchParams(location.search);["firstname","lastname","email","phone","company","website"].forEach(k=>{const v=(q.get(k)||"").trim().slice(0,120);if(v)o[k]=v;});}catch(e){}return o;})();
+// referral link (?ref=name, or saved from an earlier visit): answer "how did you hear" for them
+const REF=(()=>{try{const r=(new URLSearchParams(location.search).get("ref")||localStorage.getItem("kp_ref")||"").trim().slice(0,80);return r;}catch(e){return "";}})();
 if(PRE.firstname)document.getElementById("hello").textContent=`Hi ${PRE.firstname}. Let's figure out what to fix first.`;
 const MIN={you:1.5,wired:1,about:1,goals:2,numbers:1,areas:.5,triage:.5,pm:1.5,fa:1.5,smb:1.5,mp:1.5,wrap:1};
 function render(){
@@ -411,6 +413,7 @@ function render(){
     let filled=0;
     Object.entries(PRE).forEach(([id,v])=>{const el=sec.querySelector("#"+id);if(el&&!el.value){el.value=v;filled++;}});
     if(filled){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in from your booking. Change anything that's off.";sec.children[0].after(n);}
+    if(REF&&k==="wrap"){const h=sec.querySelector("#heard_about"),r=sec.querySelector("#referred_by");if(h&&!h.value)h.value="Referral";if(r&&!r.value)r.value=REF;}
   }
   sec.hidden=false;
   applyConds();

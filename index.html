@@ -41,7 +41,7 @@ kTrack(a.getAttribute("data-track"),p);
 // Keep UTM tags when someone clicks through to the booking page
 document.addEventListener("DOMContentLoaded",function(){
 try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
-q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
 var s=u.toString();if(!s)return;
 document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
 }catch(e){}
@@ -848,7 +848,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 
 <script>
 // pass UTM tags through to the booking calendar
-(function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
 </script>
 <script>
 // a booking fires book_call_complete, then sends the visitor to the intake form with name and email filled in
