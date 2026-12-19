@@ -1,5 +1,29 @@
-/* PAYMENT LINKS: paste each HubSpot payment link between the quotes. Leave it empty and the button stays "Coming soon".
-   Fill one in and every button for that product on the site (Resource library, Start Strong page) turns into a live checkout button. */
+/* ==========================================================================
+   checkout.js : kit and Playbook checkout buttons
+   --------------------------------------------------------------------------
+   This file has two parts:
+     Part 1: PAYMENT LINKS. Turns "Coming soon" buttons into live
+             "Get the kit" / "Get the Playbook" buttons once a HubSpot payment
+             link is pasted in below.
+     Part 2: CHECKOUT POP-UP. Before sending a buyer to the payment page, asks
+             for first name, email and what they're working on, and saves that
+             to HubSpot so every buyer is in the CRM before they pay.
+   Needs:
+     forms.js on the same page (Part 2 uses it to send to HubSpot)
+   Safe to change:
+     The payment links, CHECKOUT_FORM_ID, the WORKING_ON_OPTIONS list, and
+     the wording inside the pop-up
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PART 1: PAYMENT LINKS
+   Paste each HubSpot payment link between the quotes. Leave it empty and the
+   button stays "Coming soon". Fill one in and every button for that product
+   on the site (Resource library, service pages) turns into a live checkout
+   button. The product name on the left must match the button's
+   data-product="..." text exactly.
+   ========================================================================== */
 var KARPOS_PAYMENT_LINKS = {
   "The Start Strong Playbook": "https://247909900.hs-sites-na2.com/hs/payments/4rNQchg2tTkj?referrer=PAYMENT_LINK",
   "The Build Right Playbook": "https://247909900.hs-sites-na2.com/hs/payments/6SXNDQk2?referrer=PAYMENT_LINK",
@@ -17,38 +41,71 @@ var KARPOS_PAYMENT_LINKS = {
   "Follow-Up & Reviews Kit": "https://247909900.hs-sites-na2.com/hs/payments/nzWXJMZP6SDs?referrer=PAYMENT_LINK",
   "Fees & Reconciliation Kit": "https://247909900.hs-sites-na2.com/hs/payments/Nm6FPGDqC7ts?referrer=PAYMENT_LINK"
 };
+
 (function(){
-  function swap(){
-    document.querySelectorAll('button[data-product][disabled]').forEach(function(b){
-      var name = b.getAttribute("data-product"), url = (KARPOS_PAYMENT_LINKS[name] || "").trim();
-      if (!/^https:\/\//.test(url)) return;
-      var a = document.createElement("a");
-      a.className = b.className; a.href = url;
-      a.setAttribute("data-track", "begin_checkout"); a.setAttribute("data-product", name);
-      if (b.hasAttribute("data-loc")) a.setAttribute("data-loc", b.getAttribute("data-loc"));
-      a.textContent = /Playbook/.test(name) ? "Get the Playbook" : "Get the kit";
-      b.replaceWith(a);
-      document.querySelectorAll('[data-soon-for]').forEach(function(n){ if (n.getAttribute("data-soon-for") === name) n.hidden = true; });
-      document.querySelectorAll('[data-live-for]').forEach(function(n){ if (n.getAttribute("data-live-for") === name) n.hidden = false; });
+
+  // Finds every "Coming soon" product button and swaps it for a live link
+  function turnOnLiveCheckoutButtons(){
+    document.querySelectorAll('button[data-product][disabled]').forEach(function(comingSoonButton){
+      var productName = comingSoonButton.getAttribute("data-product");
+      var paymentLink = (KARPOS_PAYMENT_LINKS[productName] || "").trim();
+
+      // No real link pasted in yet: leave the "Coming soon" button alone
+      if (!/^https:\/\//.test(paymentLink)) return;
+
+      // Build the live button, copying the old button's look and tracking tags
+      var liveButton = document.createElement("a");
+      liveButton.className = comingSoonButton.className;
+      liveButton.href = paymentLink;
+      liveButton.setAttribute("data-track", "begin_checkout");   // analytics + opens the Part 2 pop-up
+      liveButton.setAttribute("data-product", productName);
+      if (comingSoonButton.hasAttribute("data-loc")) liveButton.setAttribute("data-loc", comingSoonButton.getAttribute("data-loc"));
+      liveButton.textContent = /Playbook/.test(productName) ? "Get the Playbook" : "Get the kit";
+      comingSoonButton.replaceWith(liveButton);
+
+      // Hide any "coming soon" notes for this product, and show its "available now" notes
+      document.querySelectorAll('[data-soon-for]').forEach(function(note){
+        if (note.getAttribute("data-soon-for") === productName) note.hidden = true;
+      });
+      document.querySelectorAll('[data-live-for]').forEach(function(note){
+        if (note.getAttribute("data-live-for") === productName) note.hidden = false;
+      });
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
+
+  // Run once the page is ready
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", turnOnLiveCheckoutButtons);
+  else turnOnLiveCheckoutButtons();
 })();
 
-/* Karpos Consulting: short step before checkout.
-   Any live checkout link (<a data-track="begin_checkout" data-product="..." href="PAYMENT LINK">) opens this first.
-   It asks for first name, email and what they're working on, sends that to the HubSpot
-   "Kit Checkout Started" form, then goes on to the payment page. All three answers are required (no skip), so every buyer is in HubSpot before they pay.
-   The follow-up emails for people who don't finish key off this form. Needs forms.js on the page. */
+
+/* ==========================================================================
+   PART 2: CHECKOUT POP-UP
+   Any live checkout link opens this pop-up first. All three answers are
+   required (no skip). The answers go to the HubSpot "Kit Checkout Started"
+   form, then the buyer goes on to the payment page. The follow-up emails for
+   people who don't finish paying key off this form.
+   ========================================================================== */
 (function(){
-  var FORM = "fa6bc82f-06f2-475d-b7f7-e13ce62f0920";
-  var STAGES = [
+
+  /* ---- Settings ---------------------------------------------------------- */
+
+  // HubSpot "Kit Checkout Started" form ID (HubSpot > Marketing > Forms)
+  var CHECKOUT_FORM_ID = "fa6bc82f-06f2-475d-b7f7-e13ce62f0920";
+
+  // The "What are you working on right now?" choices.
+  // Left = the value saved in HubSpot, right = what the buyer sees.
+  var WORKING_ON_OPTIONS = [
     ["starting", "Starting a business"],
     ["launching", "Launching a new product or service"],
     ["organizing", "Getting organized"],
     ["growing", "Getting more customers"]
   ];
-  var css = ''
+
+
+  /* ---- Pop-up styles (brand colors and rounded corners) ------------------ */
+
+  var popupStyles = ''
     + '.ck-bg{position:fixed;inset:0;background:rgba(42,44,49,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}'
     + '.ck{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:28px 26px 24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:calc(100vh - 32px);overflow:auto}'
     + '.ck::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:20px 20px 0 0;background:var(--sun,linear-gradient(110deg,#E8504A,#FFA36C))}'
@@ -64,61 +121,119 @@ var KARPOS_PAYMENT_LINKS = {
     + '.ck .x{position:absolute;top:14px;right:14px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#5b5d63}'
     + '.ck .err{color:#B3261E;font-size:14px;margin:-6px 0 12px}'
     + '.ck .fine{font-size:12.5px;color:var(--muted,#5b5d63);margin:14px 0 0}';
-  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  var styleTag = document.createElement("style");
+  styleTag.textContent = popupStyles;
+  document.head.appendChild(styleTag);
 
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
-  function open(link){
-    var product = link.getAttribute("data-product") || "Kit";
-    var href = link.href, stage = "";
-    var bg = document.createElement("div");
-    bg.className = "ck-bg";
-    bg.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ck-h">'
+  /* ---- Helpers ----------------------------------------------------------- */
+
+  // Makes text safe to put inside the page (stops stray < > & " from breaking it)
+  function makeSafeText(text){
+    return String(text).replace(/[&<>"]/g, function(character){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[character];
+    });
+  }
+
+
+  /* ---- The pop-up -------------------------------------------------------- */
+
+  function openCheckoutPopup(checkoutLink){
+    var productName = checkoutLink.getAttribute("data-product") || "Kit";
+    var paymentPageUrl = checkoutLink.href;
+    var chosenWorkingOn = "";
+
+    // Step 1: build the dark background and the form
+    var popupBackground = document.createElement("div");
+    popupBackground.className = "ck-bg";
+    popupBackground.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ck-h">'
       + '<button class="x" type="button" aria-label="Close">&times;</button>'
       + '<h2 id="ck-h">Great pick!</h2>'
-      + '<p>Tell me who the <strong>' + esc(product) + '</strong> is for. You\'ll pay on the next screen, and your files open right after. A copy comes by email too.</p>'
+      + '<p>Tell me who the <strong>' + makeSafeText(productName) + '</strong> is for. You\'ll pay on the next screen, and your files open right after. A copy comes by email too.</p>'
       + '<form novalidate>'
       + '<label for="ck-f">First name</label><input id="ck-f" type="text" autocomplete="given-name">'
       + '<label for="ck-e">Email</label><input id="ck-e" type="email" autocomplete="email">'
       + '<label>What are you working on right now?</label><div class="chips">'
-      + STAGES.map(function(s){ return '<button type="button" class="chip" aria-pressed="false" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join("")
+      + WORKING_ON_OPTIONS.map(function(option){
+          return '<button type="button" class="chip" aria-pressed="false" data-v="' + option[0] + '">' + option[1] + '</button>';
+        }).join("")
       + '</div><p class="err" hidden></p>'
       + '<div class="row"><button class="go" type="submit">Continue to checkout</button></div>'
       + '<p class="fine">I\'ll only email you about this purchase (plus one reminder if you don\'t finish) and practical tips. Unsubscribe anytime.</p>'
       + '</form></div>';
-    document.body.appendChild(bg);
-    var f = bg.querySelector("#ck-f"), e = bg.querySelector("#ck-e"), err = bg.querySelector(".err"), go = bg.querySelector(".go");
-    f.focus();
-    function close(){ bg.remove(); document.removeEventListener("keydown", onKey); }
-    function onKey(ev){ if (ev.key === "Escape") close(); }
-    document.addEventListener("keydown", onKey);
-    bg.addEventListener("click", function(ev){ if (ev.target === bg) close(); });
-    bg.querySelector(".x").addEventListener("click", close);
-    bg.querySelectorAll(".chip").forEach(function(c){
-      c.addEventListener("click", function(){
-        bg.querySelectorAll(".chip").forEach(function(o){ o.setAttribute("aria-pressed", "false"); });
-        c.setAttribute("aria-pressed", "true"); stage = c.getAttribute("data-v");
+    document.body.appendChild(popupBackground);
+
+    var firstNameInput = popupBackground.querySelector("#ck-f");
+    var emailInput = popupBackground.querySelector("#ck-e");
+    var errorMessage = popupBackground.querySelector(".err");
+    var continueButton = popupBackground.querySelector(".go");
+    firstNameInput.focus();
+
+    // Step 2: closing the pop-up (X button, Escape key, or clicking outside it)
+    function closePopup(){
+      popupBackground.remove();
+      document.removeEventListener("keydown", closeOnEscape);
+    }
+    function closeOnEscape(keyEvent){ if (keyEvent.key === "Escape") closePopup(); }
+    document.addEventListener("keydown", closeOnEscape);
+    popupBackground.addEventListener("click", function(clickEvent){ if (clickEvent.target === popupBackground) closePopup(); });
+    popupBackground.querySelector(".x").addEventListener("click", closePopup);
+
+    // Step 3: picking one "What are you working on" choice (only one at a time)
+    popupBackground.querySelectorAll(".chip").forEach(function(choiceButton){
+      choiceButton.addEventListener("click", function(){
+        popupBackground.querySelectorAll(".chip").forEach(function(otherChoice){ otherChoice.setAttribute("aria-pressed", "false"); });
+        choiceButton.setAttribute("aria-pressed", "true");
+        chosenWorkingOn = choiceButton.getAttribute("data-v");
       });
     });
-    bg.querySelector("form").addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var fn = f.value.trim(), em = e.value.trim();
-      var miss = !fn ? "Add your first name." : !/^\S+@\S+\.\S+$/.test(em) ? "That email looks incomplete. Example: name@business.com" : !stage ? "Pick what you're working on right now." : "";
-      if (miss){ err.textContent = miss; err.hidden = false; return; }
-      err.hidden = true; go.disabled = true; go.textContent = "One sec...";
-      var done = function(){ location.href = href + (href.indexOf("?") < 0 ? "?" : "&") + "email=" + encodeURIComponent(em); };
-      if (!window.kSubmit){ done(); return; }
-      kSubmit(FORM, {firstname: fn, email: em, checkout_product: product, checkout_stage: stage})
-        .then(function(){ if (window.kTrack) kTrack("checkout_details", {product: product, stage: stage}); })
+
+    // Step 4: when they hit "Continue to checkout"
+    popupBackground.querySelector("form").addEventListener("submit", function(submitEvent){
+      submitEvent.preventDefault();
+      var firstName = firstNameInput.value.trim();
+      var email = emailInput.value.trim();
+
+      // Check all three answers before sending
+      var problem = !firstName ? "Add your first name."
+                  : !/^\S+@\S+\.\S+$/.test(email) ? "That email looks incomplete. Example: name@business.com"
+                  : !chosenWorkingOn ? "Pick what you're working on right now."
+                  : "";
+      if (problem){ errorMessage.textContent = problem; errorMessage.hidden = false; return; }
+
+      errorMessage.hidden = true;
+      continueButton.disabled = true;
+      continueButton.textContent = "One sec...";
+
+      // Step 5: go to the payment page, with their email filled in for them
+      var goToPaymentPage = function(){
+        location.href = paymentPageUrl + (paymentPageUrl.indexOf("?") < 0 ? "?" : "&") + "email=" + encodeURIComponent(email);
+      };
+
+      // No forms.js on the page: skip HubSpot and go straight to payment
+      if (!window.kSubmit){ goToPaymentPage(); return; }
+
+      // Save to HubSpot, log the analytics event, then go to payment.
+      // If HubSpot fails, the buyer still gets to pay.
+      kSubmit(CHECKOUT_FORM_ID, {
+        firstname: firstName,
+        email: email,
+        checkout_product: productName,
+        checkout_stage: chosenWorkingOn
+      })
+        .then(function(){ if (window.kTrack) kTrack("checkout_details", {product: productName, stage: chosenWorkingOn}); })
         .catch(function(){})
-        .then(done);
+        .then(goToPaymentPage);
     });
   }
 
-  document.addEventListener("click", function(ev){
-    var a = ev.target.closest && ev.target.closest('a[data-track="begin_checkout"][href]');
-    if (!a) return;   // every checkout goes through this step first, even a cmd/ctrl-click
-    ev.preventDefault();
-    open(a);
+
+  /* ---- Open the pop-up when any live checkout link is clicked ------------ */
+
+  document.addEventListener("click", function(clickEvent){
+    var checkoutLink = clickEvent.target.closest && clickEvent.target.closest('a[data-track="begin_checkout"][href]');
+    if (!checkoutLink) return;
+    clickEvent.preventDefault();   // every checkout goes through the pop-up first, even a cmd/ctrl-click
+    openCheckoutPopup(checkoutLink);
   });
 })();
