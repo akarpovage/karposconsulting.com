@@ -30,7 +30,7 @@ try{gtag("event",a.getAttribute("data-track"),{location:"links",page:location.pa
 // Pass UTM tags (e.g. ?utm_source=instagram) through to every link on this page
 document.addEventListener("DOMContentLoaded",function(){
 try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
-q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
 var s=u.toString();if(!s)return;
 document.querySelectorAll("a.lk[href^='/']").forEach(function(a){a.setAttribute("href",a.getAttribute("href")+(a.getAttribute("href").indexOf("?")<0?"?":"&")+s);});
 }catch(e){}

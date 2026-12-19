@@ -32,7 +32,7 @@ kTrack(a.getAttribute("data-track"),p);
 // Keep UTM tags when someone clicks through to the booking page
 document.addEventListener("DOMContentLoaded",function(){
 try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
-q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
 var s=u.toString();if(!s)return;
 document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
 }catch(e){}
@@ -188,7 +188,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <div class="meetings-iframe-container" id="hs-meetings" data-src="https://meetings-na2.hubspot.com/alex-karpovage?embed=true"></div>
 <script>
 // pass UTM tags through to the booking calendar
-(function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
 </script>
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 <noscript><p class="muted">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
@@ -204,6 +204,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 </div><div class="wrap"><p class="small fcopy fdisc" style="opacity:.8;max-width:900px;margin-bottom:10px">Karpos Consulting provides business consulting and educational resources. We are not a law firm, CPA firm or financial advisor, and nothing on this site is legal, tax, accounting or financial advice. Results depend on your business and the work you put in. Asana, Zapier, HubSpot and other product names belong to their owners. We are not affiliated with them.</p><p class="small fcopy">© 2026 Karpos Consulting, LLC · <a href="terms.html">Terms of sale</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
 <script>
+// Remember a referral link (?ref=name) in case they book later from another page
+try{var kr=new URLSearchParams(location.search).get("ref");if(kr)localStorage.setItem("kp_ref",kr.trim().slice(0,80));}catch(x){}
 // HubSpot's meetings embed posts this message when someone books. That's the main conversion.
 var kBooked=false;
 window.addEventListener("message",function(e){
@@ -213,6 +215,8 @@ window.addEventListener("message",function(e){
   var q=new URLSearchParams();
   try{var c=e.data.meetingsPayload.bookingResponse.postResponse.contact||{};
     if(c.firstName)q.set("firstname",c.firstName);if(c.lastName)q.set("lastname",c.lastName);if(c.email)q.set("email",c.email);}catch(x){}
+  // a referral link (?ref=name) rides along so the intake form can thank the right person
+  try{var r=new URLSearchParams(location.search).get("ref")||localStorage.getItem("kp_ref");if(r)q.set("ref",r.slice(0,80));}catch(x){}
   var url="/intake.html"+(q.toString()?"?"+q.toString():"");
   var go=function(){if(go.done)return;go.done=true;location.href=url;};
   try{gtag("event","book_call_complete",{source:"hubspot_meetings",event_callback:go});}catch(x){}
