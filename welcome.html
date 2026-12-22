@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | Karpos Consulting</title>
+<meta name="description" content="See what's slowing your business down and where to start. A three-minute walkthrough from Karpos Consulting.">
+<!-- noindex: the homepage is the page Google should rank. This one is for social, ads, email and the contact card. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://karposconsulting.com/welcome.html">
+<meta property="og:title" content="If you stepped away for two weeks, what would break?">
+<meta property="og:description" content="A three-minute walkthrough from Karpos Consulting.">
+<meta property="og:url" content="https://karposconsulting.com/welcome.html">
+<meta property="og:image" content="https://karposconsulting.com/og-image.png?v=2">
+<meta name="theme-color" content="#202226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%22.36%22%3E%3Cstop offset=%220%22 stop-color=%22%23E8504A%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FFA36C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2224%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2238%22 fill=%22%232A2C31%22 text-anchor=%22middle%22%3EK%3C/text%3E%3Cg transform=%22translate(36.5 22.5) scale(.92)%22%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%228.5%22 fill=%22%232A2C31%22/%3E%3Cpath d=%22M5 16.6 C5.8 14.6 7.4 13.3 9.4 12.9%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%22.7%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10.6 11.4 C13 7.6 17.2 7 19.8 8.6 C18 12 14 13.8 10.6 11.4 Z%22 fill=%22%232A2C31%22/%3E%3C/g%3E%3C/svg%3E%0A">
+<!-- Remember that this visitor came through Welcome, so book.html can report it with the booking -->
+<script>try{sessionStorage.setItem("kp_path","welcome")}catch(e){}</script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXDYTY34CY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-EXDYTY34CY");
+// kTrack(name, params): one place for every GA4 event
+window.kTrack=function(name,params){try{gtag("event",name,params||{});}catch(e){}};
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest("[data-track]");
+if(!a||a.disabled||a.getAttribute("aria-disabled")==="true")return;
+var p={location:a.getAttribute("data-loc")||"",page:location.pathname};
+if(a.getAttribute("data-guide"))p.guide=a.getAttribute("data-guide");
+if(a.getAttribute("data-product"))p.product=a.getAttribute("data-product");
+kTrack(a.getAttribute("data-track"),p);
+});
+// Keep UTM tags when someone clicks through to the booking page
+document.addEventListener("DOMContentLoaded",function(){
+try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
+var s=u.toString();if(!s)return;
+document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
+}catch(e){}
+});
+</script>
+<!-- HubSpot tracking -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/247909900.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Brand colors and shared rules (from the Karpos Brand Guide) ---------- */
+:root{
+  color-scheme:dark;
+  --sand:#F6F0E8; --tan:#F1E4D3; --graphite:#2A2C31; --slate:#8C9BAF; --peach:#FFA36C;
+  --sunset:linear-gradient(110deg,#E8504A 0%,#FFA36C 100%);
+  --ink:var(--sand);              /* text color in the night scenes; switches in daylight */
+  --head:76px; --foot:92px;       /* room kept for the top bar and the bottom progress line */
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#1b1d21;color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;transition:color 1.2s}
+h1,h2{font:400 clamp(33px,4.7vw,60px)/1.08 Marcellus,Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--sunset);color:var(--graphite);font-weight:500;text-decoration:none;white-space:nowrap}
+.primary:hover{filter:brightness(1.07)}
+.small{font-size:14px;line-height:1.45;opacity:.82}
+
+/* The two drawing layers behind the words: the 3D world and the threads between tasks */
+#world,#threads{position:fixed;inset:0;width:100%;height:100%;display:block}
+#threads{pointer-events:none}
+
+/* ---------- Top bar ---------- */
+header{position:fixed;z-index:5;inset:0 0 auto;height:var(--head);padding:0 max(3vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* a soft shade behind the top bar, so map lines never run behind the logo */
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -36px;pointer-events:none;background:linear-gradient(#202226 62%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 Marcellus,Georgia,serif}
+.logo svg{width:15px;height:20px;margin-left:2px;vertical-align:-1px}
+.logo b{font:600 11px/1 "Josefin Sans",sans-serif;letter-spacing:1.5px;padding:6px 7px 4px;border-radius:4px;background:var(--ink);color:var(--graphite)}
+.outline{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+
+/* ---------- Scenes: one is on screen at a time ---------- */
+.scene{position:fixed;z-index:2;inset:var(--head) 0 var(--foot);padding:8px max(5vw,20px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.scene.on{visibility:visible;opacity:1;transition:opacity .6s .45s,visibility 0s .4s}
+.scene>*{flex:none}
+/* Headlines arrive word by word, the way an AI answers */
+.w{display:inline-block;opacity:0}
+.on .w{animation:word .5s calc(.55s + var(--i)*70ms) both}
+@keyframes word{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+
+/* Welcome */
+#welcome{align-items:center;justify-content:flex-start;text-align:center;padding-top:clamp(12px,9vh,100px);gap:22px}
+#welcome h1{max-width:15em}
+#welcome form{width:min(560px,100%);display:flex;gap:6px;padding:7px;border-radius:99px;background:rgba(42,44,49,.88);border:1.5px solid rgba(246,240,232,.38)}
+#welcome form:focus-within{border-color:var(--peach);box-shadow:0 0 60px rgba(232,80,74,.4)}
+#welcome input{flex:1;background:none;border:0;outline:0;padding:0 8px 0 20px;font-size:18px}
+#welcome input::placeholder{color:var(--sand);opacity:.75}
+
+/* Meet Alex */
+#meet{align-items:center;text-align:center;gap:20px}
+#meet h2{font-size:clamp(28px,3.6vw,46px)}
+#video{position:relative;width:min(780px,100%,calc((100vh - 390px)*1.78));min-width:min(100%,320px);aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:linear-gradient(110deg,#E8504A,#FFA36C,#E8504A,#FFA36C);background-size:300% 100%;animation:drift 18s linear infinite;color:var(--graphite);display:grid;place-items:center;box-shadow:0 0 120px rgba(232,80,74,.38)}
+@keyframes drift{to{background-position:-300% 0}}
+#play{display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:none;color:var(--graphite);font-weight:500}
+#play span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--graphite)}
+#play small{font-size:14px;font-weight:400;padding:0 12px}
+#play,#caption{grid-area:1/1}
+#caption{padding:0 8%;font:400 clamp(20px,3.1vw,36px)/1.2 Marcellus,Georgia,serif;text-wrap:balance}
+#bar{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--graphite)}
+.playing #play{display:none}
+
+/* The three "threads" scenes: words on the left, the map of tasks on the right */
+.split{padding-right:54vw}
+.split h2{font-size:clamp(33px,4vw,54px)}
+.split>*+*{margin-top:22px}
+/* A soft graphite shade keeps the map lines from running behind the words */
+.split::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#222429 0 34%,transparent 58%);-webkit-mask:linear-gradient(transparent 5%,#000 30% 80%,transparent);mask:linear-gradient(transparent 5%,#000 30% 80%,transparent)}
+#net{position:fixed;z-index:3;left:48vw;right:4vw;top:calc(var(--head) + 2vh);bottom:calc(var(--foot) + 2vh);visibility:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
+#net.on{visibility:visible;opacity:1;transition:opacity .8s .4s}
+#net>*{position:absolute;transform:translate(-50%,-50%)}
+.task{pointer-events:auto;min-height:48px;padding:8px 18px;border-radius:99px;border:1.5px solid rgba(246,240,232,.45);background:var(--graphite);color:var(--sand);font-weight:500;font-size:16px;line-height:1.2;transition:background .3s,color .3s,box-shadow .3s}
+.task:hover:enabled{border-color:var(--peach)}
+.task[aria-pressed=true],.connected .task{background:var(--sunset);color:var(--graphite);border-color:transparent;box-shadow:0 0 34px rgba(232,80,74,.5)}
+.task:disabled{cursor:default}
+#you{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--sand);color:var(--graphite);font:400 29px/1 Marcellus,Georgia,serif}
+.week{display:flex;gap:3px;height:44px;max-width:520px}
+.week i{flex:1;border-radius:3px;background:rgba(246,240,232,.2)}
+.week i.lit{background:var(--peach)}
+.on .week i.lit{animation:light .4s calc(1.4s + var(--i)*55ms) both}
+@keyframes light{from{background:rgba(246,240,232,.2);transform:scaleY(.4)}}
+
+/* The last scenes: words sit in solid graphite boxes so map lines never run behind them */
+.box{background:var(--graphite);color:var(--sand);border:1px solid rgba(246,240,232,.17);border-radius:28px;padding:clamp(20px,3vw,40px)}
+#fit .box{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,4vw,56px)}
+#fit h2{grid-column:1/-1;font-size:clamp(28px,3.6vw,46px)}
+.choices{display:grid;gap:10px;align-content:start}
+.choices button{text-align:left;min-height:58px;padding:10px 22px;border-radius:29px;border:1.5px solid rgba(246,240,232,.45);background:none;font-weight:500}
+.choices button:hover{border-color:var(--peach)}
+.choices button[aria-pressed=true]{background:var(--sand);color:var(--graphite);border-color:var(--sand)}
+#answer{background:#363940;color:var(--sand);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:276px}
+#answer h3{font:400 34px/1.1 Marcellus,Georgia,serif;margin:0}
+#answer .plain{color:var(--peach);font-weight:500}
+#answer .primary{margin-top:auto;align-self:flex-start}
+
+/* How it works: a route across the map */
+#route h2{align-self:center;padding:16px 32px;border-radius:28px;text-align:center;font-size:clamp(27px,3.4vw,44px)}
+#trail{position:relative;width:min(1240px,100%);height:min(50vh,430px);margin:14px auto}
+#trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#trail path{fill:none;stroke:url(#sun);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on #trail path{animation:walk 3s .7s ease-in-out forwards}
+@keyframes walk{to{stroke-dashoffset:0}}
+.stop{position:absolute;width:19%;transform:translateX(-50%)}
+.stop i{display:block;width:26px;height:26px;margin:-13px auto 12px;border-radius:50%;background:var(--sunset);border:5px solid #1b1d21;box-shadow:0 0 26px rgba(232,80,74,.8)}
+.stop div{padding:14px 16px;border-radius:16px;font-size:15px;line-height:1.4}
+.stop strong{display:block;font:400 20px/1.15 Marcellus,Georgia,serif;margin-bottom:5px}
+#route .primary{align-self:center}
+
+/* Your call */
+#call .box{width:min(980px,100%);margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:24px clamp(24px,4vw,56px);align-items:center}
+#call h2{font-size:clamp(30px,3.9vw,50px)}
+#call .box>div{display:grid;gap:18px;justify-items:start}
+#call dl{margin:0;background:#363940;border-radius:16px;padding:24px;display:grid;gap:16px}
+#call .later{border-top:1px solid rgba(246,240,232,.17);padding-top:18px}
+#call dt{font-size:14px;opacity:.8}
+#call dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+
+/* ---------- Bottom progress: an elevation line the sun climbs ---------- */
+footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(3vw,16px) 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.step{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;display:grid;place-items:center}
+.step:disabled{opacity:.3;cursor:default}
+#rail{position:relative;height:60px;max-width:760px;width:100%;justify-self:center}
+#rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rail path{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#rail button{position:absolute;top:0;height:100%;width:12.5%;transform:translateX(-50%);border:0;background:none;border-radius:12px;font-size:0}
+#marker{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--sunset);box-shadow:0 0 24px #E8504A;transition:left 1.4s cubic-bezier(.6,0,.2,1),top 1.4s cubic-bezier(.6,0,.2,1);pointer-events:none}
+
+/* ---------- Phones and narrow windows ---------- */
+@media(max-width:860px){
+  :root{--head:66px;--foot:74px}
+  body{font-size:16px}
+  .logo{font-size:24px}.logo b{font-size:9px;padding:5px 5px 3px}
+  .outline{padding:0 14px;font-size:14px}
+  .split{padding-right:max(5vw,20px);justify-content:flex-start;bottom:calc(var(--foot) + 36vh)}
+  .split::before{display:none}
+  .split>*+*,.split>:first-child{margin-top:10px}
+  .split .primary{min-height:46px}
+  #play span{width:60px;height:60px}#play{gap:8px}
+  .split h2{font-size:clamp(27px,5.4vw,40px)}
+  .week{height:16px;gap:2px}
+  #net{left:12px;right:12px;top:auto;bottom:var(--foot);height:36vh}
+  .task{font-size:14px;padding:6px 12px;min-height:44px;max-width:138px}
+  #you{width:72px;height:72px;font-size:21px}
+  #fit .box,#call .box{grid-template-columns:minmax(0,1fr);border-radius:22px;gap:14px}
+  #call .box{padding:16px 18px}#call dl{gap:8px;padding:14px}
+  #answer p{line-height:1.42}#call .later{padding-top:12px}#call p{line-height:1.42}
+  .choices{gap:7px}.choices button{min-height:44px;padding:8px 18px;line-height:1.25}
+  #answer{min-height:0;padding:18px;gap:8px}#answer h3{font-size:26px}
+  #call .box>div{gap:12px}#call dl{padding:16px;gap:10px}
+  /* The route turns into a vertical trail */
+  #route{justify-content:flex-start}
+  #route h2{padding:10px 20px;border-radius:22px}
+  #trail{height:auto;padding-left:34px;display:grid;gap:8px;margin:12px 0}
+  #trail svg{display:none}
+  #trail::before{content:"";position:absolute;left:11px;top:14px;bottom:24px;width:5px;border-radius:9px;background:linear-gradient(#E8504A,#FFA36C)}
+  .stop{position:relative;width:auto;left:auto!important;top:auto!important;transform:none}
+  .stop i{position:absolute;left:-34px;top:12px;margin:0}
+  .stop div{padding:9px 14px;font-size:14px}.stop strong{font-size:18px;margin-bottom:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="threads" aria-hidden="true"></canvas>
+
+<noscript><p style="position:fixed;z-index:9;inset:40% 24px auto;text-align:center">This page needs JavaScript. <a href="/">Go to the full site</a>.</p></noscript>
+
+<header>
+  <a class="logo" href="#welcome" aria-label="Karpos Consulting, back to the start">
+    <span>Karpos<svg viewBox="0 0 22 28" aria-hidden="true"><defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#E8504A"/><stop offset="1" stop-color="#FFA36C"/></linearGradient></defs><circle cx="10" cy="19.5" r="8.5" fill="url(#sun)"/><path d="M5 16.6C5.8 14.6 7.4 13.3 9.4 12.9" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/><path d="M10.6 11.4C13 7.6 17.2 7 19.8 8.6 18 12 14 13.8 10.6 11.4Z" fill="currentColor"/></svg></span>
+    <b>CONSULTING</b>
+  </a>
+  <a class="outline" href="/book.html" data-track="book_call_click" data-loc="welcome-header">Book my free call</a>
+</header>
+
+<main>
+  <section class="scene" id="welcome">
+    <h1 data-stream><span id="hello">Welcome</span>. What's your business called?</h1>
+    <form id="start">
+      <input id="business" maxlength="40" autocomplete="organization" aria-label="Your business name" placeholder="Your business name">
+      <button class="primary">Start</button>
+    </form>
+    <p class="small">Takes about three minutes. No sign-up, and nothing you type here is saved.<br><a href="/" data-track="full_site_click" data-loc="welcome">Go to the full site instead</a></p>
+  </section>
+
+  <section class="scene" id="meet">
+    <h2 id="nice"></h2>
+    <!-- WELCOME VIDEO: when it's filmed, replace everything inside #video with
+         <video src="welcome.mp4" controls playsinline style="width:100%;height:100%;object-fit:cover"></video> -->
+    <div id="video">
+      <button id="play"><span><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 3 27 17 4 31Z" fill="#FFA36C" stroke="#FFA36C" stroke-width="4" stroke-linejoin="round"/></svg></span>Play the welcome, 75 seconds<small>Stand-in until the video is filmed. Plays the script as captions.</small></button>
+      <p id="caption" aria-live="polite"></p>
+      <div id="bar"></div>
+    </div>
+    <button class="primary" data-next>Continue</button>
+  </section>
+
+  <section class="scene split" id="test">
+    <h2 data-stream>If you stepped away for two weeks, what would break?</h2>
+    <p id="count" aria-live="polite">Tap everything that would stop without you.</p>
+    <div><button class="primary" data-next>Show me why</button></div>
+  </section>
+
+  <section class="scene split" id="problem">
+    <h2 data-stream>Most businesses run on the owner</h2>
+    <p id="picked"></p>
+    <div class="week" id="week" role="img" aria-label="36 percent of the week goes to admin"></div>
+    <p>The average owner spends about 16 hours a week on admin. That's 36% of the week. <span class="small">Source: Time etc / Censuswide survey of 251 U.S. owners, 2023</span></p>
+    <div><button class="primary" data-next>Show me the fix</button></div>
+  </section>
+
+  <section class="scene split" id="fix">
+    <h2 data-stream>Most owners don't need to work harder. They need systems that don't depend on them.</h2>
+    <p id="fixText" aria-live="polite"></p>
+    <div><button class="primary" id="connect"></button></div>
+  </section>
+
+  <section class="scene" id="fit">
+    <div class="box">
+      <h2>Which one sounds like you?</h2>
+      <div class="choices" id="choices"></div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="route">
+    <h2 class="box">How we'd work together</h2>
+    <div id="trail"><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M100 190C170 190 210 40 300 40S420 170 500 170 610 20 700 20 820 110 900 110"/></svg></div>
+    <button class="primary" data-next>See my recap</button>
+  </section>
+
+  <section class="scene" id="call">
+    <div class="box">
+      <div>
+        <h2 id="callTitle"></h2>
+        <p>It's 30 minutes on Google Meet. You'll leave with a clear next step, even if we never work together.</p>
+        <a class="primary" href="/book.html" data-track="book_call_click" data-loc="welcome-recap">Book my free call</a>
+        <p class="later">Not ready to talk yet? The free Business Health Check takes 3 minutes and shows what to fix first.</p>
+        <a class="outline" href="/health-check.html" data-track="health_check_click" data-loc="welcome">Take the Health Check</a>
+      </div>
+      <dl id="recap"></dl>
+    </div>
+  </section>
+
+  <div id="net"><div id="you">You</div></div>
+</main>
+
+<footer>
+  <button class="step" id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button>
+  <nav id="rail" aria-label="Sections"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path id="hill"/></svg><div id="marker"></div></nav>
+  <button class="step" id="next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 6 6-6 6"/></svg></button>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* =====================================================================
+   1. WORDS AND SETTINGS. Most edits happen in this part.
+   ===================================================================== */
+const find = selector => document.querySelector(selector);
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* One line per scene. The numbers tell the 3D world what to show:
+   planet 1 = seen from space, 0 = down on the ground
+   day    0 = night graphite, 0.5 = full sunrise
+   height, tilt = where the camera sits and how far down it looks (degrees)
+   sun    = how far the sun is above the horizon                         */
+const scenes = [
+  {id:'welcome', label:'Welcome',      planet:1, day:0,   height:4,  tilt:-13, sun:-.3},
+  {id:'meet',    label:'Meet Alex',    planet:0, day:0,   height:3.4,tilt:-14, sun:-.25},
+  {id:'test',    label:'The test',     planet:0, day:.08, height:4.2,tilt:-14, sun:-.2},
+  {id:'problem', label:'The problem',  planet:0, day:.08, height:3.2,tilt:-14, sun:-.17},
+  {id:'fix',     label:'The fix',      planet:0, day:.14, height:4.5,tilt:-14, sun:-.12},
+  {id:'fit',     label:'Your fit',     planet:0, day:.2,  height:6,  tilt:-14,sun:-.16},
+  {id:'route',   label:'How it works', planet:0, day:.06, height:26, tilt:74, sun:.4},
+  {id:'call',    label:'Your call',    planet:0, day:.3,  height:5,  tilt:-14,sun:-.02},
+];
+const sunrise = {day:.5};   // what "Connect the systems" does to the sky; the sun rises to sit behind "You"
+
+/* Tasks on the map, with their place as a percent of the map area */
+const tasks = [
+  {name:'New leads',          x:24, y:14},
+  {name:'Quotes',             x:76, y:14},
+  {name:'The schedule',       x:86, y:50},
+  {name:'Team tasks', x:74, y:86},
+  {name:'Customer questions', x:26, y:86},
+  {name:'Invoices',           x:14, y:50},
+];
+
+const services = [
+  {says:"I'm launching something new", name:'Build Right', plain:'Plan and launch a new product or service', does:'We turn the idea into a roadmap and a project plan, so you know what gets built first, who does it and when.'},
+  {says:"We're running, but it's messy", name:'Run Smoother', plain:'Project management and operations setup', does:'We put your projects in Asana and plan the work in sprints. A sprint is a two-week block of work with a set list of what gets done.'},
+  {says:"I'm ready for more customers", name:'Grow Smarter', plain:'Lead capture, follow-up and payments setup', does:'We connect your lead form, your follow-up and your payments, so a new lead gets an answer without you typing it.'},
+  {says:"It's set up and I want to keep it healthy", name:'Stay Healthy', plain:'Monthly support for your systems and numbers', does:'I check your numbers and systems every month, and we fix what needs fixing. Cancel anytime.'},
+];
+
+const steps = [
+  {name:'Book a free call', text:'30 minutes on Google Meet.', x:10, y:47.5},
+  {name:'Tell me about your business', text:'A short form, so I come prepared.', x:30, y:10},
+  {name:'Get your plan and price', text:'One price and one deadline, in writing.', x:50, y:42.5},
+  {name:'We build it together', text:'You own everything we set up.', x:70, y:5},
+  {name:'I stay in your corner', text:'Monthly support, if you want it.', x:90, y:27.5},
+];
+
+/* Founder video script: [words, seconds on screen] */
+const script = [
+  ['If you stepped away from your business for two weeks, what would break?',6],
+  ['For most owners, a lot. Every job, every lead and every number runs through your head.',7],
+  ['The average owner spends about 16 hours a week on admin.',6],
+  ['And about 1 in 5 new businesses close in their first year. (U.S. Bureau of Labor Statistics)',6],
+  ["I'm Alex Karpovage. Project management is my specialty.",5],
+  ['I have more than 10 years across people, operations, product, projects and finance.',7],
+  ["I started Karpos Consulting to fix what's underneath a business: the setup, the system, the tools and the follow-up.",9],
+  ['We build it together. You own everything.',5],
+  ['You get one price and one deadline, in writing, before we start.',6],
+  ["Karpos is Greek for fruit. It's also a nod to my last name.",6],
+  ['If that sounds like your business, book a free call.',5],
+  ["You'll leave with a clear next step, even if we never work together.",7],
+];
+
+/* =====================================================================
+   2. WHAT THE VISITOR HAS DONE SO FAR
+   ===================================================================== */
+let visitor = {scene:0, business:'', picks:[], connected:false, service:-1};
+
+/* Tracking: sends the step to Google Analytics when this runs on karposconsulting.com.
+   Only the step and the picks are sent, never the business name. */
+const track = (name, details) => { if (window.kTrack) kTrack(name, {page:location.pathname, ...details}); };
+
+/* =====================================================================
+   3. BUILD THE PARTS THAT REPEAT
+   ===================================================================== */
+const make = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text) el.textContent = text; return el; };
+
+// Split headlines into words so they can arrive one at a time
+document.querySelectorAll('[data-stream]').forEach(headline => {
+  let order = 0;
+  const hour = new Date().getHours();
+  const hello = headline.querySelector('#hello');
+  if (hello) hello.textContent = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const words = headline.textContent.trim().split(/\s+/);
+  headline.textContent = '';
+  words.forEach(word => { const span = make('span', 'w', word); span.style.setProperty('--i', order++); headline.append(span, ' '); });
+});
+
+const taskButtons = tasks.map((task, i) => {
+  const button = make('button', 'task', task.name);
+  button.style.left = task.x + '%'; button.style.top = task.y + '%';
+  button.onclick = () => {
+    visitor.picks = visitor.picks.includes(i) ? visitor.picks.filter(p => p !== i) : [...visitor.picks, i];
+    ripple(); render();
+  };
+  find('#net').append(button);
+  return button;
+});
+find('#you').style.cssText = 'left:50%;top:50%';
+
+for (let i = 0; i < 50; i++) {               // 18 of 50 bars = 36% of the week
+  const bar = make('i', i < 18 ? 'lit' : ''); bar.style.setProperty('--i', i); find('#week').append(bar);
+}
+services.forEach((service, i) => {
+  const button = make('button', '', service.says);
+  button.onclick = () => { visitor.service = i; ripple(); render(); track('welcome_fit', {service:services[i].name}); };
+  find('#choices').append(button);
+});
+steps.forEach(step => {
+  const stop = make('div', 'stop'), box = make('div', 'box');
+  stop.style.left = step.x + '%'; stop.style.top = step.y + '%';
+  box.append(make('strong', '', step.name), step.text);
+  stop.append(make('i'), box); find('#trail').append(stop);
+});
+
+/* The progress line at the bottom: a hill that climbs from left to right */
+const hillHeight = x => 46 - x * 32 - Math.sin(x * 15) * 6;
+find('#hill').setAttribute('d', Array.from({length:101}, (_, i) => (i ? 'L' : 'M') + i + ' ' + hillHeight(i / 100).toFixed(1)).join(''));
+const railSpot = i => (i + .5) / scenes.length;
+const railButtons = scenes.map((scene, i) => {
+  const button = make('button', '', scene.label);
+  button.style.left = railSpot(i) * 100 + '%'; button.title = scene.label;
+  button.onclick = () => go(i);
+  find('#rail').append(button);
+  return button;
+});
+
+/* =====================================================================
+   4. PUT THE RIGHT WORDS ON SCREEN
+   ===================================================================== */
+function render() {
+  const {scene, business, picks, connected, service} = visitor;
+  const id = scenes[scene].id;
+  scenes.forEach((s, i) => { const el = document.getElementById(s.id); el.classList.toggle('on', i === scene); el.inert = i !== scene; });
+
+  // The task map shows in three scenes, but can only be tapped in the first
+  const mapOn = ['test', 'problem', 'fix'].includes(id);
+  find('#net').classList.toggle('on', mapOn);
+  find('#net').classList.toggle('connected', id === 'fix' && connected);
+  taskButtons.forEach((button, i) => { button.disabled = id !== 'test'; button.setAttribute('aria-pressed', picks.includes(i)); });
+
+  find('#nice').textContent = business ? `Nice to meet you, ${business}. I'm Alex.` : "Nice to meet you. I'm Alex.";
+  find('#count').textContent = picks.length ? `${picks.length} of ${tasks.length} would stop without you.` : 'Tap everything that would stop without you.';
+  find('#picked').textContent = picks.length
+    ? `You picked ${picks.length} of ${tasks.length}. ${picks.length === 1 ? 'It runs' : 'They run'} through you, so when you stop, ${picks.length === 1 ? 'it stops' : 'they stop'}. It's the most common problem I see.`
+    : 'When the owner stops, everything stops. It\'s the most common problem I see.';
+  find('#fixText').textContent = connected
+    ? 'A lead becomes a quote, the quote goes on the schedule, and the invoice goes out when the job is done. You check on it instead of carrying it.'
+    : 'Right now every line runs through you. Connect the tasks to each other and see what changes.';
+  find('#connect').textContent = connected ? 'Find where to start' : 'Connect the systems';
+
+  document.querySelectorAll('#choices button').forEach((button, i) => button.setAttribute('aria-pressed', i === service));
+  const answer = find('#answer'); answer.textContent = '';
+  if (service < 0) answer.append(make('p', '', "Pick one and I'll show you where we'd start."));
+  else {
+    const s = services[service], next = make('button', 'primary', 'See how it works');
+    next.onclick = () => go(visitor.scene + 1);
+    answer.append(make('h3', '', s.name), make('p', 'plain', s.plain), make('p', '', s.does), next);
+  }
+
+  find('#callTitle').textContent = business ? `Let's talk about ${business}` : "Let's talk about your business";
+  const recap = find('#recap'); recap.textContent = '';
+  [['What would stop without you', picks.length ? picks.map(p => tasks[p].name).join(', ') : 'Nothing picked yet'],
+   ['Where you are today', service < 0 ? 'Not picked yet' : services[service].says],
+   ["Where we'd likely start", service < 0 ? "We'll figure it out on the call" : `${services[service].name}: ${services[service].plain.toLowerCase()}`]]
+  .forEach(([question, reply]) => { const row = make('div'); row.append(make('dt', '', question), make('dd', '', reply)); recap.append(row); });
+
+  find('#marker').style.left = railSpot(scene) * 100 + '%';
+  find('#marker').style.top = hillHeight(railSpot(scene)) + 'px';
+  railButtons.forEach((button, i) => i === scene ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'));
+  find('#back').disabled = scene === 0;
+  find('#next').disabled = scene === scenes.length - 1;
+}
+
+/* =====================================================================
+   5. MOVING BETWEEN SCENES (buttons, scroll, swipe, arrow keys, links)
+   ===================================================================== */
+let lastMove = 0;
+function go(i) {
+  if (i < 0 || i >= scenes.length || i === visitor.scene) return;
+  visitor.scene = i; lastMove = performance.now();
+  track('welcome_step', {step:scenes[i].id, step_number:i + 1});
+  if (scenes[i].id === 'problem') track('welcome_picks', {count:visitor.picks.length, picks:visitor.picks.map(p => tasks[p].name).join(', ')});
+  stopVideo(); render();
+  document.getElementById(scenes[i].id).scrollTop = 0;
+  if (location.hash.slice(1) !== scenes[i].id) history.replaceState(null, '', '#' + scenes[i].id);
+}
+const step = direction => { if (performance.now() - lastMove > 1100) go(visitor.scene + direction); };
+
+find('#start').onsubmit = event => { event.preventDefault(); visitor.business = find('#business').value.trim(); find('#business').blur(); go(1); };
+find('#business').oninput = () => ripple();
+document.querySelectorAll('[data-next]').forEach(button => button.onclick = () => go(visitor.scene + 1));
+find('#back').onclick = () => go(visitor.scene - 1);
+find('#next').onclick = () => { if (visitor.scene === 0) visitor.business = find('#business').value.trim(); go(visitor.scene + 1); };
+find('#connect').onclick = () => { if (visitor.connected) go(visitor.scene + 1); else { visitor.connected = true; burstStart = clock() + .25; ripple(); render(); track('welcome_connect'); } };
+
+// Scroll and swipe move to the next scene only when the current one has no more to scroll
+const canMove = direction => { const el = document.getElementById(scenes[visitor.scene].id); return direction > 0 ? el.scrollTop + el.clientHeight >= el.scrollHeight - 3 : el.scrollTop <= 2; };
+addEventListener('wheel', event => { const d = Math.sign(event.deltaY); if (Math.abs(event.deltaY) > 12 && canMove(d)) step(d); }, {passive:true});
+let touchStart = 0, couldMove = {};
+addEventListener('touchstart', event => { touchStart = event.touches[0].clientY; couldMove = {1:canMove(1), '-1':canMove(-1)}; }, {passive:true});
+addEventListener('touchend', event => { const moved = touchStart - event.changedTouches[0].clientY; if (Math.abs(moved) > 70 && couldMove[Math.sign(moved)]) step(Math.sign(moved)); }, {passive:true});
+addEventListener('keydown', event => {
+  if (event.target.tagName === 'INPUT') return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)) step(1);
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) step(-1);
+});
+addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0) go(i); });
+
+/* =====================================================================
+   6. THE STAND-IN WELCOME VIDEO (plays the script as captions)
+   ===================================================================== */
+let videoTimer = 0;
+const videoLength = script.reduce((total, line) => total + line[1], 0);
+function stopVideo() { clearInterval(videoTimer); find('#video').classList.remove('playing'); find('#caption').textContent = ''; find('#bar').style.width = 0; }
+find('#play').onclick = () => {
+  const began = performance.now();
+  find('#video').classList.add('playing'); track('video_click', {location:'welcome'});
+  const tick = () => {
+    let seconds = (performance.now() - began) / 1000;
+    if (seconds >= videoLength) return stopVideo();
+    find('#bar').style.width = seconds / videoLength * 100 + '%';
+    const line = script.find(l => (seconds -= l[1]) < 0)[0];
+    if (find('#caption').textContent !== line) find('#caption').textContent = line;
+  };
+  tick(); videoTimer = setInterval(tick, 200);
+};
+
+/* =====================================================================
+   7. THE 3D WORLD: sky, planet and landscape, all drawn in map lines
+   ===================================================================== */
+let burstStart = -99;                                    // the big burst of color when the systems connect
+let rippleStart = -99;                                   // a wave of color runs out on every tap or keystroke
+const clock = () => performance.now() / 1000;
+function ripple() { if (clock() - rippleStart > .5) rippleStart = clock(); }
+
+const view = {...scenes[0], travel:0, wire:0};           // where the world is right now; eases toward the scene
+
+let horizonHeight = .25;                                 // how far up the screen the horizon sits (0 to 1)
+let world = null;
+try { world = buildWorld(); } catch (error) { console.log('3D is not available, showing a plain background', error); }
+
+function buildWorld() {
+  const renderer = new THREE.WebGLRenderer({canvas:find('#world'), antialias:true, powerPreference:'high-performance'});
+  let sharpness = Math.min(devicePixelRatio, 1.75);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 300);
+
+  // Smooth random hills, plus the function that turns height into contour lines
+  const noise = `
+    vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return -1.+2.*fract(sin(p)*43758.5453);}
+    float n3(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+      return mix(mix(mix(dot(h3(i),f),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+                 mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1)),f-vec3(1)),u.x),u.y),u.z);}
+    float hills(vec3 p){return n3(p)+.42*n3(p*2.1+7.)+.14*n3(p*4.3+3.);}`;
+  const contour = `
+    float line(float v,float width){float d=fwidth(v);return (1.-smoothstep(d*width*.5,d*(width*.5+1.),abs(fract(v-.5)-.5)))*(1.-smoothstep(.25,.7,d));}`;
+
+  const shared = { // values every shader reads
+    time:{value:0}, ripple:{value:99}, day:{value:0}, sky:{value:new THREE.Color()}, horizon:{value:new THREE.Color()},
+    ground:{value:new THREE.Color()}, ink:{value:new THREE.Color()}, sunAt:{value:new THREE.Vector2()}, size:{value:new THREE.Vector2()},
+    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0}, planet:{value:1},
+  };
+  const material = (vertexShader, fragmentShader, options) => new THREE.ShaderMaterial({uniforms:shared, vertexShader, fragmentShader, extensions:{derivatives:true}, ...options});
+
+  // Sky: night, sunrise or daylight, with the sun and a few stars
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material(
+    `void main(){gl_Position=vec4(position.xy,1.,1.);}`,
+    `uniform vec3 sky,horizon;uniform vec2 sunAt,size;uniform float horizonAt,day,planet,time,burst;
+     float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+     void main(){vec2 p=gl_FragCoord.xy/size;float up=max(p.y-horizonAt,0.);
+       vec2 q=(p-sunAt)*vec2(size.x/size.y,1.);float d=length(q);
+       vec3 c=mix(sky,horizon,exp(-up*mix(7.,4.,day)));
+       float glow=smoothstep(.05,.4,day)*(1.-planet);
+       c=mix(c,vec3(1.,.64,.42),glow*exp(-d*4.2)*.75);
+       float edge=1.5/size.y;
+       vec3 sun=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),clamp((q.x+q.y*-.4)/.3+.5,0.,1.));
+       c=mix(c,sun,(1.-smoothstep(.13-edge,.13+edge,d))*glow);
+       // the burst: a flash from the sun, a ring that races outward, and rays that fade
+       float fade=exp(-burst*.95),ring=exp(-pow((d-burst*.85)*7.,2.))*exp(-burst*1.1);
+       float rays=pow(.5+.5*sin(atan(q.y,q.x)*14.+burst*.6),3.)*exp(-d*1.6);
+       c+=vec3(.95,.42,.26)*(exp(-d*1.9)*1.1+rays*.8)*fade*smoothstep(0.,.18,burst)+vec3(1.,.7,.5)*ring*.8;
+       vec2 g=gl_FragCoord.xy/(size.y/90.),cell=floor(g);float s=r(cell);
+       c+=step(.982,s)*(1.-smoothstep(.0,.09,length(fract(g)-.5)))*(.35+.35*sin(time*1.3+s*900.))*(1.-smoothstep(.0,.3,day))*smoothstep(.05,.3,up+planet);
+       gl_FragColor=vec4(c,1.);}`, {depthTest:false, depthWrite:false}));
+  sky.renderOrder = -1; sky.frustumCulled = false; scene.add(sky);
+
+  // Planet: graphite globe wrapped in contour lines, lit by sunset on one edge
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), material(
+    `varying vec3 spot,facing,world;void main(){spot=position;facing=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);world=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    noise + contour + `uniform float time,ripple,planet;varying vec3 spot,facing,world;
+     void main(){vec3 toEye=normalize(cameraPosition-world);float rim=1.-max(dot(facing,toEye),0.);
+       float h=hills(spot*3.1+vec3(0.,0.,time*.018))*9.;
+       float thin=line(h,.7),bold=line(h/5.,1.2),level=floor(h/5.+.5);
+       float light=max(dot(facing,normalize(vec3(.55,.75,-.25))),0.);
+       vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-.4,.8,facing.x));
+       vec3 c=vec3(.105,.112,.128)+vec3(.05)*light;
+       c+=vec3(.96,.94,.91)*(thin*.26+bold*.4)*(.35+light);
+       c=mix(c,sunset,bold*step(abs(level),.5)*.95);
+       float away=acos(clamp(facing.y,-1.,1.)),wave=exp(-pow((away-ripple*.75)*9.,2.))*exp(-ripple*1.1);
+       c+=sunset*wave*(thin*1.6+bold*2.+.18);
+       c+=sunset*pow(rim,3.2)*light*1.9;
+       gl_FragColor=vec4(c,planet);}`, {transparent:true}));
+  const air = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), material(
+    `varying vec3 facing,world;void main(){facing=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);world=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `uniform float planet;varying vec3 facing,world;void main(){float edge=max(-dot(facing,normalize(cameraPosition-world)),0.);
+       float light=max(dot(facing,normalize(vec3(.55,.75,-.25)))+.25,0.);
+       gl_FragColor=vec4(mix(vec3(.91,.314,.29),vec3(1.,.64,.42),light),pow(edge*2.6,2.6)*light*.75*planet);}`,
+    {transparent:true, side:THREE.BackSide, depthWrite:false, blending:THREE.AdditiveBlending}));
+  planet.renderOrder = 3; air.renderOrder = 2;
+  scene.add(air, planet);
+
+  // Landscape: a valley that opens toward the sun
+  const valley = noise + `uniform float travel;float ground_(vec2 p){float side=smoothstep(1.5,20.,abs(p.x));
+     return (hills(vec3(p.x*.085,(p.y-travel)*.085,2.))+.25)*(1.1+side*7.5);}`;
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(150, 130, 200, 180).rotateX(-Math.PI / 2).translate(0, 0, -45), material(
+    valley + `varying vec3 world;void main(){world=position;world.y=ground_(position.xz);gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
+    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple;varying vec3 world;
+     void main(){float h=ground_(world.xz)*2.1;float far=length(world-cameraPosition);
+       float thin=line(h,.8),bold=line(h/5.,1.5),level=floor(h/5.+.5);
+       vec3 c=ground+(day<.5?.02:-.012)*world.y;
+       c=mix(c,ink,thin*mix(.34,.2,day)+bold*mix(.34,.24,day));
+       vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-20.,20.,world.x));
+       c=mix(c,sunset,bold*step(abs(level-1.),.5));
+       float away=length(world.xz-vec2(cameraPosition.x,cameraPosition.z-6.)),wave=exp(-pow((away-ripple*22.)*.28,2.))*exp(-ripple*1.);
+       c=mix(c,sunset,clamp(wave*(thin*1.4+bold*1.6+.12),0.,1.));
+       c=mix(c,horizon,smoothstep(28.,92.,far));
+       gl_FragColor=vec4(c,1.);}`));
+  land.frustumCulled = false; scene.add(land);
+
+  // Color of each part at night, sunrise and daylight
+  const palette = {
+    sky:['#1b1d21','#2A2C31','#F6F0E8'], horizon:['#30323a','#d9634f','#FFD3B0'],
+    ground:['#202226','#2f2b2f','#F1E4D3'], ink:['#F6F0E8','#FFC9A3','#2A2C31'],
+  };
+  const colors = Object.fromEntries(Object.entries(palette).map(([key, list]) => [key, list.map(c => new THREE.Color(c))]));
+
+  const resize = () => { renderer.setPixelRatio(sharpness); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.getDrawingBufferSize(shared.size.value); };
+  resize(); addEventListener('resize', resize);
+
+  const pointer = {x:0, y:0, easeX:0, easeY:0};
+  addEventListener('pointermove', event => { pointer.x = event.clientX / innerWidth - .5; pointer.y = event.clientY / innerHeight - .5; });
+
+  let slowFrames = 0;
+  return (now, passed) => {
+    // If the computer is struggling, draw fewer pixels
+    if (passed > .034 && sharpness > .7) { if (++slowFrames > 40) { sharpness *= .8; slowFrames = 0; resize(); } } else slowFrames = Math.max(0, slowFrames - 1);
+
+    pointer.easeX += (pointer.x - pointer.easeX) * .04; pointer.easeY += (pointer.y - pointer.easeY) * .04;
+    const time = calmMotion ? 0 : now;
+    shared.time.value = time; shared.ripple.value = calmMotion ? 99 : now - rippleStart;
+    shared.burst.value = calmMotion || now < burstStart ? 99 : now - burstStart; shared.day.value = view.day; shared.travel.value = view.travel + time * .35;
+
+    const part = view.day < .5 ? 0 : 1, mix = view.day * 2 - part;
+    for (const key in colors) shared[key].value.copy(colors[key][part]).lerp(colors[key][part + 1], mix);
+
+    // Coming down from space: the planet grows and fades while the ground appears
+    const dive = 1 - view.planet, tall = innerHeight > innerWidth;
+    shared.planet.value = 1 - THREE.MathUtils.smoothstep(dive, .35, .8);
+    planet.visible = air.visible = shared.planet.value > .01; land.visible = !planet.visible || dive > .3;
+    const globe = tall ? 9 : 14;
+    planet.position.set(0, view.height - globe * (tall ? 1.2 : 1.1) - dive * 2, -globe * 1.42 + dive * globe * .5);
+    planet.scale.setScalar(globe); air.position.copy(planet.position); air.scale.setScalar(globe * 1.1);
+    planet.rotation.set(time * .012 + pointer.easeY * .25, time * .03 + pointer.easeX * .5, 0);
+
+    camera.position.set(pointer.easeX * 1.6, view.height - pointer.easeY * .6, 6);
+    camera.rotation.set(-view.tilt * Math.PI / 180 - pointer.easeY * .03, -pointer.easeX * .06, 0);
+    camera.updateMatrixWorld();
+    const far = new THREE.Vector3(0, 0, -400).project(camera);
+    shared.horizonAt.value = horizonHeight = view.tilt > 40 ? 2 : far.y * .5 + .5;
+    shared.sunAt.value.set(innerWidth > 860 ? .72 : .5, shared.horizonAt.value + view.sun);
+    renderer.render(scene, camera);
+  };
+}
+
+/* =====================================================================
+   8. THE THREADS between "You" and the tasks
+   ===================================================================== */
+const pen = find('#threads').getContext('2d');
+function sizeThreads() { const canvas = find('#threads'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; pen.setTransform(scale, 0, 0, scale, 0, 0); }
+sizeThreads(); addEventListener('resize', sizeThreads);
+let threadsShown = 0;
+
+function drawThreads(now, passed) {
+  const on = find('#net').classList.contains('on');
+  threadsShown += ((on ? 1 : 0) - threadsShown) * Math.min(1, passed * (on ? 2.2 : 7));
+  pen.clearRect(0, 0, innerWidth, innerHeight);
+  if (threadsShown < .01) return;
+  const area = find('#net').getBoundingClientRect(), time = calmMotion ? 0 : now;
+  const spot = task => [area.left + area.width * task.x / 100, area.top + area.height * task.y / 100];
+  const center = spot({x:50, y:50}), wire = view.wire;
+  pen.globalCompositeOperation = 'lighter';
+  tasks.forEach((task, i) => {
+    const from = spot(task), neighbor = spot(tasks[(i + 1) % tasks.length]);
+    // wire 0: the thread ends at "You". wire 1: it ends at the next task.
+    const to = [0, 1].map(k => center[k] + (neighbor[k] - center[k]) * wire);
+    const busy = visitor.picks.includes(i) || wire > .5 || (visitor.scene > 2 && !visitor.picks.length);
+    const middle = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+    const outward = [(middle[0] - center[0]) * .3 * wire, (middle[1] - center[1]) * .3 * wire];
+    const across = [-(to[1] - from[1]), to[0] - from[0]], length = Math.hypot(...across) || 1;
+    const curve = strand => { const sway = (strand - 3) * 7 + Math.sin(time * .9 + strand * 1.3 + i) * 13; return [middle[0] + outward[0] + across[0] / length * sway, middle[1] + outward[1] + across[1] / length * sway]; };
+    const color = pen.createLinearGradient(...from, ...to);
+    if (busy) { color.addColorStop(0, '#FFA36C'); color.addColorStop(1, '#E8504A'); } else { color.addColorStop(0, '#8C9BAF'); color.addColorStop(1, '#4d5562'); }
+    pen.strokeStyle = color;
+    for (let strand = 0; strand < 7; strand++) {
+      pen.globalAlpha = threadsShown * (busy ? .55 : .22); pen.lineWidth = strand === 3 ? 2.4 : 1.1;
+      pen.beginPath(); pen.moveTo(...from); pen.quadraticCurveTo(...curve(strand), ...to); pen.stroke();
+    }
+    // Small lights carry the work along the thread
+    if (busy) for (let light = 0; light < 4; light++) {
+      const t = (time * .32 + light / 4 + i * .13) % 1, bend = curve(light * 2), rest = 1 - t;
+      const x = rest * rest * from[0] + 2 * rest * t * bend[0] + t * t * to[0], y = rest * rest * from[1] + 2 * rest * t * bend[1] + t * t * to[1];
+      pen.fillStyle = '#FFD9BC'; pen.globalAlpha = threadsShown * Math.sin(t * Math.PI);
+      pen.beginPath(); pen.arc(x, y, 3.2, 0, 7); pen.fill();
+      pen.globalAlpha *= .22; pen.beginPath(); pen.arc(x, y, 10, 0, 7); pen.fill();
+    }
+  });
+  // "You" glows hotter with every task it carries, and settles once the systems connect
+  const load = (visitor.scene > 2 && !visitor.picks.length ? 6 : visitor.picks.length) * (1 - wire);
+  if (load > .05) {
+    const reach = 60 + load * 17 + Math.sin(time * 3) * load * 1.5, heat = pen.createRadialGradient(...center, 20, ...center, reach);
+    heat.addColorStop(0, 'rgba(232,80,74,.75)'); heat.addColorStop(1, 'rgba(232,80,74,0)');
+    pen.globalAlpha = threadsShown; pen.fillStyle = heat; pen.beginPath(); pen.arc(...center, reach, 0, 7); pen.fill();
+  }
+  pen.globalCompositeOperation = 'source-over'; pen.globalAlpha = 1;
+}
+
+/* =====================================================================
+   9. THE LOOP: ease the world toward the current scene and draw it
+   ===================================================================== */
+let before = clock();
+function frame() {
+  const now = clock(), passed = Math.min(now - before, .1); before = now;
+  const target = {...scenes[visitor.scene]};
+  const fixed = visitor.connected && target.id === 'fix';
+  if (fixed) {
+    const you = find('#you').getBoundingClientRect();
+    Object.assign(target, sunrise, {sun:1 - (you.top + you.height / 2) / innerHeight - horizonHeight});
+  }
+  target.travel = visitor.scene * 9; target.wire = fixed ? 1 : 0;
+  const ease = calmMotion ? 1 : 1 - Math.exp(-passed * 1.9);
+  for (const key of ['planet', 'day', 'height', 'tilt', 'sun', 'travel', 'wire']) view[key] += (target[key] - view[key]) * ease;
+  if (world) world(now, passed);
+  drawThreads(now, passed);
+  requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   10. START (and keep the visitor's place if the page refreshes itself)
+   ===================================================================== */
+function begin(saved) {
+  Object.assign(visitor, saved);
+  const linked = scenes.findIndex(s => s.id === location.hash.slice(1));
+  if (linked > 0) visitor.scene = linked;
+  find('#business').value = visitor.business;
+  const s = scenes[visitor.scene];
+  Object.assign(view, s, {travel:visitor.scene * 9});
+  render(); requestAnimationFrame(frame);
+}
+self.claude?.hot?.snapshot?.(() => ({...visitor, business:visitor.business || find('#business').value}));
+if (self.claude?.hot?.ready) self.claude.hot.ready(begin); else begin({});
+}
+</script>
+</body>
+</html>

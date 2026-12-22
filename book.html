@@ -219,7 +219,9 @@ window.addEventListener("message",function(e){
   try{var r=new URLSearchParams(location.search).get("ref")||localStorage.getItem("kp_ref");if(r)q.set("ref",r.slice(0,80));}catch(x){}
   var url="/intake.html"+(q.toString()?"?"+q.toString():"");
   var go=function(){if(go.done)return;go.done=true;location.href=url;};
-  try{gtag("event","book_call_complete",{source:"hubspot_meetings",event_callback:go});}catch(x){}
+  // "welcome" if they went through the interactive walkthrough first, so the two can be compared
+  var cameThrough="direct";try{cameThrough=sessionStorage.getItem("kp_path")||"direct";}catch(x){}
+  try{gtag("event","book_call_complete",{source:"hubspot_meetings",path:cameThrough,event_callback:go});}catch(x){}
   setTimeout(go,1500);
 });
 </script>
