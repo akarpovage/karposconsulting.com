@@ -234,10 +234,20 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 #owner-map .task small{color:#FFA36C}
 #owner-map.connected .task{background:linear-gradient(110deg,#E8504A,#FFA36C);color:#2A2C31;border-color:transparent}
 #owner-map.connected .task small{color:#2A2C31}
-.owner-switch{display:inline-flex;padding:5px;border-radius:99px;background:#1B1D21;border:1px solid var(--edge)}
+.owner-hint{margin:0 0 -4px;font:500 18px/26px var(--f-body);color:#FFA36C;text-align:center}
+.owner-hint[hidden]{display:none}
+#owner-map{cursor:pointer}
+.owner-switch{display:inline-flex;gap:6px;padding:6px;border-radius:99px;background:#1B1D21;border:1px solid var(--edge)}
 .owner-switch[hidden]{display:none}
 .owner-switch button{border:0;border-radius:99px;background:none;color:#D2CBC2;font:500 16px/22px var(--f-body);padding:11px 22px;min-height:44px;cursor:pointer}
+.owner-switch button{transition:background-color .25s,color .25s}
 .owner-switch button[aria-pressed=true]{background:#F6F0E8;color:#2A2C31}
+.owner-switch button[data-systems=on][aria-pressed=true]{background:linear-gradient(110deg,#E8504A,#FFA36C)}
+.owner-switch button[aria-pressed=false]{color:#F6F0E8;box-shadow:inset 0 0 0 1.5px rgba(246,240,232,.45)}
+.owner-switch button[aria-pressed=false]:hover{background:#363940}
+/* until someone uses it, the side they haven't seen gives off a slow glow */
+.owner-switch.new button[aria-pressed=false]{animation:owner-nudge 2.2s ease-in-out infinite}
+@keyframes owner-nudge{50%{box-shadow:inset 0 0 0 1.5px #FFA36C,0 0 0 6px rgba(255,163,108,.2)}}
 .owner-fig figcaption{color:#F6F0E8;font-size:20px;line-height:30px;text-align:center;max-width:34em;min-height:60px;text-wrap:balance}
 .pstat-lead{margin:28px auto 20px;text-align:center;font:400 clamp(23px,2.4vw,28px)/1.3 var(--f-display);color:#F6F0E8}
 @media (max-width:700px){
@@ -249,7 +259,7 @@ body #problem .pb-head .pb-solve{margin-top:8px}
   .owner-fig figcaption{font-size:17px;line-height:26px;min-height:78px}
 }
 @media (max-width:375px){#owner-map .task{width:100px;padding-inline:4px}}
-@media (prefers-reduced-motion:reduce){#owner-map .task{transition:none}}
+@media (prefers-reduced-motion:reduce){#owner-map .task{transition:none}.owner-switch.new button{animation:none!important}}
 @media (max-width:375px){header .btn-sm{padding-inline:11px !important;font-size:14px}}
 
 /* ---- 20. How the card pictures move. product-motion.js plays the card under the cursor. Each part starts after its own wait (--w) ---- */
