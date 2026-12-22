@@ -359,3 +359,4 @@ body .cal-embed,body section.cal{min-height:0;background:#2A2C31}
 .cost-row{order:5;margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .items>.item .cost-row .btn{margin-top:0;align-self:auto}
 .buy-row .cost{margin-right:-4px}
+.worth{flex:0 0 100%;font-size:15px;line-height:20px;color:#FFA36C;margin-bottom:-2px}

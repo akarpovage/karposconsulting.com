@@ -63,6 +63,14 @@ var KARPOS_PRICES = {
   "Fees & Reconciliation Kit": 47
 };
 
+/* The kits inside each Playbook. The site adds up their prices for the "$128 of kits included" line.
+   Build Right is left out because it has one kit, which costs less than the Playbook. */
+var KARPOS_KITS_INSIDE = {
+  "The Start Strong Playbook": ["Business Setup Kit", "Tech Stack Kit", "Claude Business Setup Kit"],
+  "The Run Smoother Playbook": ["Project Rhythm Kit", "Inbox & Priorities Kit", "Timeline Kit", "Intake & Estimate Kit"],
+  "The Grow Smarter Playbook": ["Get Found Kit", "Follow-Up & Reviews Kit", "Fees & Reconciliation Kit"]
+};
+
 (function(){
 
   // Finds every "Coming soon" product button and swaps it for a live link
@@ -95,6 +103,15 @@ var KARPOS_PRICES = {
           row.className = "cost-row";
           liveButton.replaceWith(row);
           row.append(price, liveButton);
+        }
+
+        // "$128 of kits included", only when the kits add up to more than the Playbook costs
+        var kitsTotal = (KARPOS_KITS_INSIDE[productName] || []).reduce(function(total, kit){ return total + KARPOS_PRICES[kit]; }, 0);
+        if (kitsTotal > KARPOS_PRICES[productName]){
+          var worth = document.createElement("span");
+          worth.className = "worth";
+          worth.textContent = "$" + kitsTotal + " of kits included";
+          price.before(worth);
         }
       }
 
