@@ -46,17 +46,14 @@ main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
 .story-top .inner,.alex-card{border:1px solid var(--edge)}
 .band.light,.services{color:var(--text)}
 
-/* ---- 4. Homepage: the headline sits in open sky with an arc of light under it ---- */
-body .hero{position:relative;overflow:hidden;padding-block:64px 270px;background:linear-gradient(#202226,#1B1D21 70%)}
+/* ---- 4. Homepage: the headline sits in open sky over a mountain range at sunset ---- */
+body .hero{position:relative;overflow:hidden;padding-block:64px 270px;background:linear-gradient(#202226 0,#1B1D21 calc(100% - 460px),#3a2428 calc(100% - 205px),#1B1D21 calc(100% - 204px))}
 body .hero .copy{position:relative;z-index:1;background:none;border:0;padding-block:0}
-/* an arc of sunset light under the headline. hero-globe.js fills it with moving map lines */
-.hero-globe{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}
-.hero::after{
-  content:"";position:absolute;left:50%;top:calc(100% - 180px);width:max(2600px,190vw);aspect-ratio:1;transform:translateX(-50%);
-  border-radius:50%;background:radial-gradient(circle at 50% 0,#33282b 0,#24262b 12%,#202226 24%);
-  box-shadow:0 -1px 2px rgba(255,217,188,.9),0 -5px 20px rgba(255,163,108,.75),0 -18px 74px rgba(232,80,74,.6),0 -40px 150px rgba(232,80,74,.32);
-}
-@media (max-width:700px){body .hero{padding-block:32px 190px}.hero::after{width:1200px;top:calc(100% - 132px)}}
+/* a mountain range at sunset with one strong tree on it, drawn by hero-land.js */
+.hero-land{position:absolute;left:0;bottom:0;width:100%;z-index:0;pointer-events:none}
+/* narrower screens have no room beside the words, so the tree stands under the button */
+@media (max-width:1199px){body .hero{padding-block:64px 424px}}
+@media (max-width:700px){body .hero{padding-block:32px 386px}}
 body .ribbon{position:relative;z-index:1}
 
 /* Inner pages get a smaller version: a glow along the bottom edge of the first box */
