@@ -1,40 +1,30 @@
 /* =====================================================================
    Plays the small pictures on the kit, Playbook and free guide cards.
-   Each picture plays once when it scrolls into view, one card after another,
-   then holds still. Pointing at a card plays it again. Nothing loops.
-   Used by resources.html, index.html and the service pages.
+   With a mouse: a picture holds still until the cursor is over its card, then plays once.
+   On a phone or tablet (no cursor): a picture plays once when its card reaches the middle of the screen.
+   Used by resources.html, index.html, the service pages and small-business-consulting.html.
    The movements are in graphite.css, section 20. The pictures come from make_product_art.py in Drive.
    ===================================================================== */
 (function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
-  var gapBetweenCards = 350;   // thousandths of a second
-  var pictures = [].slice.call(document.querySelectorAll("svg.art")), line = [], working = false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var longestPicture = 2400;   // thousandths of a second: a picture can't restart until it has finished
+  var hasCursor = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  function playNext() {
-    var picture = line.shift();
-    if (!picture) { working = false; return; }
-    var place = picture.getBoundingClientRect();
-    if (place.bottom < 0 || place.top > innerHeight) {   // already scrolled past: show it finished and move on
-      picture.classList.remove("play", "wait"); playNext(); return;
-    }
-    working = true; picture.classList.remove("wait");
-    setTimeout(playNext, gapBetweenCards);
+  function play(picture) {
+    if (picture.classList.contains("play")) return;
+    picture.classList.add("play");
+    setTimeout(function () { picture.classList.remove("play"); }, longestPicture);   // back to the finished, still picture
   }
-  var watcher = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      watcher.unobserve(entry.target); line.push(entry.target);
-    });
-    if (!working) playNext();
-  }, { threshold: .45 });
 
-  pictures.forEach(function (picture) {
-    picture.classList.add("play", "wait");   // "wait" holds the picture on its first moment
-    watcher.observe(picture);
-    var card = picture.closest(".item, a"), lastPlay = 0;
-    if (card) card.addEventListener("pointerenter", function (event) {
-      if (event.pointerType !== "mouse" || picture.classList.contains("wait") || Date.now() - lastPlay < 2500) return;
-      lastPlay = Date.now(); picture.classList.remove("play"); picture.getBoundingClientRect(); picture.classList.add("play");
-    });
+  [].slice.call(document.querySelectorAll("svg.art")).forEach(function (picture) {
+    var card = picture.closest(".item, .buy") || picture;
+    if (hasCursor) {
+      card.addEventListener("mouseenter", function () { play(picture); });
+    } else if (window.IntersectionObserver) {
+      var watcher = new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) { watcher.disconnect(); play(picture); }
+      }, { rootMargin: "-40% -30% -40% -30%" });
+      watcher.observe(picture);
+    }
   });
 })();

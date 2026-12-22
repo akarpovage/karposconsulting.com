@@ -248,7 +248,7 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 @media (prefers-reduced-motion:reduce){#owner-map .task{transition:none}}
 @media (max-width:375px){header .btn-sm{padding-inline:11px !important;font-size:14px}}
 
-/* ---- 20. How the card pictures move. product-motion.js decides when. Each part plays once, after its own wait (--w) ---- */
+/* ---- 20. How the card pictures move. product-motion.js plays the card under the cursor. Each part starts after its own wait (--w) ---- */
 .art text{font-family:var(--f-body);font-weight:500}
 .art .hd{font-family:var(--f-display);font-weight:400}
 .art g[class]{transform-box:fill-box;transform-origin:50% 50%}
@@ -271,7 +271,6 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 .art g.unroll{transform-origin:50% 0}
 .art.play .unroll{animation:art-grow .4s var(--w) ease-out backwards}
 .art.play .orbit{animation:art-orbit 1.6s var(--w) cubic-bezier(.45,0,.2,1) backwards}
-.art.wait g,.art.wait path{animation-play-state:paused !important}
 @keyframes art-pop{from{opacity:0;transform:scale(.6)}}
 @keyframes art-rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes art-fade{from{opacity:0}}
