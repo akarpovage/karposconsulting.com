@@ -1,0 +1,355 @@
+/* =====================================================================
+   Karpos Consulting graphite theme (Dec 22, 2026)
+   Loaded after theme.css on every page. It only changes colors and the
+   homepage hero, so removing this one file brings the tan site back.
+
+   The idea: graphite everywhere, and the sunset saved for the big moments
+   (the light under the homepage headline, the service strip, the "After"
+   card, the booking card and the main button).
+   ===================================================================== */
+
+/* ---- 1. Color settings ---- */
+:root{
+  --page:#202226;            /* page ground, behind the map lines */
+  --box:#2A2C31;             /* brand graphite: every box of reading text */
+  --raised:#363940;          /* cards that sit inside a box */
+  --edge:rgba(246,240,232,.15);
+  --sand:#F6F0E8; --peach:#FFA36C;
+
+  /* names the existing pages already use, pointed at the graphite colors */
+  --bg:var(--page); --tan:var(--page); --tan-deep:var(--box); --alt:var(--box);
+  --card:var(--raised); --card2:var(--raised); --blush:var(--raised); --peach-tint:var(--raised);
+  --text:#F6F0E8; --muted:#D2CBC2; --accent:#FFA36C; --border:rgba(246,240,232,.17);
+  --field:#202226; --field-line:#767A84; --ph:#363940; --ph2:#363940; --ph-text:#E3D6CA;
+  --tag-bg:#F4F4F5; --tag-fg:#2A2C31;
+  --band-rule:rgba(246,240,232,.17);
+  color-scheme:dark;
+}
+/* the intake and onboarding forms use their own names */
+body.formpage,html:has(body.formpage){
+  --ground:#202226; --card:#2A2C31; --field:#202226; --ink:#F6F0E8; --muted:#D2CBC2;
+  --line:rgba(246,240,232,.24); --accent-text:#FFA36C; --sand:#363940;
+}
+
+/* ---- 2. Page ground: the same map lines, drawn light on dark ---- */
+body,body.formpage{background:#202226 url(/images/topo-lines-graphite.svg) 0 0/1400px 1400px repeat}
+html{background:#202226}
+header.site,header.mini,body::before{background:#202226}
+
+/* ---- 3. Boxes: graphite with a hairline edge ---- */
+#problem>.wrap,.services>.wrap,.faq,body .kitstrip,
+main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
+.rl .intro,.rl .season,.bk .copy,.sr .copy,main.sc,main.pp,main.dl,.unsub,
+.rl .disc-s .credit,.formpage>.wrap{
+  background:var(--box) !important;border-color:var(--edge);
+}
+.story-top .inner,.alex-card{border:1px solid var(--edge)}
+.band.light,.services{color:var(--text)}
+
+/* ---- 4. Homepage: the headline sits in open sky over a mountain range at sunset ---- */
+body .hero{position:relative;overflow:hidden;padding-block:64px 270px;background:linear-gradient(#202226 0,#1B1D21 calc(100% - 460px),#3a2428 calc(100% - 205px),#1B1D21 calc(100% - 204px))}
+body .hero .copy{position:relative;z-index:1;background:none;border:0;padding-block:0}
+/* a mountain range at sunset with one strong tree on it, drawn by hero-land.js */
+.hero-land{position:absolute;left:0;bottom:0;width:100%;z-index:0;pointer-events:none}
+/* narrower screens have no room beside the words, so the tree stands under the button */
+/* wide screens: the tree stands on the right, so the words line up on the left with the logo */
+@media (min-width:1200px){
+  body .hero .copy{max-width:var(--max);padding-inline:24px;align-items:flex-start;text-align:left}
+  body .hero h1,body .hero .sub{margin-inline:0}
+  body .hero h1{max-width:12.2em}
+  body .hero .cta-row{justify-content:flex-start}
+}
+@media (max-width:1199px){body .hero{padding-block:64px 424px}}
+@media (max-width:700px){body .hero{padding-block:32px 386px}}
+body .ribbon{position:relative;z-index:1}
+
+/* Inner pages get a smaller version: a glow along the bottom edge of the first box */
+main .hero-s,.rl .intro,.r-hero{
+  background:radial-gradient(90% 130px at 50% 100%,rgba(232,80,74,.5),rgba(232,80,74,.12) 55%,transparent 100%) no-repeat,var(--box) !important;
+  border-bottom:2px solid var(--peach) !important;
+}
+main .hero-s{padding-bottom:64px}
+
+/* ---- 5. Cards ---- */
+.tile,.trust,.rev,.xcard,.chip,.kitcard,.item:not(.pb),.credit:not([style]),main .card,.next .card,
+body #problem .ba .before{background:var(--raised);color:var(--text)}
+main .card.optin{background:var(--box) !important}
+.tile,.trust,.xcard{box-shadow:none}
+.kitcard{border-color:var(--edge)}
+.credit:not([style]){background:transparent}
+.tile .key,.item.pb{background:#1B1D21}
+.trust .stat,.trust .chips span{background:var(--page)}
+.faq details[open] summary{color:var(--peach)}
+.layers img{box-shadow:0 0 0 1px var(--edge)}
+
+/* ---- 6. Big numbers and names: solid peach (brand rule: no coral text on graphite) ---- */
+#problem .pstat b,.stat b,.trust .stat b,.pb-s .pb-stat b,.tile .key span,.season.harvest,.r-hero h1 em,
+.alex-card .hello,.story-top .inner p.hello,.pb-solve{background:none !important;-webkit-text-fill-color:var(--peach);color:var(--peach) !important}
+#problem .pstats{background:var(--page)}
+
+/* ---- 7. Links and small text ---- */
+.layers figcaption,body #problem .ba-intro .ba-h,body section.cal .cal-wait,.kitstrip>p.muted{color:var(--muted)}
+body #problem .ba-intro{border-top-color:var(--edge)}
+body #problem .ba-arrow{background:var(--sand);color:#2A2C31}
+
+/* ---- 9. Buttons ---- */
+.btn-line{background:transparent;border-color:var(--sand);color:var(--sand)}
+.btn-line:hover{background:var(--sand);color:#2A2C31}
+.btn-dark{border-color:transparent}
+body .ghost{border-color:var(--sand);color:var(--sand)}
+
+/* ---- 10. Forms ---- */
+input,select,textarea{color:var(--sand)}
+input::placeholder,textarea::placeholder{color:#B5AFA7}
+.opt.tap:has(input:checked),.rail span.done{background:var(--sand);color:#2A2C31}
+
+/* ---- 11. Anything on the sunset keeps graphite text ---- */
+.ribbon,.statement,.ba .after,.book-card,.final,.guide,.cta-band,.peek-s,.badge,.jnum,.jn{--text:#2A2C31;--muted:#2A2C31;--accent:#2A2C31;--border:rgba(42,44,49,.25);color:#2A2C31}
+.book-card .btn-line,.final .btn-line,.guide .btn-line,.cta-band .btn-line,.peek-s .btn-line{border-color:#2A2C31;color:#2A2C31}
+
+/* ---- 12. Footer: a step darker so it reads as the end of the page ---- */
+footer.site,body footer.site{background:#1B1D21}
+
+/* ---- 13. Spots where a page had its own fixed light colors ---- */
+/* homepage problem section */
+body #problem{--on-band:#F6F0E8;--on-band-muted:#D2CBC2;--band-rule:rgba(246,240,232,.17);color:#F6F0E8}
+body #problem h2,body #problem h3,body #problem .pb-turn,body #problem .ba .before .lbl{color:#F6F0E8}
+body #problem .ba .before li,body #problem .note,body #problem .pb-art figcaption,body #problem .lede{color:#D2CBC2}
+body #problem .ba .before .ico{color:#FFA36C}
+body #problem .ba .before li{border-top-color:rgba(246,240,232,.17)}
+@media (max-width:700px){#problem .pstats{background:none}#problem .pstat{background:#202226}}
+/* service pages: fact pills, questions, "more services" cards, teaser box */
+.facts span,.faq-s details,.more a,.teaser,.files li,
+.jump a,.kit-filter button{background:#363940;border-color:var(--edge);color:#F6F0E8}
+.facts span{background:#202226}
+.more a:hover,.jump a:hover,.kit-filter button:hover{border-color:#FFA36C}
+.kit-filter button[aria-pressed=true]{background:#F6F0E8;border-color:#F6F0E8;color:#2A2C31}
+.teaser{box-shadow:none}
+/* resource library: the highlighted column, item labels */
+.how .best-col{background:#1B1D21}
+.how .best-col .k{color:#FFA36C}
+.item .when-tag,.item .useit b,.item.free .when-tag{color:#FFA36C}
+.item .useit,.item .fmt,.item p{color:#D2CBC2}
+.item h3{color:#F6F0E8}
+.item.pb .best{border-color:#FFA36C}
+/* links page (it doesn't load theme.css) */
+.box{background:#2A2C31;border-color:rgba(246,240,232,.15)}
+.box .logo,.box .word svg{color:#F6F0E8}
+.box .tag{background:#F4F4F5;color:#2A2C31}
+.box .lede,.box .contact,body>footer:not(.site),body>footer:not(.site) a{color:#D2CBC2}
+.box h1{color:#F6F0E8}
+.box .contact a{color:#FFA36C}
+.lk:not(.primary){background:#363940;border-color:rgba(246,240,232,.3);color:#F6F0E8}
+.lk:not(.primary) small{color:#D2CBC2}
+
+/* =====================================================================
+   ROOTS AND FRUIT, KEPT QUIET (Dec 22, 2026)
+   Roots = fine sand lines (the systems underneath). Fruit = one small plain
+   sunset dot, the same as the one in the logo (the result you can see).
+   Use at most one of these per section. Source: make_roots_and_fruit.py in Drive.
+   ===================================================================== */
+
+/* ---- 14. Footer: square edges, logo on its own ---- */
+footer.site,body footer.site{border-radius:0}
+
+/* ---- 15. The line that connects the steps grows like a root ---- */
+.journey::before{left:7px;top:26px;bottom:40px;width:60px;margin:0;background:url(/images/root-line.svg) 0 0/60px 320px repeat-y}
+.journey-s::before{left:2px;width:60px;background:url(/images/root-line.svg) 0 0/60px 320px repeat-y}
+@media (max-width:700px){.journey::before{left:1px}.journey-s::before{left:-2px}}
+
+/* ---- 16. Five layers (homepage): quiet soil lines with one root system through all of them ---- */
+.soil{position:relative;margin:24px auto 8px;max-width:900px;width:100%}
+.soil .roots{position:absolute;right:5%;top:0;height:520px;width:auto;z-index:1;pointer-events:none}
+.soil ol{list-style:none;margin:0;padding:52px 0 0;height:520px;display:grid;grid-template-rows:repeat(5,1fr);background:url(/images/soil-layers.svg) 0 0/100% 100% no-repeat;border-radius:0 0 24px 24px;overflow:hidden}
+.soil li{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(20px,5%,48px);padding-right:46%}
+.soil b{font:400 26px/1.2 var(--f-display);color:#F6F0E8}
+.soil span{color:#D2CBC2;font-size:16px;line-height:23px}
+.soil figcaption{margin:18px auto 0;max-width:46em;text-align:center;color:#D2CBC2;font-size:16px;line-height:25px}
+@media (max-width:700px){
+  .soil .roots{height:500px;right:4px}.soil ol{height:500px;padding-top:50px}
+  .soil li{padding:0 44% 0 16px}.soil b{font-size:22px}.soil span{font-size:14px;line-height:19px}
+}
+
+/* ---- 17. One line drawing per service ---- */
+.hero-art.grow{height:auto;align-self:center}
+.hero-art.grow::after{display:none}
+.hero-art.grow img{position:static;width:100%;transform:none;border-radius:0;box-shadow:none}
+
+/* ---- 18. Kits, Playbooks and free guides, on every page they appear.
+   Each card reads top to bottom: a picture of what you get, its name, what it does for you, what it is.
+   Pictures come from make_product_art.py in Drive. ---- */
+.items>.item,.buy{position:relative;overflow:hidden;padding:0 0 24px !important;gap:0 !important;text-align:left;background:#363940;border:1px solid var(--edge)}
+.items>.item{display:flex;flex-direction:column}
+.items>.item>:not(.art){margin-inline:24px}
+.art{display:block;width:100%;height:auto;aspect-ratio:9/5;flex:none;box-sizing:border-box;margin:0 0 20px;padding:14px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(27,29,33,.5),rgba(27,29,33,.5)),#1B1D21 url(/images/topo-lines-graphite.svg) 30% 20%/900px auto}
+.items>.item h3{order:1;font:500 16px/22px var(--f-body);color:#FFA36C;margin-block:0 6px}
+.items>.item .does,.buy .does{font:400 25px/1.22 var(--f-display);color:#F6F0E8;margin-block:0 10px;text-wrap:balance}
+.items>.item .does{order:2}
+.items>.item .what{order:3;font-size:16px;line-height:24px;color:#D2CBC2;margin-block:0 6px}
+.items>.item .inside{order:4}
+.items>.item .btn{order:5;margin-top:auto;align-self:flex-start}
+.pbs .item.pb,.buy.pb{border:1.5px solid transparent;box-shadow:none;background:linear-gradient(#26282D,#26282D) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
+.free-s .items>.item.free,.free-s .items>.item.free:first-child{display:flex;flex-direction:column;border:1px solid var(--edge);background:#363940;grid-template-columns:none}
+.free-s .items>.item.free h3{font:500 16px/22px var(--f-body)}
+.free-s .items>.item.free .btn{margin-top:auto}
+.free-s .what{padding-bottom:12px}
+.pbs .art{aspect-ratio:52/29}
+.pbs .item.pb .does{font-size:clamp(27px,2.5vw,32px)}
+.items.kits,.pbs,.free-s .items{align-items:stretch}
+.fmt-in{font-size:15px;color:#B9B2A9}
+@media (min-width:701px){
+  .free-s .items{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .free-s .items>.item.free{grid-column:span 2}.free-s .items>.item.free:nth-child(n+4){grid-column:span 3}
+  .free-s .items>.item:nth-child(n+4) .art{aspect-ratio:21/9}
+}
+.item .inside{margin-block:6px 12px}
+.pbs .item.pb .inside{margin-block:12px 18px}
+.inside summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#FFA36C;font-weight:500}
+.inside summary::-webkit-details-marker{display:none}
+.inside summary::after{content:"";width:9px;height:9px;border:solid #FFA36C;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.inside[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.inside[open]>:not(summary){text-align:left}
+.item .inside p,.item .inside ul{margin-bottom:12px}
+.whyd{border-top:1px solid var(--edge)}
+.whyd .why{padding:0 0 12px;background:none;border:0}
+.whyd .why::before{display:none}
+@media (prefers-reduced-motion:reduce){.inside summary::after{transition:none}}
+
+
+/* ---- 19. The live "You" map (homepage). Lines and switch are run by owner-map.js ---- */
+body #problem .pb-top{flex-direction:column;align-items:center;gap:20px}
+body #problem .pb-head{flex:none;max-width:820px;text-align:center;align-items:center}
+body #problem .pb-head .pb-solve{margin-top:8px}
+.owner-fig{margin:36px 0 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.owner-fig h3{font:400 clamp(27px,3vw,36px)/1.25 var(--f-display);color:#F6F0E8;text-align:center;max-width:20em;margin:0;text-wrap:balance}
+.owner-fig h3 span{display:block}
+#owner-map{position:relative;width:100%;max-width:980px;height:500px}
+#owner-map canvas{position:absolute;inset:0;width:100%;height:100%}
+#owner-map>span{position:absolute;transform:translate(-50%,-50%);text-align:center}
+#owner-map small{display:block;font:400 15px/20px var(--f-body);white-space:nowrap}
+#owner-map .with,#owner-map.connected .without{display:none}
+#owner-map.connected .with{display:block}
+#owner-map .you{left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:136px;height:136px;border-radius:50%;background:#F6F0E8;color:#2A2C31;font:400 34px/1 var(--f-display)}
+#owner-map .task{min-width:178px;padding:12px 20px;border-radius:20px;border:1.5px solid rgba(246,240,232,.5);background:#2A2C31;color:#F6F0E8;font-weight:500;font-size:18px;line-height:24px;transition:background .6s,color .6s,border-color .6s}
+#owner-map .task small{color:#FFA36C}
+#owner-map.connected .task{background:linear-gradient(110deg,#E8504A,#FFA36C);color:#2A2C31;border-color:transparent}
+#owner-map.connected .task small{color:#2A2C31}
+.owner-switch{display:inline-flex;padding:5px;border-radius:99px;background:#1B1D21;border:1px solid var(--edge)}
+.owner-switch[hidden]{display:none}
+.owner-switch button{border:0;border-radius:99px;background:none;color:#D2CBC2;font:500 16px/22px var(--f-body);padding:11px 22px;min-height:44px;cursor:pointer}
+.owner-switch button[aria-pressed=true]{background:#F6F0E8;color:#2A2C31}
+.owner-fig figcaption{color:#F6F0E8;font-size:20px;line-height:30px;text-align:center;max-width:34em;min-height:60px;text-wrap:balance}
+.pstat-lead{margin:28px auto 20px;text-align:center;font:400 clamp(23px,2.4vw,28px)/1.3 var(--f-display);color:#F6F0E8}
+@media (max-width:700px){
+  #owner-map{height:430px}
+  #owner-map .you{width:84px;height:84px;font-size:25px;gap:1px}
+  #owner-map small{font-size:12.5px;line-height:16px;white-space:normal}
+  #owner-map .task{min-width:0;width:112px;padding:9px 7px;border-radius:16px;font-size:15px;line-height:20px}
+  .owner-switch .long{display:none}.owner-switch button{font-size:15px;padding:11px 20px}.owner-switch button::first-letter{text-transform:uppercase}
+  .owner-fig figcaption{font-size:17px;line-height:26px;min-height:78px}
+}
+@media (max-width:375px){#owner-map .task{width:100px;padding-inline:4px}}
+@media (prefers-reduced-motion:reduce){#owner-map .task{transition:none}}
+@media (max-width:375px){header .btn-sm{padding-inline:11px !important;font-size:14px}}
+
+/* ---- 20. How the card pictures move. product-motion.js plays the card under the cursor. Each part starts after its own wait (--w) ---- */
+.art text{font-family:var(--f-body);font-weight:500}
+.art .hd{font-family:var(--f-display);font-weight:400}
+.art g[class]{transform-box:fill-box;transform-origin:50% 50%}
+.art g.grow{transform-origin:50% 100%}
+.art g.widen{transform-origin:0 50%}
+.art.play .pop{animation:art-pop .5s var(--w) cubic-bezier(.3,1.3,.5,1) backwards}
+.art.play .rise{animation:art-rise .5s var(--w) ease-out backwards}
+.art.play .fade{animation:art-fade .35s var(--w) ease-out backwards}
+.art.play .fall{animation:art-fall .4s var(--w) ease-out backwards}
+.art.play .slide{animation:art-slide .4s var(--w) ease-out backwards}
+.art.play .move{animation:art-move .6s var(--w) cubic-bezier(.4,0,.2,1) backwards}
+.art.play .switch{animation:art-switch .35s var(--w) ease-in-out backwards}
+.art.play .slice{animation:art-slice .5s var(--w) ease-out backwards}
+.art.play .grow{animation:art-grow .55s var(--w) cubic-bezier(.2,.8,.3,1) backwards}
+.art.play .widen{animation:art-widen .5s var(--w) cubic-bezier(.2,.8,.3,1) backwards}
+.art.play .spread{animation:art-spread .7s var(--w) ease-out backwards}
+.art.play .draw path{stroke-dasharray:1;animation:art-draw 1s var(--w) ease-in-out backwards}
+.art.play .sweep path{stroke-dasharray:1;animation:art-draw .9s var(--w) ease-in-out backwards}
+.art.play .trail path{stroke-dasharray:1;animation:art-draw 1.3s var(--w) ease-in-out backwards}
+.art g.unroll{transform-origin:50% 0}
+.art.play .unroll{animation:art-grow .4s var(--w) ease-out backwards}
+.art.play .orbit{animation:art-orbit 1.6s var(--w) cubic-bezier(.45,0,.2,1) backwards}
+@keyframes art-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes art-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes art-fade{from{opacity:0}}
+@keyframes art-fall{from{opacity:0;transform:translateY(-16px)}}
+@keyframes art-slide{from{opacity:0;transform:translateX(-12px)}}
+@keyframes art-move{from{opacity:0;transform:translateX(-100px)}}
+@keyframes art-switch{from{transform:translateX(-19px)}}
+@keyframes art-slice{from{transform:translate(-4px,7px);opacity:.3}}
+@keyframes art-grow{from{transform:scaleY(0)}}
+@keyframes art-widen{from{transform:scaleX(0)}}
+@keyframes art-spread{from{opacity:0;transform:scale(.4)}}
+@keyframes art-draw{from{stroke-dashoffset:1}}
+@keyframes art-orbit{from{transform:rotate(-360deg)}}
+
+/* ---- 21. Playbooks and kits for sale on the homepage and service pages ---- */
+.buys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.buys.one{grid-template-columns:1fr}
+.buys.kits-3{grid-template-columns:repeat(3,minmax(0,1fr))}.buys.kits-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.buy{display:flex;flex-direction:column;border-radius:16px;scroll-margin-top:96px}
+.buy .art{margin:0}
+.buy.pb .art{aspect-ratio:52/29}
+.buy-words{display:flex;flex-direction:column;flex:1;padding:22px 24px 0}
+.buy h3{font:500 16px/22px var(--f-body);color:#FFA36C;margin:0 0 6px}
+.buy .does{margin:0 0 8px}
+.buy .what{font-size:16px;line-height:24px;color:#D2CBC2;margin:0}
+.buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:auto;padding-top:20px}
+.buy-row>a:not(.btn){color:#FFA36C;font-weight:500;font-size:16px;padding-block:10px}
+.kits-3 .does,.kits-4 .does{font-size:21px}
+.only-one{text-align:center;margin:28px auto 0;color:#D2CBC2;font-size:17px;line-height:27px;max-width:40em}
+.only-one a{color:#FFA36C}
+@media (min-width:701px){
+  .buys.one .buy,.buys.kits-1 .buy{flex-direction:row;padding:0 !important}
+  .buys.kits-1{grid-template-columns:1fr}
+  .buys.one .art{width:46%}.buys.kits-1 .art{width:34%}
+  .buys.one .buy-words,.buys.kits-1 .buy-words{justify-content:center;padding:28px 36px}
+  .buys.one .buy-row,.buys.kits-1 .buy-row{margin-top:0}
+  .buys.one .does{font-size:32px}
+}
+@media (min-width:701px) and (max-width:1050px){.buys.kits-3,.buys.kits-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .buys.one{display:block}
+  .buys.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-22px;padding-inline:22px;scroll-padding-inline:22px;gap:14px}
+  .buys.rail .buy{flex:0 0 min(86%,330px);scroll-snap-align:start}
+}
+/* The checkout and free guide pop-ups are white, so their words stay dark */
+.ck,.fg{--muted:#5b5d63;--text:#2A2C31;--border:#e4d9d2;color:#2A2C31}
+.ck h2,.fg h2,.ck strong,.fg strong,.ck label,.fg label,.ck input,.fg input,.ck .chip,.fg .chip{color:#2A2C31}
+.ck input,.fg input,.ck select,.fg select,.ck textarea,.fg textarea,.ck .chip,.fg .chip{background:#fff !important;color-scheme:light}
+.ck .chip[aria-pressed=true],.fg .chip[aria-pressed=true]{background:#FFF4EE !important}
+
+/* The Best value tag on every Playbook card */
+.item.pb .best,.buy.pb .best{position:absolute;top:14px;left:14px;right:auto;z-index:2;margin:0 !important;padding:8px 14px;border:0;border-radius:99px;background:#F6F0E8;color:#2A2C31;font:500 14px/18px var(--f-body);letter-spacing:0;text-transform:none;box-shadow:none;animation:none}
+/* on phones the tag sits between the picture and the name, so it never covers the picture */
+@media (max-width:700px){
+  .item.pb .art,.buy.pb .art{order:-1;margin-bottom:0}
+  .item.pb .best,.buy.pb .best{position:static;align-self:flex-start;order:0;margin:18px 24px 0 !important;padding:5px 12px;font-size:14px}
+  .item.pb h3{margin-top:14px}.buy.pb .buy-words{padding-top:14px}
+}
+
+/* Small print on the forms sits on the page, not in a patch of its own */
+.trust:where(p){background:none !important;padding:0 !important;border:0}
+/* Room between a closing banner's heading and its words */
+.cta-band h2,.final h2{margin-bottom:10px}
+/* Questions open with the same plus and minus as the homepage */
+.faq-s summary{list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-s summary::-webkit-details-marker{display:none}
+.faq-s summary::after{content:"+";flex:none;color:#FFA36C;font-size:22px;line-height:1.1}
+.faq-s details[open]>summary::after{content:"\2212"}
+@media (max-width:700px){.peek-row,.peek-row.two{scroll-padding-inline:20px;margin-inline:0 !important;padding-inline:20px !important}main.sc{margin-inline:12px !important;width:auto}}
+
+/* Even spacing on phones */
+.pstat-lead,.owner-fig figcaption,.buy .what,.items>.item .what{text-wrap:balance}
+@media (max-width:700px){.rl .season,.rl .disc-s,.rl .alex-s,.rl .final{margin-top:24px !important}.rl .season{padding-block:36px}}
+
+/* ---- Booking calendar. HubSpot puts its dark card (400 wide, 696 tall) on a white page, so the frame is cropped to the card ---- */
+body .meetings-iframe-container{max-width:400px;height:696px;margin-inline:auto;overflow:hidden;border-radius:16px;background:#2A2C31}
+body .meetings-iframe-container iframe{display:block;width:calc(100% + 8px) !important;max-width:none;margin-left:-4px;height:712px !important}
+body .cal-embed,body section.cal{min-height:0;background:#2A2C31}
