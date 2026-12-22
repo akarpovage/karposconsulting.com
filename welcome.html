@@ -365,9 +365,11 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
         <h2 id="callTitle"></h2>
         <p>It's 30 minutes on Google Meet. You'll leave with a clear next step, even if we never work together.</p>
         <a class="primary" href="/book.html" data-track="book_call_click" data-loc="welcome-recap">Book my free call</a>
-        <!-- The do-it-yourself offer. render() fills in the Playbook that matches their pick, or the free Health Check if there isn't one. -->
-        <p class="later" id="diyText"></p>
-        <a class="action" id="diyLink" href="/health-check.html" data-track="health_check_click" data-loc="welcome-recap"></a>
+        <!-- For people who don't want a call: the resource library. render() adds a line below the button naming the Playbook
+             that matches their pick, or the free Health Check if there isn't one. -->
+        <p class="later">Don't want to book a call? That's okay. The resource library has free guides, kits and Playbooks you can use on your own.</p>
+        <a class="action" href="/resources.html" data-track="resource_click" data-loc="welcome-recap">Go to the resource library</a>
+        <p id="diyText"></p>
       </div>
       <dl id="recap"></dl>
     </div>
@@ -581,12 +583,11 @@ function render() {
     answer.append(make('h3', '', s.name), make('p', 'plain', s.plain), make('p', '', s.does), next);
   }
 
-  const playbook = service >= 0 && playbooks[services[service].name], diyLink = find('#diyLink');
-  find('#diyText').textContent = playbook ? `Rather do it yourself? The ${services[service].name} Playbook ${playbook.has} It's the best value.`
-    : 'Not ready to talk yet? The free Business Health Check takes 3 minutes and shows what to fix first.';
-  diyLink.textContent = playbook ? 'Get the Playbook' : 'Take the Health Check';
+  const playbook = service >= 0 && playbooks[services[service].name], diyText = find('#diyText'), diyLink = make('a');
+  diyLink.textContent = playbook ? `${services[service].name} Playbook` : 'Business Health Check';
   diyLink.href = '/' + (playbook ? 'resources.html#' + playbook.link : 'health-check.html');
-  diyLink.dataset.track = playbook ? 'playbook_click' : 'health_check_click';
+  diyLink.dataset.track = playbook ? 'playbook_click' : 'health_check_click'; diyLink.dataset.loc = 'welcome-recap';
+  diyText.textContent = ''; diyText.append(playbook ? 'A good place to start is the ' : 'Not sure where to start? Take the free ', diyLink, playbook ? `. It ${playbook.has}` : '. It takes 3 minutes.');
 
   find('#callTitle').textContent = business ? `Let's talk about ${business}` : "Let's talk about your business";
   const recap = find('#recap'); recap.textContent = '';
