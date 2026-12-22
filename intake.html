@@ -423,7 +423,7 @@ function render(){
     // the service and tasks they picked on the Welcome page
     let carried=false;
     if(k==="areas"&&WEL.need){const c=sec.querySelector(`input[name="services_interest"][value="${WEL.need}"]`);if(c){c.checked=true;carried=true;}}
-    if(k==="goals"&&WEL.picks){const el=sec.querySelector("#biggest_bottleneck");if(el&&!el.value){el.value=`These would stop without me: ${WEL.picks}.`;carried=true;}}
+    if(k==="goals"&&WEL.picks){const el=sec.querySelector("#biggest_bottleneck");if(el&&!el.value){el.value=`These wait on me right now: ${WEL.picks}.`;carried=true;}}
     if(carried){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in from what you picked on the Welcome page. Change anything that's off.";sec.children[0].after(n);}
     if(REF&&k==="wrap"){const h=sec.querySelector("#heard_about"),r=sec.querySelector("#referred_by");if(h&&!h.value)h.value="Referral";if(r&&!r.value)r.value=REF;}
   }
