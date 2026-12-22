@@ -344,3 +344,8 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 /* Even spacing on phones */
 .pstat-lead,.owner-fig figcaption,.buy .what,.items>.item .what{text-wrap:balance}
 @media (max-width:700px){.rl .season,.rl .disc-s,.rl .alex-s,.rl .final{margin-top:24px !important}.rl .season{padding-block:36px}}
+
+/* ---- Booking calendar. HubSpot puts its dark card on a white page, so the frame is cropped to the card ---- */
+body .meetings-iframe-container{max-width:400px;margin-inline:auto;overflow:hidden;border-radius:16px;background:#2A2C31}
+body .meetings-iframe-container iframe{display:block;width:calc(100% + 8px) !important;max-width:none;margin-left:-4px;height:var(--calendar-height,696px) !important;min-height:0 !important}
+body .cal-embed,body section.cal{min-height:0;background:#2A2C31}

@@ -10,7 +10,7 @@
   if (!hero) return;
   var canvas = document.createElement("canvas");
   canvas.className = "hero-globe"; canvas.setAttribute("aria-hidden", "true");
-  var gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+  var gl = canvas.getContext("webgl", { alpha: true, antialias: false });
   if (!gl || !gl.getExtension("OES_standard_derivatives")) return;
 
   var vertexCode = "attribute vec2 corner;void main(){gl_Position=vec4(corner,0.,1.);}";
@@ -41,7 +41,8 @@
     " c=mix(c,sunset,bold*step(abs(level),.5)*.8);",
     " float away=length(gl_FragCoord.xy-waveFrom)/size.x,ring=exp(-pow((away-wave*.55)*11.,2.))*exp(-wave*1.3);",
     " c+=sunset*ring*(thin*1.3+bold*1.6+.12);",
-    " gl_FragColor=vec4(c,1.-smoothstep(1.-1.5/radius,1.,r));}"
+    " float inside=1.-smoothstep(1.-1.5/radius,1.,r);",
+    " gl_FragColor=vec4(min(c,1.)*inside,inside);}"   // color has to fade out with the edge, or iPhones paint it over the sky
   ].join("\n");
 
   function compile(type, code) { var s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(program, s); }
@@ -63,7 +64,7 @@
   // Match the arc drawn by .hero::after, so changing the arc in the CSS changes the globe too
   function resize() {
     var arc = getComputedStyle(hero, "::after"), top = parseFloat(arc.top);
-    sharpness = Math.min(devicePixelRatio || 1, 1.5);
+    sharpness = Math.min(devicePixelRatio || 1, hero.clientWidth < 700 ? 2.5 : 1.5);
     canvas.style.top = top + "px"; canvas.style.height = hero.clientHeight - top + "px";
     canvas.width = Math.round(hero.clientWidth * sharpness); canvas.height = Math.round((hero.clientHeight - top) * sharpness);
     gl.viewport(0, 0, canvas.width, canvas.height);
