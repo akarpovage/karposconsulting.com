@@ -131,9 +131,9 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 .split h2{font-size:clamp(33px,4vw,54px)}
 .split>*+*{margin-top:22px}
 /* A soft graphite shade keeps the map lines from running behind the words */
-.split::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#222429 0 34%,transparent 58%);-webkit-mask:linear-gradient(transparent 5%,#000 30% 80%,transparent);mask:linear-gradient(transparent 5%,#000 30% 80%,transparent)}
+.split::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#222429 0 34%,transparent 58%);-webkit-mask:linear-gradient(transparent 5%,#000 30% 64%,transparent 80%);mask:linear-gradient(transparent 5%,#000 30% 64%,transparent 80%)}
 #net{position:fixed;z-index:3;left:48vw;right:4vw;top:calc(var(--head) + 2vh);bottom:calc(var(--foot) + 2vh);visibility:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
-#net.on{visibility:visible;opacity:1;transition:opacity .8s .4s}
+#net.on{visibility:visible;opacity:1;transition:opacity .8s .4s,height 1.3s cubic-bezier(.5,0,.2,1),bottom 1.3s cubic-bezier(.5,0,.2,1)}
 #net>*{position:absolute;width:max-content;transform:translate(-50%,-50%)}
 .task{pointer-events:auto;min-height:48px;padding:8px 18px;border-radius:99px;border:1.5px solid rgba(246,240,232,.45);background:var(--graphite);color:var(--sand);font-weight:500;font-size:16px;line-height:1.2;transition:background .3s,color .3s,box-shadow .3s}
 .task:hover:enabled{border-color:var(--peach)}
@@ -229,6 +229,7 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   #intro img{grid-row:auto;width:88px}#intro .hello{align-self:center}#intro div{grid-column:1/-1;gap:10px}#intro div p{line-height:1.45}
   .split h2{font-size:clamp(27px,5.4vw,40px)}
   #net{left:12px;right:12px;top:auto;bottom:calc(var(--foot) + 6px);height:36vh}
+  #net.connected{height:calc(36vh - 34px);bottom:calc(var(--foot) + 40px + 4vh)}   /* lifts off the ground, so the mound and roots show below the tags */
   .week{height:44px;gap:2px}
   .task{font-size:14px;padding:6px 12px;min-height:44px;max-width:138px}
   #you{width:82px;height:82px;font-size:22px;gap:1px}
@@ -260,7 +261,7 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
 @media(max-width:860px) and (min-height:481px) and (max-height:620px){
   :root{--head:58px;--foot:64px}
   #welcome{padding-top:8px;gap:14px}#welcome h1{font-size:29px}
-  .split{bottom:calc(var(--foot) + 38vh)}.split p{line-height:1.42}#net{height:37vh}
+  .split{bottom:calc(var(--foot) + 38vh)}.split p{line-height:1.42}#net{height:37vh}#net.connected{height:calc(36vh - 34px);bottom:calc(var(--foot) + 44px)}
   #meet{gap:12px}#meet h2{font-size:25px}#intro{padding:14px 16px;gap:10px 14px}#intro img{width:70px}#intro div{gap:8px}#intro div p{font-size:15px;line-height:1.4}#intro .sign{display:none}
 }
 /* Phones turned sideways: words on the left, map on the right, both tighter */
@@ -272,7 +273,7 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   .task{font-size:13px;min-height:44px;padding:4px 10px}#net small{font-size:11px;line-height:13px}#you{width:70px;height:70px;font-size:20px}
   #trail{height:250px;margin:8px auto}.week{height:18px}#intro{padding:14px 20px}#intro img{width:110px}
 }
-@media(max-width:350px){header{padding:0 12px}.outline{padding:0 11px}.split h2{font-size:24px!important}}
+@media(max-width:350px){#net.connected{height:37vh!important;bottom:calc(var(--foot) + 8px)!important}header{padding:0 12px}.outline{padding:0 11px}.split h2{font-size:24px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -705,7 +706,7 @@ function buildWorld() {
   const shared = { // values every shader reads
     time:{value:0}, ripple:{value:99}, day:{value:0}, sky:{value:new THREE.Color()}, horizon:{value:new THREE.Color()},
     ground:{value:new THREE.Color()}, ink:{value:new THREE.Color()}, sunAt:{value:new THREE.Vector2()}, size:{value:new THREE.Vector2()},
-    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0},
+    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0}, rooted:{value:0},   // rooted: 0 to 1 as "You" settles into the ground
   };
   const material = (vertexShader, fragmentShader, options) => new THREE.ShaderMaterial({uniforms:shared, vertexShader, fragmentShader, extensions:{derivatives:true}, ...options});
 
@@ -741,16 +742,19 @@ function buildWorld() {
      return hills(vec2(p.x,p.y-travel)*.62)*(1.5+side*1.5);}`;
   const land = new THREE.Mesh(new THREE.PlaneGeometry(190, 130, 220, 180).rotateX(-Math.PI / 2).translate(0, 0, -45), material(
     valley + `varying vec3 world;void main(){world=position;world.y=ground_(position.xz);gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
-    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple,time;varying vec3 world;
+    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple,time,rooted;varying vec3 world;
      void main(){float h=ground_(world.xz)*4.2-time*.05;float far=length(world-cameraPosition),show=1.-.92*smoothstep(26.,74.,far);
        float thin=line(h,.7),bold=line(h/4.,1.25),which=mod(floor(h/4.+.5),2.);
        vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-20.,20.,world.x));
        vec3 c=ground+.012*world.y;c+=sunset*.07*smoothstep(12.,60.,far);
        c+=ink*thin*.1*show;
-       c=mix(c,mix(vec3(.62,.6,.6),sunset,which*.6),bold*mix(.36,.55,which)*show);
+       c=mix(c,mix(vec3(.62,.6,.6),sunset,which*.6),bold*mix(.36,.55,which)*show*(1.-rooted));
+       // once "You" is rooted, the map lines come up strong and run all the way back to the mountains
+       if(rooted>.01){float level=ground_(world.xz)*mix(3.4,1.5,smoothstep(12.,58.,far))-time*.05,fine=line(level,.8),strong=line(level/4.,1.5),warm=mod(floor(level/4.+.5),2.),back=1.-.6*smoothstep(50.,105.,far);
+         c+=ink*fine*.17*back*rooted;c=mix(c,mix(vec3(.74,.71,.7),sunset,warm*.75),strong*mix(.5,.78,warm)*back*rooted);}
        float away=length(world.xz-vec2(cameraPosition.x,cameraPosition.z-6.)),wave=exp(-pow((away-ripple*22.)*.28,2.))*exp(-ripple*1.);
        c=mix(c,sunset,clamp(wave*(thin*.9+bold*1.1+.08),0.,1.));
-       c=mix(c,vec3(.29,.172,.184),smoothstep(46.,112.,far));
+       c=mix(c,vec3(.29,.172,.184),smoothstep(46.,112.,far)*(1.-rooted*.5));
        gl_FragColor=vec4(c,1.);}`));
   land.frustumCulled = false; scene.add(land);
 
@@ -775,7 +779,7 @@ function buildWorld() {
     pointer.easeX += (pointer.x - pointer.easeX) * .04; pointer.easeY += (pointer.y - pointer.easeY) * .04;
     const time = calmMotion ? 0 : now;
     shared.time.value = time; shared.ripple.value = calmMotion ? 99 : now - rippleStart;
-    shared.burst.value = calmMotion || now < burstStart ? 99 : now - burstStart; shared.day.value = view.day; shared.travel.value = view.travel + time * .35;
+    shared.burst.value = calmMotion || now < burstStart ? 99 : now - burstStart; shared.day.value = view.day; shared.travel.value = view.travel + time * .35; shared.rooted.value = Math.min(1, view.wire * 1.15);
 
     const part = view.day < .5 ? 0 : 1, mix = view.day * 2 - part;
     for (const key in colors) shared[key].value.copy(colors[key][part]).lerp(colors[key][part + 1], mix);
@@ -822,13 +826,19 @@ let moundPicture = null, moundKey = '';      // drawn once per screen size, then
 
 function drawMound(x, top, size, stem) {
   const key = [x, top, size, innerWidth, innerHeight].map(Math.round).join() + size.toFixed(2); if (key === moundKey) return moundPicture;
-  moundKey = key; const canvas = moundPicture = make('canvas'), c = canvas.getContext('2d'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; c.setTransform(scale, 0, 0, scale, 0, 0);
+  moundKey = key; const canvas = moundPicture = moundPicture || make('canvas'), c = canvas.getContext('2d'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; c.setTransform(scale, 0, 0, scale, 0, 0);
   const edge = () => { c.beginPath(); for (let i = -400; i <= 400; i += 5) c.lineTo(x + i * size, top + mound.brow(i) * size); };
   let g; edge(); c.lineTo(x + 400 * size, top + 260 * size); c.lineTo(x - 400 * size, top + 260 * size); c.closePath();
   g = c.createLinearGradient(0, top, 0, top + 150 * size); [[0, '#3A2627'], [.3, '#2A1F22'], [1, '#1B1A1E']].forEach(s => g.addColorStop(...s)); c.fillStyle = g; c.fill();
   c.save(); c.clip(); [[16, .05], [8, .09], [3.5, .2]].forEach(([wide, glow]) => { edge(); c.strokeStyle = paint(PEACH, glow * 1.5); c.lineWidth = wide * 2 * size; c.stroke(); }); c.restore();
+  // map lines wrap the mound, one below the other. The roots are painted over them, so they never tangle.
+  for (let n = 1; n < 14; n++) {
+    const strong = n % 4 === 0, flat = 1 - n * .05, drop = n * 9.5 + n * n * .22;
+    c.beginPath(); for (let i = -400; i <= 400; i += 6) c.lineTo(x + i * size, top + (mound.brow(i) * flat + drop + Math.sin(i * .019 + n * .9) * (1 + n * .32)) * size);
+    c.strokeStyle = strong ? paint(blend(CORAL, PEACH, .45), .62) : paint([200, 190, 188], .26); c.lineWidth = strong ? 1.5 : 1; c.stroke();
+  }
   edge(); c.strokeStyle = paint([255, 190, 145], .85); c.lineWidth = 1.5; c.stroke();
-  c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(x, top + 20 * size); c.scale(1, .56); g = c.createRadialGradient(0, 0, 190 * size, 0, 0, 325 * size); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-600 * size, -500 * size, 1200 * size, 1500 * size); c.restore(); c.globalCompositeOperation = 'source-over';
+  c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(x, top + 20 * size); c.scale(1, .56); g = c.createRadialGradient(0, 0, 150 * size, 0, 0, 300 * size); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-600 * size, -500 * size, 1200 * size, 1500 * size); c.restore(); c.globalCompositeOperation = 'source-over';
   const wood = (tone, part, lift) => mound.dots.forEach(p => { if (p.up < 0) return; const q = mound.dots[p.up]; c.lineCap = 'round'; c.strokeStyle = paint(blend([33, 27, 31], blend([40, 28, 31], tone, p.far / 30), p.tail / 40)); c.lineWidth = Math.max(1.2, p.w * size) * part; c.beginPath(); c.moveTo(x + q.x * size, top + (q.y - lift) * size); c.lineTo(x + p.x * size, top + (p.y - lift) * size); c.stroke(); });
   wood([88, 54, 50], 1, 0); wood([122, 74, 66], .42, 1.1);
   // the trunk, from the mound up to "You"
@@ -839,7 +849,7 @@ function drawMound(x, top, size, stem) {
 function drawRoots(now, shown) {
   if (shown < .01 || !visitor.connected) return;
   const you = find('#you').getBoundingClientRect(), x = you.left + you.width / 2, floor = find('footer').getBoundingClientRect().top - 2;
-  const top = you.bottom + (floor - you.bottom) * .42, size = (floor - top) / 142, rise = calmMotion ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - burstStart - .3) / 1.6)) ** 3;
+  const top = you.bottom + (floor - you.bottom) * .42, size = (floor - top) / 142, rise = calmMotion ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - burstStart - .7) / 1.6)) ** 3;
   pen.save(); pen.globalAlpha = shown * rise; pen.setTransform(1, 0, 0, 1, 0, (1 - rise) * 60); pen.drawImage(drawMound(x, top, size, top - you.bottom + 8), 0, 0); pen.restore();
   if (rise < 1 || calmMotion) return;
   // one pulse about every second, each up a different root
@@ -911,7 +921,7 @@ function frame() {
   const fixed = visitor.connected && target.id === 'fix';
   if (fixed) {
     const you = find('#you').getBoundingClientRect();
-    Object.assign(target, sunrise, {sun:1 - (you.top + you.height / 2) / innerHeight - horizonHeight});
+    Object.assign(target, sunrise, {height:6.5, tilt:innerWidth > 860 ? -11.5 : -13, sun:1 - (you.top + you.height / 2) / innerHeight - horizonHeight});
   }
   target.travel = visitor.scene * 9; target.wire = fixed ? 1 : 0;
   const ease = calmMotion ? 1 : 1 - Math.exp(-passed * 1.9);
