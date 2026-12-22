@@ -1,7 +1,7 @@
 /* =====================================================================
-   The landscape under the homepage headline: 3D hills and mountains made
-   of map lines at sunset, and one strong oak with its roots running down
-   through them. The map lines keep flowing across the hills. Every few
+   The landscape under the homepage headline: a mountain range at sunset,
+   3D hills made of map lines, and one strong oak whose roots glow from
+   inside the ground and fade into it. The map lines keep flowing across the hills. Every few
    seconds a wave of color rolls out from the tree. The land lights up
    under the cursor, and a tap or click sends a wave from that spot and a
    rush of light up the roots. Light in the roots makes the fruit glow.
@@ -51,6 +51,7 @@
     ends.slice().sort(function (a, b) { return (a.x * 3.7 + a.y) % 7 - (b.x * 3.7 + b.y) % 7; }).forEach(function (p) { if (fruit.length < 9 && fruit.every(function (f) { return Math.hypot(f.x - p.x, f.y - p.y) > 60; })) { p.glow = 0; fruit.push(p); } });
     // the leaves: a solid crown against the sunset, built from small leaves gathered around the ends of the limbs
     var clumps = []; crown.forEach(function (p, i) { var many = p.end ? 80 : p.far > 112 ? 7 : 0, wide = p.end ? 33 : 20; for (var k = 0; k < many; k++) { var a = random() * 6.28, d = Math.pow(random(), .62) * wide; clumps.push([p.x + Math.cos(a) * d * 1.12, p.y - 4 + Math.sin(a) * d * .8, 1.5 + random() * 3.1 * (1.25 - d / wide * .7), random() * 3.1]); } });
+    roots.forEach(function (p) { p.tail = 0; }); for (var n = roots.length - 1; n > 0; n--) { var q = roots[roots[n].up]; q.tail = Math.max(q.tail, roots[n].tail + roots[n].far - q.far); }      // how much root is left before the tip, so every tip can fade into the earth
     var tips = []; roots.forEach(function (p, i) { if (p.end) tips.push(i); });
     return { crown: crown, roots: roots, fruit: fruit, clumps: clumps, tips: tips, high: Math.max.apply(0, crown.map(function (p) { return p.far; })), deep: Math.max.apply(0, roots.map(function (p) { return p.far; })) };
   }
@@ -69,7 +70,7 @@
     g = c.createLinearGradient(0, ground - 250, 0, ground + 30); g.addColorStop(0, rgb(CORAL, 0)); g.addColorStop(.35, rgb(CORAL, .1)); g.addColorStop(.7, rgb(CORAL, .42)); g.addColorStop(.9, rgb([246, 118, 88], .8)); g.addColorStop(1, rgb(PEACH, 1)); c.fillStyle = g; c.fillRect(0, 0, W, H);
     // the sun sits low behind the tree
     var far = 390 * Math.max(.66, S.size), up = ground - 120 * S.size; g = c.createRadialGradient(S.x, up, 0, S.x, up, far); g.addColorStop(0, rgb([255, 190, 142], .95)); g.addColorStop(.28, rgb([255, 158, 106], .78)); g.addColorStop(.52, rgb([240, 104, 82], .5)); g.addColorStop(.78, rgb(CORAL, .16)); g.addColorStop(1, rgb(CORAL, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    peaks(c, ground + 14, W < 700 ? 66 : 104, "#7A3B38", rgb([255, 190, 150], .55), .35, 1.25); peaks(c, ground + 22, W < 700 ? 40 : 62, "#4A2C2F", rgb(PEACH, .5), 2.1, 1.2);
+    var foot = (land3d ? view.skyline : ground) + 12; peaks(c, foot, W < 700 ? 62 : 86, "#7A3B38", rgb([255, 190, 150], .55), .35, 1.25); peaks(c, foot + 8, W < 700 ? 38 : 54, "#4A2C2F", rgb(PEACH, .5), 2.1, 1.2);
   }
   function paintLand(c, time, grown) {
     for (var r = 0; r < 14; r++) {
@@ -80,38 +81,41 @@
   }
   // ---------- the land in 3D ----------
   // Height of the ground at any spot (x = left and right, z = distance away). The same math runs here and in the drawing code below,
-  // so the tree always stands on the ground. Close by it's rolling hills. Far away it turns into mountains.
+  // so the tree always stands on the ground. The mountains behind it are painted in paintSky.
   var HEIGHT = [
     "float hills(vec2 p){p+=.9*sin(p.yx*.33+vec2(.4,1.7));",
     " return 1.35*(.34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.2*sin(p.x*.47-p.y*.29+2.2)+.13*sin(p.x*.71+p.y*.63+.7)+.08*sin(p.x*1.31-p.y*.93+5.));}",
-    "float ridge(vec2 p){p.x+=2.2*sin(p.y*.09+p.x*.05);float a=1.-sqrt(pow(sin(p.x*.074+1.5*sin(p.x*.027+1.)+p.y*.012),2.)+.012),b=1.-sqrt(pow(sin(p.x*.171+p.y*.03+1.),2.)+.03);return (.72*a*a+.3*b)*mix(.5,1.,smoothstep(.05,.38,abs(p.x/p.y)));}",
-    "float far(float z){return smoothstep(52.,100.,z);}",
-    "float ground_(vec2 p){float k=length(p-tree)/7.;return hills(p)*(1.-.8*far(p.y))*(1.-.75*exp(-k*k))+.5*exp(-k*k)+far(p.y)*ridge(p)*peak;}"
+    "float far(float z){return smoothstep(45.,112.,z);}",
+    "float ground_(vec2 p){float k=length(p-tree)/9.;return hills(p)*(1.-.75*exp(-k*k))+.5*exp(-k*k);}"
   ].join("\n");
   function hillsAt(x, z) { var a = x + .9 * Math.sin(z * .33 + .4), b = z + .9 * Math.sin(x * .33 + 1.7); return 1.35 * (.34 * Math.sin(a * .23 + b * .11 + 1.3) + .27 * Math.sin(a * -.17 + b * .31 + 4.1) + .2 * Math.sin(a * .47 - b * .29 + 2.2) + .13 * Math.sin(a * .71 + b * .63 + .7) + .08 * Math.sin(a * 1.31 - b * .93 + 5)); }
   var EYE = 2.2, NEAR = 5, FAR = 118, COLS = 230, ROWS = 150, land3d = null, view = {}, waves = [[0, 0, -99], [0, 0, -99]], nextWave = 3.4, mouse = { x: 0, z: 0, on: 0, want: 0 };
   function build3d() {
     var c = document.createElement("canvas"), gl = c.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
     var program = gl.createProgram();
-    [[gl.VERTEX_SHADER, ["precision highp float;attribute vec2 spot;uniform vec2 size,tree;uniform float peak,lens,eye,skyline,near,far_;varying vec3 world;", HEIGHT,
+    [[gl.VERTEX_SHADER, ["precision highp float;attribute vec2 spot;uniform vec2 size,tree;uniform float lens,eye,skyline,near,far_;varying vec3 world;", HEIGHT,
       "void main(){float z=near*pow(far_/near,spot.y),x=spot.x*(size.x*.5+30.)*z/lens,h=ground_(vec2(x,z));world=vec3(x,h,z);",
       " vec2 px=vec2(size.x*.5+lens*x/z,skyline+lens*(eye-h)/z);gl_Position=vec4(px.x/size.x*2.-1.,1.-px.y/size.y*2.,spot.y*1.8-.9,1.);}"].join("\n")],
-     [gl.FRAGMENT_SHADER, ["#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 world;uniform vec2 tree;uniform float peak,time,lens,eye;uniform vec3 waveA,waveB,mouse;", HEIGHT,
+     [gl.FRAGMENT_SHADER, ["#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 world;uniform vec2 tree;uniform float time,lens,eye,grown;uniform sampler2D roots,glow;uniform vec2 pixels;uniform vec3 waveA,waveB,mouse;", HEIGHT,
       // turns height into thin map lines
       "float line(float v,float w){float d=fwidth(v);return (1.-smoothstep(d*w*.5,d*(w*.5+1.),abs(fract(v-.5)-.5)))*(1.-smoothstep(.35,.9,d));}",
       "float ring(vec3 w){float t=time-w.z;if(t<0.||t>7.)return 0.;float a=length((world.xz-w.xy)*vec2(1.,.8)),b=a-t*7.5;return exp(-b*b*.14)*exp(-t*.42)*smoothstep(0.,.25,t);}",
       "void main(){vec2 p=world.xz;float f=far(p.y),h=ground_(p),e=.05+.012*p.y;",
       " vec3 n=normalize(vec3(h-ground_(p+vec2(e,0.)),e,h-ground_(p+vec2(0.,e))));vec3 toEye=normalize(vec3(-world.x,eye-h,-p.y));",
-      " float level=h*mix(mix(11.,5.6,smoothstep(7.,34.,p.y)),1.3,f)-time*.11,thin=line(level,.7),bold=line(level/4.,1.25),which=mod(floor(level/4.+.5),2.);",
+      " vec2 uv=gl_FragCoord.xy/pixels;vec4 wood=texture2D(roots,uv);float soft=texture2D(glow,uv).r,age=wood.g/max(wood.r,.01),up=smoothstep(age-.06,age+.01,grown*1.08),warm=soft*smoothstep(0.,1.,grown);",
+      " float level=(h+warm*.26)*mix(mix(11.,5.6,smoothstep(7.,34.,p.y)),2.2,f)-time*.11,thin=line(level,.7),bold=line(level/4.,1.25),which=mod(floor(level/4.+.5),2.);",
       " vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-1.,1.,p.x/p.y*2.2+.2*sin(p.y*.3)));",
       " float rim=pow(1.-clamp(dot(n,toEye),0.,1.),3.),slope=clamp(n.z*.9+n.x*sign(tree.x-p.x)*.5,0.,1.);",       // crests catch the sunset, and so do slopes that face it
       " vec3 c=mix(vec3(.098,.102,.118),vec3(.15,.125,.14),smoothstep(8.,45.,p.y));",
       " c+=sunset*(rim*.2+slope*.1)*smoothstep(4.,30.,p.y);",
-      " c=mix(c,vec3(.36,.165,.16)+sunset*(slope*.24+rim*.05),f*.85);",
-      " c+=vec3(.96,.94,.91)*thin*mix(.17,.1,f);",
-      " c=mix(c,mix(vec3(.62,.6,.6),sunset,which),bold*mix(.35,.75,which)*mix(1.,.55,f));",
+      " float show=1.-.85*smoothstep(50.,108.,p.y);c=mix(c,vec3(.29,.172,.184),f);",
+      " c+=vec3(.96,.94,.91)*thin*.17*show;",
+      " c=mix(c,mix(vec3(.62,.6,.6),sunset,which),bold*mix(.35,.75,which)*show);",
       " float wave=ring(waveA)*.8+ring(waveB)*1.25,hover=mouse.z*exp(-dot(p-mouse.xy,p-mouse.xy)/(6.+p.y*p.y*.022));",
       " c=mix(c,mix(sunset,vec3(1.,.75,.54),.45),clamp(wave*(thin*.85+bold*1.1+.1),0.,.95));c=mix(c,sunset,clamp(hover*(thin*.75+bold*.9+.09),0.,.9));",
+      // the roots glow from inside the ground: warm soil around them, map lines running over them, and tips that fade into the earth
+      " vec3 bark=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),clamp(age*1.35,0.,1.));float tail=wood.b/max(wood.r,.01),depth=wood.r*up*mix(.06,1.,smoothstep(0.,1.,tail))*mix(1.,.8,age);",
+      " c+=sunset*warm*warm*.3;c=mix(c,bark*(1.-.1*thin-.08*bold)+vec3(1.,.8,.62)*wave*.3,depth*.94);",
       " gl_FragColor=vec4(min(c,1.),1.);}"].join("\n")]].forEach(function (part) { var s = gl.createShader(part[0]); gl.shaderSource(s, part[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && window.console) console.warn("hero-land", gl.getShaderInfoLog(s)); gl.attachShader(program, s); });
     gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null; gl.useProgram(program); gl.enable(gl.DEPTH_TEST);
     var spots = new Float32Array((COLS + 1) * (ROWS + 1) * 2), faces = new Uint16Array(COLS * ROWS * 6), n = 0, y, x, k;
@@ -119,22 +123,36 @@
     for (n = 0, y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) { k = y * (COLS + 1) + x; faces[n++] = k; faces[n++] = k + 1; faces[n++] = k + COLS + 1; faces[n++] = k + 1; faces[n++] = k + COLS + 2; faces[n++] = k + COLS + 1; }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, spots, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, faces, gl.STATIC_DRAW);
     var a = gl.getAttribLocation(program, "spot"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    var u = {}; ["size", "tree", "peak", "lens", "eye", "skyline", "near", "far_", "time", "waveA", "waveB", "mouse"].forEach(function (name) { u[name] = gl.getUniformLocation(program, name); });
+    var u = {}; ["size", "tree", "lens", "eye", "skyline", "near", "far_", "time", "waveA", "waveB", "mouse", "grown", "pixels", "roots", "glow"].forEach(function (name) { u[name] = gl.getUniformLocation(program, name); });
+    [0, 1].forEach(function (k) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (o) { gl.texParameteri(gl.TEXTURE_2D, o[0], o[1]); }); });
+    gl.uniform1i(u.roots, 0); gl.uniform1i(u.glow, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     c.addEventListener("webglcontextlost", function () { land3d = null; });
     return { c: c, gl: gl, u: u, count: faces.length };
   }
   // Points the camera so the tree's spot on the ground lands exactly under its trunk
   function aim() {
-    view.lens = W < 700 ? 620 : 940; view.z = W < 700 ? 30 : 36; view.x = (S.x - W / 2) * view.z / view.lens; view.peak = W < 700 ? 10 : 11.5;
+    view.lens = W < 700 ? 620 : 940; view.z = W < 700 ? 44 : 60; view.x = (S.x - W / 2) * view.z / view.lens;
     var h = hillsAt(view.x, view.z) * .25 + .5; view.skyline = ground - view.lens * (EYE - h) / view.z;
     if (!land3d) return; var gl = land3d.gl, u = land3d.u; view.top = Math.max(0, Math.floor(view.skyline - 150));   // only the land is drawn in 3D, not the sky
     land3d.c.width = canvas.width; land3d.c.height = Math.round((H - view.top) * sharp); gl.viewport(0, 0, land3d.c.width, land3d.c.height);
-    gl.uniform2f(u.size, W, H - view.top); gl.uniform2f(u.tree, view.x, view.z); gl.uniform1f(u.peak, view.peak); gl.uniform1f(u.lens, view.lens); gl.uniform1f(u.eye, EYE); gl.uniform1f(u.skyline, view.skyline - view.top); gl.uniform1f(u.near, NEAR); gl.uniform1f(u.far_, FAR);
+    gl.uniform2f(u.size, W, H - view.top); gl.uniform2f(u.tree, view.x, view.z); gl.uniform1f(u.lens, view.lens); gl.uniform1f(u.eye, EYE); gl.uniform1f(u.skyline, view.skyline - view.top); gl.uniform1f(u.near, NEAR); gl.uniform1f(u.far_, FAR);
+  }
+  // Hands the roots to the land drawing as two pictures: the roots themselves (red = root, green = how far from the trunk, blue = how close to a tip) and a soft blur of them
+  function bury() {
+    if (!land3d) return; var gl = land3d.gl, a = layer(), b = layer(), w = canvas.width, h = land3d.c.height;
+    a.c.width = w; a.c.height = h; a.p.setTransform(sharp, 0, 0, sharp, 0, -view.top * sharp); limbs(a.p, tree.roots, 1e9, function (p) { return [255, Math.round(p.far / tree.deep * 255), Math.round(Math.min(1, p.tail / 78) * 255)]; });
+    // the blur: shrink the picture, then average each dot with its neighbors three times, across and then down
+    var bw = b.c.width = Math.ceil(w / (5 * sharp)), bh = b.c.height = Math.ceil(h / (5 * sharp)); b.p.imageSmoothingQuality = "high"; b.p.drawImage(a.c, 0, 0, bw, bh);
+    var picture = b.p.getImageData(0, 0, bw, bh), dots = new Float32Array(bw * bh), next = new Float32Array(bw * bh), n, x, y, k, pass, sum;
+    for (n = 0; n < dots.length; n++) dots[n] = picture.data[n * 4 + 3] / 255;
+    for (pass = 0; pass < 6; pass++) { for (y = 0; y < bh; y++) for (x = 0; x < bw; x++) { for (sum = 0, k = -3; k <= 3; k++) sum += pass % 2 ? dots[Math.max(0, Math.min(bh - 1, y + k)) * bw + x] : dots[y * bw + Math.max(0, Math.min(bw - 1, x + k))]; next[y * bw + x] = sum / 7; } var swap = dots; dots = next; next = swap; }
+    for (n = 0; n < dots.length; n++) { picture.data[n * 4] = Math.min(255, dots[n] * 420); picture.data[n * 4 + 3] = 255; } b.p.putImageData(picture, 0, 0);
+    [a, b].forEach(function (l, k) { gl.activeTexture(gl.TEXTURE0 + k); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, l.c); }); gl.uniform2f(land3d.u.pixels, w, h);
   }
   // Which spot on the ground is under the cursor
   function spotAt(event) { var box = canvas.getBoundingClientRect(), y = event.clientY - box.top - view.skyline, z = y < 8 ? 90 : Math.min(90, view.lens * EYE / y); return { x: (event.clientX - box.left - W / 2) * z / view.lens, z: z, ground: y > 0 }; }
-  function paint3d(time, pause) {
-    var gl = land3d.gl, u = land3d.u; if (!calm && time > nextWave) { waves[0] = [view.x, view.z, time]; nextWave = time + 8; } mouse.on += (mouse.want - mouse.on) * Math.min(1, pause * .006);
+  function paint3d(time, pause, grown) {
+    var gl = land3d.gl, u = land3d.u; gl.uniform1f(u.grown, grown); if (!calm && time > nextWave) { waves[0] = [view.x, view.z, time]; nextWave = time + 8; } mouse.on += (mouse.want - mouse.on) * Math.min(1, pause * .006);
     gl.uniform1f(u.time, time); gl.uniform3f(u.waveA, waves[0][0], waves[0][1], waves[0][2]); gl.uniform3f(u.waveB, waves[1][0], waves[1][1], waves[1][2]); gl.uniform3f(u.mouse, mouse.x, mouse.z, mouse.on);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, land3d.count, gl.UNSIGNED_SHORT, 0);
   }
@@ -147,8 +165,9 @@
     var foot = c.createLinearGradient(0, ground, 0, ground - 62 * S.size); foot.addColorStop(0, rgb(CORAL)); foot.addColorStop(.25, rgb(CORAL, .8)); foot.addColorStop(1, rgb(CORAL, 0));
     limbs(c, tree.crown, grown * tree.high, function () { return NIGHT; });
     c.globalCompositeOperation = "source-atop"; c.fillStyle = foot; c.fillRect(S.x - 60 * S.size, ground - 62 * S.size, 120 * S.size, 100 * S.size); c.globalCompositeOperation = "source-over";
-    limbs(c, tree.roots, grown * tree.deep, function (p) { return mix(CORAL, PEACH, p.far / tree.deep * 1.4); });
-    c.globalCompositeOperation = "destination-over"; limbs(c, tree.roots, grown * tree.deep, function () { return [24, 24, 28]; }, 3); c.globalCompositeOperation = "source-over";   // a thin dark edge behind the roots keeps them clear of the map lines
+    var melt = c.createLinearGradient(0, ground - 1, 0, ground + 11 * S.size); melt.addColorStop(0, "rgba(0,0,0,0)"); melt.addColorStop(1, "#000");      // the foot of the trunk melts into the ground
+    c.globalCompositeOperation = "destination-out"; c.fillStyle = melt; c.fillRect(S.x - 60 * S.size, ground - 1, 120 * S.size, 60 * S.size); c.globalCompositeOperation = "source-over";
+    if (!land3d) limbs(c, tree.roots, grown * tree.deep, function (p) { return mix(mix(CORAL, PEACH, p.far / tree.deep * 1.4), [30, 29, 33], 1 - p.tail / 60); });
     if (swell) { c.fillStyle = rgb(NIGHT); leaves(c, swell); }
   }
   function paintFruit(c, grown) {
@@ -165,19 +184,19 @@
   function paintLights(c, pause, now) {
     if (now > nextLight && lights.length < 30) { light(tree.tips[Math.floor(Math.random() * tree.tips.length)]); nextLight = now + 520; } c.lineCap = "butt";
     lights = lights.filter(function (l) { l.at += pause * .03; var a = Math.floor(l.at), n = l.path.length; if (a >= n) l.goal.glow = 1;
-      for (var k = 13; k >= 0; k--) { var i = a - k; if (i < 1 || i >= n) continue; var p = at(l.path[i-1]), q = at(l.path[i]); c.strokeStyle = rgb(i < l.below ? CREAM : PEACH, Math.pow(1 - k / 14, 1.6) * .85); c.lineWidth = Math.min(4.2, Math.max(1.6, l.path[i].w * S.size * .5)); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } return a < n + 1; });
+      for (var k = 13; k >= 0; k--) { var i = a - k; if (i < 1 || i >= n) continue; var p = at(l.path[i-1]), q = at(l.path[i]); c.strokeStyle = rgb(i < l.below ? CREAM : PEACH, Math.pow(1 - k / 14, 1.5) * Math.min(1, (k + 1) / 4) * .9); c.lineWidth = Math.min(4.2, Math.max(1.6, l.path[i].w * S.size * .5)); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } return a < n + 1; });
     tree.fruit.forEach(function (p) { p.glow *= Math.pow(.9985, pause); });
   }
   function draw(now) {
     if (!born) born = now; var grown = calm ? 1 : Math.min(1, (now - born) / GROW), pause = Math.min(60, now - last), time = calm ? 0 : (now - born) / 1000; grown = 1 - Math.pow(1 - grown, 2); last = now;
-    pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(sky.c, 0, 0); if (land3d) { paint3d(time, pause); pen.drawImage(land3d.c, 0, Math.round(view.top * sharp)); } else { pen.setTransform(sharp, 0, 0, sharp, 0, 0); paintLand(pen, time, grown); }
+    pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(sky.c, 0, 0); if (land3d) { paint3d(time, pause, grown); pen.drawImage(land3d.c, 0, Math.round(view.top * sharp)); } else { pen.setTransform(sharp, 0, 0, sharp, 0, 0); paintLand(pen, time, grown); }
     if (!ready) { wood.p.setTransform(sharp, 0, 0, sharp, 0, 0); wood.p.clearRect(0, 0, W, H); paintTree(wood.p, grown); ready = grown >= 1; }
     pen.setTransform(1, 0, 0, 1, 0, 0); pen.drawImage(wood.c, 0, 0); pen.setTransform(sharp, 0, 0, sharp, 0, 0); if (ready && !calm) paintLights(pen, pause, now);
     paintFruit(pen, grown);
   }
   function resize() {
     W = hero.clientWidth; H = hero.clientHeight; sharp = quality < 1 ? 1 : Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); S = setup(W); ground = H - S.land; if (!tree) { tree = grow(); land3d = build3d(); }
-    canvas.style.height = H + "px"; [canvas, sky.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); aim(); paintSky(); ready = false; draw(performance.now());
+    canvas.style.height = H + "px"; [canvas, sky.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); aim(); bury(); paintSky(); ready = false; draw(performance.now());
   }
   // About 30 pictures a second, and only while it's on screen, to save battery
   function frame(now) { if (!onScreen) { running = false; return; } if (now - last > 30) { if (ready) watch(now - last); draw(now); } requestAnimationFrame(frame); }
