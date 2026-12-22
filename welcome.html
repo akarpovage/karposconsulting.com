@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | Karpos Consulting</title>
+<meta name="description" content="See what's slowing your business down and where to start. A three-minute walkthrough from Karpos Consulting.">
+<!-- noindex: the homepage is the page Google should rank. This one is for social, ads, email and the contact card. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://karposconsulting.com/welcome.html">
+<meta property="og:title" content="If you stepped away for two weeks, what would break?">
+<meta property="og:description" content="A three-minute walkthrough from Karpos Consulting.">
+<meta property="og:url" content="https://karposconsulting.com/welcome.html">
+<meta property="og:image" content="https://karposconsulting.com/og-image-tree.jpg">
+<meta name="theme-color" content="#202226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%22.36%22%3E%3Cstop offset=%220%22 stop-color=%22%23E8504A%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FFA36C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2224%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2238%22 fill=%22%232A2C31%22 text-anchor=%22middle%22%3EK%3C/text%3E%3Cg transform=%22translate(36.5 22.5) scale(.92)%22%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%228.5%22 fill=%22%232A2C31%22/%3E%3Cpath d=%22M5 16.6 C5.8 14.6 7.4 13.3 9.4 12.9%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%22.7%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10.6 11.4 C13 7.6 17.2 7 19.8 8.6 C18 12 14 13.8 10.6 11.4 Z%22 fill=%22%232A2C31%22/%3E%3C/g%3E%3C/svg%3E%0A">
+<!-- Remember that this visitor came through Welcome, so book.html can report it with the booking -->
+<script>try{sessionStorage.setItem("kp_path","welcome")}catch(e){}</script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXDYTY34CY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-EXDYTY34CY");
+// kTrack(name, params): one place for every GA4 event
+window.kTrack=function(name,params){try{gtag("event",name,params||{});}catch(e){}};
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest("[data-track]");
+if(!a||a.disabled||a.getAttribute("aria-disabled")==="true")return;
+var p={location:a.getAttribute("data-loc")||"",page:location.pathname};
+if(a.getAttribute("data-guide"))p.guide=a.getAttribute("data-guide");
+if(a.getAttribute("data-product"))p.product=a.getAttribute("data-product");
+kTrack(a.getAttribute("data-track"),p);
+});
+// Keep UTM tags when someone clicks through to the booking page
+document.addEventListener("DOMContentLoaded",function(){
+try{var q=new URLSearchParams(location.search),u=new URLSearchParams();
+q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});
+var s=u.toString();if(!s)return;
+document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttribute("href","/book.html?"+s);});
+}catch(e){}
+});
+</script>
+<!-- HubSpot tracking -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/247909900.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Brand colors and shared rules (from the Karpos Brand Guide) ---------- */
+:root{
+  color-scheme:dark;
+  --sand:#F6F0E8; --tan:#F1E4D3; --graphite:#2A2C31; --slate:#8C9BAF; --peach:#FFA36C;
+  --sunset:linear-gradient(110deg,#E8504A 0%,#FFA36C 100%);
+  --ink:var(--sand);              /* text color in the night scenes; switches in daylight */
+  --head:76px; --foot:92px;       /* room kept for the top bar and the bottom progress line */
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#1b1d21;color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;transition:color 1.2s}
+h1,h2{font:400 clamp(33px,4.7vw,60px)/1.08 Marcellus,Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--sunset);color:var(--graphite);font-weight:500;text-decoration:none;white-space:nowrap}
+.primary:hover{filter:brightness(1.07)}
+.small{font-size:14px;line-height:1.45;opacity:.82}
+
+/* The two drawing layers behind the words: the 3D world and the threads between tasks */
+#world,#threads{position:fixed;inset:0;width:100%;height:100%;display:block}
+#threads{pointer-events:none}
+#tree{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#202226,#1B1D21 55%);transition:opacity 1s,visibility 0s}
+#tree.gone{opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+.hero-land{position:absolute;left:0;bottom:0;width:100%}
+
+/* ---------- Top bar ---------- */
+header{position:fixed;z-index:5;inset:0 0 auto;height:var(--head);padding:0 max(3vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* a soft shade behind the top bar, so map lines never run behind the logo */
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-events:none;background:linear-gradient(#202226 45%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 Marcellus,Georgia,serif}
+.logo svg{width:15px;height:20px;margin-left:2px;vertical-align:-1px}
+.logo b{font:600 11px/1 "Josefin Sans",sans-serif;letter-spacing:1.5px;padding:6px 7px 4px;border-radius:4px;background:var(--ink);color:var(--graphite)}
+.outline{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+
+/* ---------- Scenes: one is on screen at a time ---------- */
+.scene{position:fixed;z-index:2;inset:var(--head) 0 var(--foot);padding:8px max(5vw,20px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.scene.on{visibility:visible;opacity:1;transition:opacity .6s .45s,visibility 0s .4s}
+.scene>*{flex:none}
+/* Headlines arrive word by word, the way an AI answers */
+.w{display:inline-block;opacity:0}
+.on .w{animation:word .5s calc(.55s + var(--i)*70ms) both}
+@keyframes word{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+
+/* Welcome */
+#welcome{align-items:center;justify-content:flex-start;text-align:center;padding-top:clamp(12px,9vh,100px);gap:22px}
+#welcome h1{max-width:15em}
+#welcome form{width:min(560px,100%);display:flex;gap:6px;padding:7px;border-radius:99px;background:rgba(42,44,49,.88);border:1.5px solid rgba(246,240,232,.38)}
+#welcome form:focus-within{border-color:var(--peach);box-shadow:0 0 60px rgba(232,80,74,.4)}
+#welcome input{flex:1;background:none;border:0;outline:0;padding:0 8px 0 20px;font-size:18px}
+#welcome input::placeholder{color:var(--sand);opacity:.75}
+
+/* Wide screens: the tree stands on the right, so the words line up on the left with the logo */
+@media(min-width:1200px){
+  #welcome{align-items:flex-start;text-align:left;padding-left:max(3vw,16px);padding-top:clamp(4px,calc(22vh - 122px),170px)}
+  #welcome h1{max-width:10.5em;font-size:clamp(33px,min(4.7vw,7.6vh),60px)}
+}
+
+/* Meet Alex */
+#meet{align-items:center;justify-content:safe center;text-align:center;gap:20px}
+#meet h2{font-size:clamp(28px,3.6vw,46px)}
+#intro{width:min(780px,100%);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3.4vw,44px);align-items:center;text-align:left}
+#intro img{width:clamp(130px,19vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 62%}
+#intro div{display:grid;gap:14px}
+#intro .promise{font:400 clamp(21px,2.2vw,28px)/1.2 Marcellus,Georgia,serif;color:var(--peach)}
+#video{width:min(780px,100%,calc((100vh - 390px)*1.78));min-width:min(100%,320px);aspect-ratio:16/9;border-radius:28px;background:#1b1d21;object-fit:cover}
+[hidden]{display:none!important}
+
+/* The three "threads" scenes: words on the left, the map of tasks on the right */
+.split{padding-right:54vw}
+.split h2{font-size:clamp(33px,4vw,54px)}
+.split>*+*{margin-top:22px}
+/* A soft graphite shade keeps the map lines from running behind the words */
+.split::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#222429 0 34%,transparent 58%);-webkit-mask:linear-gradient(transparent 5%,#000 30% 80%,transparent);mask:linear-gradient(transparent 5%,#000 30% 80%,transparent)}
+#net{position:fixed;z-index:3;left:48vw;right:4vw;top:calc(var(--head) + 2vh);bottom:calc(var(--foot) + 2vh);visibility:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
+#net.on{visibility:visible;opacity:1;transition:opacity .8s .4s}
+#net>*{position:absolute;transform:translate(-50%,-50%)}
+.task{pointer-events:auto;min-height:48px;padding:8px 18px;border-radius:99px;border:1.5px solid rgba(246,240,232,.45);background:var(--graphite);color:var(--sand);font-weight:500;font-size:16px;line-height:1.2;transition:background .3s,color .3s,box-shadow .3s}
+.task:hover:enabled{border-color:var(--peach)}
+.task[aria-pressed=true],.connected .task{background:var(--sunset);color:var(--graphite);border-color:transparent;box-shadow:0 0 34px rgba(232,80,74,.5)}
+.task:disabled{cursor:default}
+#net small{display:none;font:400 13.5px/18px 'DM Sans',system-ui,sans-serif;white-space:nowrap}
+#net [aria-pressed=true] .without,#you .without,#net.connected .with{display:block}#net.connected .without{display:none !important}
+#you{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:116px;height:116px;border-radius:50%;background:var(--sand);color:var(--graphite);font:400 29px/1 Marcellus,Georgia,serif}
+.week{display:flex;gap:3px;height:44px;max-width:520px}
+.week i{flex:1;border-radius:3px;background:rgba(246,240,232,.2)}
+.week i.lit{background:var(--peach)}
+.on .week i.lit{animation:light .4s calc(1.4s + var(--i)*55ms) both}
+@keyframes light{from{background:rgba(246,240,232,.2);transform:scaleY(.4)}}
+
+/* The last scenes: words sit in solid graphite boxes so map lines never run behind them */
+.box{background:var(--graphite);color:var(--sand);border:1px solid rgba(246,240,232,.17);border-radius:28px;padding:clamp(20px,3vw,40px)}
+#fit .box{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,4vw,56px)}
+#fit h2{grid-column:1/-1;font-size:clamp(28px,3.6vw,46px)}
+.choices{display:grid;gap:10px;align-content:start}
+.choices button{text-align:left;min-height:58px;padding:10px 22px;border-radius:29px;border:1.5px solid rgba(246,240,232,.45);background:none;font-weight:500}
+.choices button:hover{border-color:var(--peach)}
+.choices button[aria-pressed=true]{background:var(--sand);color:var(--graphite);border-color:var(--sand)}
+#answer{background:#363940;color:var(--sand);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:276px}
+#answer h3{font:400 34px/1.1 Marcellus,Georgia,serif;margin:0}
+#answer .art{width:100%;height:clamp(84px,17vh,150px);object-fit:contain;margin:-6px 0 0}
+#answer .plain{color:var(--peach);font-weight:500}
+#answer .primary{margin-top:auto;align-self:flex-start}
+
+/* How it works: a route across the map */
+#route h2{align-self:center;padding:16px 32px;border-radius:28px;text-align:center;font-size:clamp(27px,3.4vw,44px)}
+#trail{position:relative;width:min(1240px,100%);height:min(50vh,430px);margin:14px auto}
+#trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#trail path{fill:none;stroke:url(#sun);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on #trail path{animation:walk 3s .7s ease-in-out forwards}
+@keyframes walk{to{stroke-dashoffset:0}}
+.stop{position:absolute;width:19%;transform:translateX(-50%)}
+.stop i{display:block;width:26px;height:26px;margin:-13px auto 12px;border-radius:50%;background:var(--sunset);border:5px solid #1b1d21;box-shadow:0 0 26px rgba(232,80,74,.8)}
+.stop div{padding:14px 16px;border-radius:16px;font-size:15px;line-height:1.4}
+.stop strong{display:block;font:400 20px/1.15 Marcellus,Georgia,serif;margin-bottom:5px}
+#route .primary{align-self:center}
+
+/* Your call */
+#call .box{width:min(980px,100%);margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:24px clamp(24px,4vw,56px);align-items:center}
+#call h2{font-size:clamp(30px,3.9vw,50px)}
+#call .box>div{display:grid;gap:18px;justify-items:start}
+#call dl{margin:0;background:#363940;border-radius:16px;padding:24px;display:grid;gap:16px}
+#call .later{border-top:1px solid rgba(246,240,232,.17);padding-top:18px}
+#call dt{font-size:14px;opacity:.8}
+#call dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+
+/* ---------- Bottom progress: an elevation line the sun climbs ---------- */
+footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(3vw,16px) 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.step{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;display:grid;place-items:center}
+.step:disabled{opacity:.3;cursor:default}
+#rail{position:relative;height:60px;max-width:760px;width:100%;justify-self:center}
+#rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rail path{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.5;vector-effect:non-scaling-stroke}
+/* a solid bar behind the line, so the map lines never run through it */
+#rail::before{content:"";position:absolute;inset:-2px -26px;border-radius:99px;background:#202226;border:1px solid rgba(246,240,232,.15)}
+#rail .fruit{position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#202226;border:1.5px solid rgba(246,240,232,.55);transition:background .4s .9s,border-color .4s .9s;pointer-events:none}
+#rail .fruit.ripe{background:var(--sunset) border-box;border-color:transparent}
+#rail button{position:absolute;top:0;height:100%;width:12.5%;transform:translateX(-50%);border:0;background:none;border-radius:12px;font-size:0}
+#marker{position:absolute;width:20px;height:20px;margin:-10px;z-index:1;border-radius:50%;background:var(--sunset);box-shadow:0 0 24px #E8504A;transition:left 1.4s cubic-bezier(.6,0,.2,1),top 1.4s cubic-bezier(.6,0,.2,1);pointer-events:none}
+
+/* ---------- Phones and narrow windows ---------- */
+@media(max-width:860px){
+  :root{--head:66px;--foot:74px}
+  body{font-size:16px}
+  .logo{font-size:24px}.logo b{font-size:9px;padding:5px 5px 3px}
+  .outline{padding:0 14px;font-size:14px}
+  .split{padding-right:max(5vw,20px);justify-content:flex-start;bottom:calc(var(--foot) + 36vh)}
+  .split::before{background:linear-gradient(rgba(34,36,41,.94) 0 44%,transparent 60%);-webkit-mask:none;mask:none}
+  .split>*+*,.split>:first-child{margin-top:10px}
+  .split .primary{min-height:46px}
+  #intro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;border-radius:22px}#intro div{gap:10px}
+  @media(max-height:700px){#meet{gap:12px}#intro{gap:10px;padding:14px 18px}#intro img{width:92px}#intro p{font-size:15px;line-height:1.42}#intro .promise{font-size:20px}}
+  .split h2{font-size:clamp(27px,5.4vw,40px)}
+  .week{height:16px;gap:2px}
+  #net{left:12px;right:12px;top:auto;bottom:var(--foot);height:36vh}
+  .task{font-size:14px;padding:6px 12px;min-height:44px;max-width:138px}
+  #you{width:82px;height:82px;font-size:22px;gap:1px}
+  #net small{font-size:11.5px;line-height:14px;white-space:normal}#net .task{padding:7px 10px;max-width:112px;border-radius:18px}
+  #rail::before{inset:2px -9px}#rail .fruit{width:9px;height:9px;margin:-4.5px}
+  #fit .box,#call .box{grid-template-columns:minmax(0,1fr);border-radius:22px;gap:14px}
+  #call .box{padding:16px 18px}#call dl{gap:8px;padding:14px}
+  #answer p{line-height:1.42}#call .later{padding-top:12px}#call p{line-height:1.42}
+  .choices{gap:7px}.choices button{min-height:44px;padding:8px 18px;line-height:1.25}
+  #answer{min-height:0;padding:18px;gap:8px}#answer .art{height:62px;margin:-4px 0}#answer h3{font-size:26px}
+  #call .box>div{gap:12px}#call dl{padding:16px;gap:10px}
+  /* The route turns into a vertical trail */
+  #route{justify-content:flex-start}
+  #route h2{padding:10px 20px;border-radius:22px}
+  #trail{height:auto;padding-left:34px;display:grid;gap:8px;margin:12px 0}
+  #trail svg{display:none}
+  #trail::before{content:"";position:absolute;left:-5px;top:10px;bottom:20px;width:60px;margin-left:0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAzMjAiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic3VuIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iLjM2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNFODUwNEEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkEzNkMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMjAgMEMyMCAzNCAyNSA1MiAyMyA4NFMxNSAxMzIgMTcgMTY2IDI2IDIxNCAyNCAyNTAgMjAgMjkyIDIwIDMyMCIgc3Ryb2tlPSIjRjI3NzVBIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjMgODBDMjcgOTQgMzYgOTggNDAgMTEyIiBzdHJva2U9IiNGRkEzNkMiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyAxNThDMTMgMTcyIDggMTc4IDcgMTk0IiBzdHJva2U9IiNGRkEzNkMiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAyMzZDMzAgMjQ2IDQwIDI1MCA0NiAyNjIiIHN0cm9rZT0iI0ZGQTM2QyIgc3Ryb2tlLW9wYWNpdHk9Ii41IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+) 0 0/60px 320px repeat-y}
+  .stop{position:relative;width:auto;left:auto!important;top:auto!important;transform:none}
+  .stop i{position:absolute;left:-34px;top:12px;margin:0}
+  .stop div{padding:9px 14px;font-size:14px}.stop strong{font-size:18px;margin-bottom:2px}
+}
+@media(max-width:350px){.logo b{display:none}.logo span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<!-- The opening: the same tree, mound and mountains as the homepage. Drawn by hero-land.js. -->
+<div class="hero" id="tree" data-lift="58" data-below="#welcome .small" aria-hidden="true"></div>
+<canvas id="threads" aria-hidden="true"></canvas>
+
+<noscript><p style="position:fixed;z-index:9;inset:40% 24px auto;text-align:center">This page needs JavaScript. <a href="/">Go to the full site</a>.</p></noscript>
+
+<header>
+  <a class="logo" href="#welcome" aria-label="Karpos Consulting, back to the start">
+    <span>Karpos<svg viewBox="0 0 22 28" aria-hidden="true"><defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#E8504A"/><stop offset="1" stop-color="#FFA36C"/></linearGradient></defs><circle cx="10" cy="19.5" r="8.5" fill="url(#sun)"/><path d="M5 16.6C5.8 14.6 7.4 13.3 9.4 12.9" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/><path d="M10.6 11.4C13 7.6 17.2 7 19.8 8.6 18 12 14 13.8 10.6 11.4Z" fill="currentColor"/></svg></span>
+    <b>CONSULTING</b>
+  </a>
+  <a class="outline" href="/book.html" data-track="book_call_click" data-loc="welcome-header">Book my free call</a>
+</header>
+
+<main>
+  <section class="scene" id="welcome">
+    <h1 data-stream><span id="hello">Welcome</span>. What's your business called?</h1>
+    <form id="start">
+      <input id="business" maxlength="40" autocomplete="organization" aria-label="Your business name" placeholder="Your business name">
+      <button class="primary">Start</button>
+    </form>
+    <p class="small">Takes about three minutes. No sign-up. If you book a call, your answers carry over to the form.<br><a href="/" data-track="full_site_click" data-loc="welcome">Go to the full site instead</a></p>
+  </section>
+
+  <section class="scene" id="meet">
+    <h2 id="nice"></h2>
+    <!-- Shows until the welcome video is filmed. Then set welcomeVideo in part 1 of the script, and the video takes this spot. -->
+    <div class="box" id="intro">
+      <img src="/images/alex-family-sunset.jpg" width="480" height="640" alt="Alex Karpovage with his wife and son at sunset">
+      <div>
+        <p>Project management is my specialty. I have more than 10 years across people, operations, product, projects and finance.</p>
+        <p>I started Karpos Consulting to fix what's underneath a business: the setup, the system, the tools and the follow-up.</p>
+        <p class="promise">We build it together. You own everything.</p>
+      </div>
+    </div>
+    <video id="video" controls playsinline preload="none" hidden></video>
+    <button class="primary" data-next>Continue</button>
+  </section>
+
+  <section class="scene split" id="test">
+    <h2 data-stream>If you stepped away for two weeks, what would break?</h2>
+    <p id="count" aria-live="polite">Tap everything that would stop without you.</p>
+    <div><button class="primary" data-next>Show me why</button></div>
+  </section>
+
+  <section class="scene split" id="problem">
+    <h2 data-stream>Most businesses run on the owner</h2>
+    <p id="picked"></p>
+    <div class="week" id="week" role="img" aria-label="36 percent of the week goes to admin"></div>
+    <p>The average owner spends about 16 hours a week on admin. That's 36% of the week. <span class="small">Source: Time etc / Censuswide survey of 251 U.S. owners, 2023</span></p>
+    <div><button class="primary" data-next>Show me the fix</button></div>
+  </section>
+
+  <section class="scene split" id="fix">
+    <h2 data-stream>If you're the owner, all of this runs on you. It doesn't have to.</h2>
+    <p id="fixText" aria-live="polite"></p>
+    <div><button class="primary" id="connect"></button></div>
+  </section>
+
+  <section class="scene" id="fit">
+    <div class="box">
+      <h2>Which one sounds like you?</h2>
+      <div class="choices" id="choices"></div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="route">
+    <h2 class="box">How we'd work together</h2>
+    <div id="trail"><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M100 190C170 190 210 40 300 40S420 170 500 170 610 20 700 20 820 110 900 110"/></svg></div>
+    <button class="primary" data-next>See my recap</button>
+  </section>
+
+  <section class="scene" id="call">
+    <div class="box">
+      <div>
+        <h2 id="callTitle"></h2>
+        <p>It's 30 minutes on Google Meet. You'll leave with a clear next step, even if we never work together.</p>
+        <a class="primary" href="/book.html" data-track="book_call_click" data-loc="welcome-recap">Book my free call</a>
+        <!-- The do-it-yourself offer. render() fills in the Playbook that matches their pick, or the free Health Check if there isn't one. -->
+        <p class="later" id="diyText"></p>
+        <a class="outline" id="diyLink" href="/health-check.html" data-track="health_check_click" data-loc="welcome-recap"></a>
+      </div>
+      <dl id="recap"></dl>
+    </div>
+  </section>
+
+  <div id="net"><div id="you">You<small class="without">the owner</small><small class="with">free to lead</small></div></div>
+</main>
+
+<footer>
+  <button class="step" id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button>
+  <nav id="rail" aria-label="Sections"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path id="hill"/></svg><div id="marker"></div></nav>
+  <button class="step" id="next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 6 6-6 6"/></svg></button>
+</footer>
+
+<script src="/hero-land.js?v=3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* =====================================================================
+   1. WORDS AND SETTINGS. Most edits happen in this part.
+   ===================================================================== */
+const find = selector => document.querySelector(selector);
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* One line per scene. The numbers tell the 3D world what to show:
+   day    0 = night graphite, 0.5 = full sunrise
+   height, tilt = where the camera sits and how far down it looks (degrees)
+   sun    = how far the sun is above the horizon                         */
+const scenes = [
+  {id:'welcome', label:'Welcome',      day:.1,  height:4,  tilt:-13, sun:-.3},
+  {id:'meet',    label:'Meet Alex',    day:.05,  height:3.4,tilt:-14, sun:-.25},
+  {id:'test',    label:'The test',     day:.08, height:4.2,tilt:-14, sun:-.2},
+  {id:'problem', label:'The problem',  day:.08, height:3.2,tilt:-14, sun:-.17},
+  {id:'fix',     label:'The fix',      day:.14, height:4.5,tilt:-14, sun:-.12},
+  {id:'fit',     label:'Your fit',     day:.2,  height:6,  tilt:-14,sun:-.16},
+  {id:'route',   label:'How it works', day:.06, height:26, tilt:74, sun:.4},
+  {id:'call',    label:'Your call',    day:.3,  height:5,  tilt:-14,sun:-.02},
+];
+const sunrise = {day:.5};   // what "Connect the systems" does to the sky; the sun rises to sit behind "You"
+
+/* Tasks on the map, with their place as a percent of the map area */
+/* "without" = how it waits on the owner. "withSystems" = what it looks like once the systems run it. */
+const tasks = [
+  {name:'New leads',          x:24, y:14, without:'need your reply',     withSystems:'followed up for you'},
+  {name:'Quotes',             x:76, y:14, without:'wait on you to send', withSystems:'sent and tracked'},
+  {name:'The schedule',       x:86, y:50, without:'lives in your head',  withSystems:'everyone can see it'},
+  {name:'Team tasks',         x:74, y:86, without:'need your OK',        withSystems:'already assigned'},
+  {name:'Customer questions', x:26, y:86, without:'all come to you',     withSystems:'answered in one place'},
+  {name:'Invoices',           x:14, y:50, without:'wait on you',         withSystems:'paid and tracked'},
+];
+
+/* The root drawing for each service, the same ones as the service pages. Made by make_roots_and_fruit.py in Drive. */
+const serviceArt = {
+  'Build Right':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9Ii4zNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDRBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZBMzZDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTQwIDE3Mkg0ODAiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9Ii4zIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLjAgMTcyKSI+PHBhdGggZD0iTTIwMC4wIDAuMEMyMDEuNyAxLjggMjA2LjcgNi45IDIxMC4wIDEwLjVDMjEzLjMgMTQuMiAyMTYuMyAxOC4yIDIxOS42IDIxLjlDMjIyLjkgMjUuNiAyMjYuMyAyOS4zIDIzMC4wIDMyLjdDMjMzLjYgMzYuMSAyMzcuNSAzOS4yIDI0MS40IDQyLjNDMjQ1LjMgNDUuMyAyNDkuNCA0OC4yIDI1My40IDUxLjJDMjU3LjUgNTQuMSAyNjEuNiA1Ny4wIDI2NS42IDU5LjlDMjY5LjcgNjIuOCAyNzMuOCA2NS43IDI3Ny44IDY4LjZDMjgxLjkgNzEuNCAyODYuMCA3NC4yIDI4OS45IDc3LjJDMjkzLjkgODAuMSAyOTcuNCA4My43IDMwMS41IDg2LjNDMzA1LjYgODguOSAzMTAuNCA5MC44IDMxNC44IDkzLjBDMzE5LjIgOTUuMSAzMjMuMyA5OC4wIDMyNy45IDk5LjVDMzMyLjUgMTAwLjkgMzM3LjQgMTAxLjIgMzQyLjMgMTAxLjRDMzQ3LjIgMTAxLjcgMzUyLjMgMTAwLjkgMzU3LjIgMTAxLjFDMzYyLjEgMTAxLjMgMzY3LjggMTAyLjAgMzcxLjggMTAyLjlDMzc1LjggMTAzLjcgMzc5LjYgMTA1LjUgMzgxLjIgMTA2LjAiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNzMiIHN0cm9rZS13aWR0aD0iMS44NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI0MS40IDQyLjNDMjQxLjYgNDQuNiAyNDEuNCA1MS42IDI0Mi43IDU2LjJDMjQ0LjAgNjAuNyAyNDcuMiA2NS4xIDI0OS4yIDY5LjZDMjUxLjIgNzQuMSAyNTMuNCA3OC43IDI1NC42IDgzLjRDMjU1LjggODguMSAyNTUuMiA5My40IDI1Ni4yIDk4LjBDMjU3LjIgMTAyLjYgMjU5LjcgMTA4LjggMjYwLjQgMTExLjBDMjYxLjEgMTEzLjIgMjYwLjQgMTExLjAgMjYwLjQgMTExLjAiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTMiIHN0cm9rZS13aWR0aD0iMS4zMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIxNi41IDE4LjBDMjE4LjggMTcuNCAyMjUuOCAxNC42IDIzMC42IDE0LjFDMjM1LjQgMTMuNiAyNDAuNSAxNC4zIDI0NS4zIDE1LjFDMjUwLjIgMTYuMCAyNTUuMCAxNy42IDI1OS43IDE5LjJDMjY0LjUgMjAuNyAyNjkuMiAyMi4zIDI3My44IDI0LjJDMjc4LjQgMjYuMSAyODMuMCAyOC4yIDI4Ny40IDMwLjZDMjkxLjggMzIuOSAyOTYuMSAzNS40IDMwMC4yIDM4LjJDMzA0LjIgNDEuMSAzMDcuOSA0NC42IDMxMS44IDQ3LjZDMzE1LjYgNTAuNyAzMTkuMyA1NC4xIDMyMy41IDU2LjVDMzI3LjcgNTkuMCAzMzQuOCA2MS40IDMzNy4xIDYyLjRDMzM5LjQgNjMuNCAzMzcuMSA2Mi40IDMzNy4xIDYyLjQiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDgiIHN0cm9rZS13aWR0aD0iMS4xNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIxNi41IDE4LjBDMjE1LjQgMjAuMiAyMTEuMSAyNi40IDIxMC4xIDMxLjBDMjA5LjEgMzUuNiAyMDkuNyA0MC43IDIxMC40IDQ1LjVDMjExLjEgNTAuMyAyMTMuMCA1NS4xIDIxNC40IDU5LjlDMjE1LjkgNjQuNiAyMTcuNyA2OS4zIDIxOS4wIDc0LjFDMjIwLjQgNzguOSAyMjIuNyA4My45IDIyMi42IDg4LjRDMjIyLjQgOTIuOSAyMTkuNiA5OC40IDIxOC4zIDEwMS4xQzIxNy4wIDEwMy43IDIxNS41IDEwMy45IDIxNS4wIDEwNC41IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUzIiBzdHJva2Utd2lkdGg9IjEuMzEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDAuMCAwLjBDMTk4LjUgMS45IDE5NC40IDguMCAxOTAuOCAxMS4yQzE4Ny4xIDE0LjUgMTgyLjYgMTYuOSAxNzguMyAxOS40QzE3NC4xIDIyLjAgMTY5LjcgMjQuNCAxNjUuMyAyNi44QzE2MC45IDI5LjIgMTU2LjQgMzEuMyAxNTIuMSAzMy43QzE0Ny43IDM2LjIgMTQzLjUgMzguOCAxMzkuMyA0MS41QzEzNS4xIDQ0LjEgMTMxLjAgNDcuMSAxMjYuOCA0OS43QzEyMi41IDUyLjMgMTE4LjIgNTQuOSAxMTMuNyA1Ny4wQzEwOS4yIDU5LjEgMTA0LjQgNjAuNiA5OS44IDYyLjRDOTUuMSA2NC4zIDkwLjQgNjUuOSA4NS44IDY3LjlDODEuMyA2OS45IDc2LjggNzIuMCA3Mi4zIDc0LjJDNjcuOCA3Ni40IDYzLjQgNzguNyA1OS4wIDgxLjFDNTQuNiA4My41IDUwLjMgODYuMSA0Ni4wIDg4LjdDNDEuNyA5MS4yIDM3LjUgOTMuOSAzMy4yIDk2LjRDMjguOSA5OC45IDIzLjkgMTAxLjggMjAuMyAxMDMuOUMxNi44IDEwNi4xIDEzLjQgMTA4LjQgMTIuMCAxMDkuMiIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC42OCIgc3Ryb2tlLXdpZHRoPSIxLjcyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTM5LjQgNDEuN0MxMzguOCA0NC4xIDEzNy41IDUxLjUgMTM1LjYgNTYuMUMxMzMuOCA2MC43IDEzMS4xIDY0LjkgMTI4LjUgNjkuMkMxMjYuMCA3My41IDEyMy4xIDc3LjUgMTIwLjQgODEuN0MxMTcuOCA4NS45IDExNS42IDkwLjUgMTEyLjYgOTQuM0MxMDkuNSA5OC4xIDEwNC42IDEwMi4zIDEwMi4xIDEwNC40Qzk5LjcgMTA2LjUgOTguNiAxMDYuNiA5Ny45IDEwNy4wIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ4IiBzdHJva2Utd2lkdGg9IjEuMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTYuNSAzMS40QzE1Ni4zIDMzLjggMTU2LjMgNDEuMSAxNTUuMiA0NS43QzE1NC4xIDUwLjMgMTUxLjQgNTQuNSAxNDkuOCA1OS4xQzE0OC4yIDYzLjcgMTQ3LjEgNjguNiAxNDUuOCA3My40QzE0NC41IDc4LjIgMTQzLjEgODMuOCAxNDIuMSA4Ny44QzE0MS4xIDkxLjggMTQwLjAgOTUuOCAxMzkuNSA5Ny40IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ0IiBzdHJva2Utd2lkdGg9IjEuMDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzguNSAxOS43QzE3OC4xIDIyLjEgMTc2LjkgMjkuNSAxNzYuMyAzNC41QzE3NS43IDM5LjQgMTc1LjAgNDQuNCAxNzQuOSA0OS40QzE3NC44IDU0LjMgMTc1LjAgNTkuMyAxNzUuOCA2NC4yQzE3Ni41IDY5LjEgMTc3LjUgNzQuMCAxNzkuMiA3OC42QzE4MS4wIDgzLjIgMTg0LjMgODcuNiAxODYuMiA5MS43QzE4OC4xIDk1LjcgMTkwLjkgMTAwLjEgMTkwLjkgMTAyLjlDMTkwLjggMTA1LjcgMTg2LjggMTA3LjcgMTg2LjAgMTA4LjciIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTMiIHN0cm9rZS13aWR0aD0iMS4zMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE4Mi42IDE2LjlDMTgwLjMgMTUuOSAxNzMuNiAxMi4xIDE2OS4wIDExLjJDMTY0LjMgMTAuMyAxNTkuNCAxMC44IDE1NC43IDExLjVDMTUwLjAgMTIuMyAxNDUuMSAxNC4xIDE0MC41IDE1LjlDMTM1LjkgMTcuNyAxMzEuNiAyMC4yIDEyNy4xIDIyLjNDMTIyLjcgMjQuNSAxMTguMiAyNi42IDExMy44IDI4LjhDMTA5LjMgMzAuOSAxMDQuNyAzMi44IDEwMC40IDM1LjJDOTYuMSAzNy42IDkyLjMgNDAuOSA4Ny45IDQzLjNDODMuNiA0NS43IDc3LjUgNDguMyA3NC40IDQ5LjdDNzEuNCA1MS4wIDcwLjYgNTEuMiA2OS44IDUxLjUiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDQiIHN0cm9rZS13aWR0aD0iMS4wNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxwYXRoIGQ9Ik0yNjAuMCAxNzJDMjU4LjAgMTQwIDI0NC4wIDEyMiAyNTAuMCA5MlMyODIuMCA1MiAzMTguMCA0NiIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC44NSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQ4LjAgMTEyQzIzOC4wIDk4IDIyNC4wIDk0IDIxMi4wIDgwIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzMwLjAiIGN5PSI0NS4wIiByPSIxMyIgZmlsbD0idXJsKCNzdW4pIi8+PC9zdmc+',
+  'Run Smoother':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9Ii4zNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDRBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZBMzZDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTQwIDY2SDQ4MCIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAuMCA2NikiPjxwYXRoIGQ9Ik0yMjAuMCAwLjBDMjE4LjcgMi43IDIxNC42IDEwLjcgMjEyLjEgMTYuMUMyMDkuNiAyMS41IDIwNy4wIDI2LjkgMjA1LjEgMzIuNUMyMDMuMyAzOC4xIDIwMi45IDQ0LjIgMjAxLjIgNDkuN0MxOTkuNSA1NS4xIDE5Ni45IDU5LjggMTk0LjggNjUuMUMxOTIuOCA3MC41IDE5MC40IDc2LjAgMTg4LjkgODEuN0MxODcuNCA4Ny40IDE4Ny4wIDkzLjYgMTg1LjYgOTkuM0MxODQuMyAxMDUuMSAxODMuMCAxMTAuOSAxODAuNyAxMTYuNEMxNzguNSAxMjEuOCAxNzUuMSAxMjYuOSAxNzIuMCAxMzIuMEMxNjguOCAxMzcuMSAxNjUuNCAxNDIuMCAxNjEuOSAxNDYuOUMxNTguNSAxNTEuOCAxNTUuMSAxNTYuOCAxNTEuNCAxNjEuNUMxNDcuNyAxNjYuMiAxNDQuMSAxNzEuMCAxMzkuOCAxNzUuMUMxMzUuNiAxNzkuMiAxMzAuNyAxODIuOCAxMjUuNyAxODYuMEMxMjAuNyAxODkuMiAxMTUuNCAxOTIuMiAxMDkuOSAxOTQuMkMxMDQuNCAxOTYuMSA5NS43IDE5Ny4xIDkyLjkgMTk3LjZDOTAuMCAxOTguMiA5Mi45IDE5Ny42IDkyLjkgMTk3LjYiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNzUiIHN0cm9rZS13aWR0aD0iMS45MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE5NC4zIDY0LjhDMTkxLjkgNjUuOCAxODQuMCA2Ny4yIDE4MC4xIDcwLjdDMTc2LjIgNzQuMSAxNzMuOCA4MC40IDE3MS4wIDg1LjVDMTY4LjMgOTAuNyAxNjYuNCA5Ni40IDE2My42IDEwMS42QzE2MC44IDEwNi44IDE1Ny40IDExMS42IDE1NC4xIDExNi41QzE1MC44IDEyMS40IDE0Ny4zIDEyNi4yIDE0My45IDEzMS4wQzE0MC41IDEzNS45IDEzNy40IDE0MS4xIDEzMy44IDE0NS45QzEzMC4yIDE1MC42IDEyNC45IDE1Ni43IDEyMi40IDE1OS43QzExOS44IDE2Mi44IDExOS4xIDE2My41IDExOC40IDE2NC4yIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDIuMSA1NS45QzIwMi44IDU4LjggMjA0LjYgNjcuNiAyMDYuNCA3My4zQzIwOC4yIDc5LjAgMjExLjEgODQuNCAyMTIuNyA5MC4xQzIxNC40IDk1LjcgMjE1LjkgMTAxLjUgMjE2LjQgMTA3LjRDMjE2LjkgMTEzLjMgMjE2LjUgMTE5LjQgMjE1LjcgMTI1LjJDMjE0LjkgMTMxLjEgMjEzLjAgMTM2LjkgMjExLjcgMTQyLjdDMjEwLjMgMTQ4LjUgMjA4LjUgMTU0LjMgMjA3LjcgMTYwLjJDMjA3LjAgMTY2LjEgMjA3LjEgMTcyLjEgMjA3LjQgMTc4LjBDMjA3LjggMTgzLjggMjA3LjcgMTkwLjYgMjA5LjkgMTk1LjNDMjEyLjAgMjAwLjAgMjE3LjcgMjA0LjEgMjIwLjMgMjA2LjFDMjIyLjkgMjA4LjEgMjI0LjggMjA3LjIgMjI1LjcgMjA3LjQiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTQiIHN0cm9rZS13aWR0aD0iMS4zNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIxNi44IDEwMS40QzIxOS4xIDEwMi40IDIyNy43IDEwMy44IDIzMC44IDEwNy41QzIzNC4wIDExMS4yIDIzNC44IDExNy45IDIzNS43IDEyMy42QzIzNi42IDEyOS4yIDIzNS42IDEzNS41IDIzNi4wIDE0MS40QzIzNi40IDE0Ny40IDIzNi40IDE1My41IDIzOC4wIDE1OS4xQzIzOS41IDE2NC44IDI0Mi42IDE2OS45IDI0NS4xIDE3NS4yQzI0Ny41IDE4MC42IDI1MS4xIDE4Ny43IDI1Mi42IDE5MS4zQzI1NC4xIDE5NC45IDI1My45IDE5Ni4wIDI1NC4yIDE5Ny4wIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDMuMCAzOC4yQzIwNS42IDM5LjYgMjEzLjcgNDMuMiAyMTguNSA0Ni43QzIyMy4yIDUwLjEgMjI3LjMgNTQuNyAyMzEuMyA1OS4xQzIzNS40IDYzLjUgMjM5LjUgNjguMSAyNDIuNyA3My4wQzI0NS45IDc3LjggMjQ5LjIgODIuOSAyNTAuNSA4OC40QzI1MS44IDkzLjkgMjUwLjQgMTAwLjAgMjUwLjQgMTA1LjhDMjUwLjQgMTExLjcgMjQ5LjkgMTE3LjggMjUwLjQgMTIzLjdDMjUwLjkgMTI5LjYgMjUxLjkgMTM1LjUgMjUzLjYgMTQxLjJDMjU1LjMgMTQ2LjggMjU3LjkgMTUyLjMgMjYwLjYgMTU3LjZDMjYzLjIgMTYyLjkgMjY2LjQgMTY4LjEgMjY5LjggMTczLjBDMjczLjEgMTc3LjkgMjc3LjIgMTgyLjQgMjgwLjggMTg3LjFDMjg0LjMgMTkxLjkgMjg4LjggMTk4LjQgMjkxLjEgMjAxLjZDMjkzLjMgMjA0LjkgMjkzLjggMjA1LjcgMjk0LjQgMjA2LjUiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiIHN0cm9rZS13aWR0aD0iMS4wNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwOC45IDIxLjJDMjA2LjIgMjEuNiAxOTcuNiAyMS43IDE5Mi4zIDIzLjZDMTg3LjAgMjUuNSAxODEuOSAyOS40IDE3Ny4xIDMyLjlDMTcyLjMgMzYuMyAxNjcuOCA0MC40IDE2My4zIDQ0LjRDMTU4LjkgNDguNCAxNTQuNSA1Mi41IDE1MC40IDU2LjlDMTQ2LjQgNjEuMiAxNDIuMyA2NS43IDEzOC45IDcwLjZDMTM1LjQgNzUuNCAxMzIuMiA4MC41IDEyOS42IDg1LjlDMTI3LjEgOTEuMiAxMjUuMSA5Ni45IDEyMy41IDEwMi42QzEyMS45IDEwOC4zIDEyMS42IDExNC40IDEyMC4wIDEyMC4xQzExOC40IDEyNS45IDExNi41IDEzMS42IDExMy45IDEzNi45QzExMS4yIDE0Mi4xIDEwNy43IDE0Ny4xIDEwNC4wIDE1MS43QzEwMC40IDE1Ni40IDk2LjMgMTYwLjggOTIuMCAxNjUuMEM4Ny44IDE2OS4xIDgzLjAgMTcyLjggNzguNCAxNzYuN0M3My45IDE4MC41IDY5LjQgMTg0LjUgNjQuNiAxODguMUM1OS44IDE5MS43IDU0LjkgMTk1LjIgNDkuNyAxOTguMEM0NC42IDIwMC44IDM2LjQgMjAzLjcgMzMuNyAyMDQuOUMzMS4wIDIwNi4wIDMzLjcgMjA0LjkgMzMuNyAyMDQuOSIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC41OSIgc3Ryb2tlLXdpZHRoPSIxLjQ2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTIxLjYgMTE0LjRDMTE5LjIgMTE1LjUgMTExLjcgMTE4LjAgMTA3LjQgMTIxLjRDMTAzLjAgMTI0LjcgOTkuNiAxMzAuMSA5NS42IDEzNC41QzkxLjYgMTM4LjggODcuNSAxNDIuOSA4My41IDE0Ny4zQzc5LjUgMTUxLjYgNzUuOSAxNTYuMiA3MS45IDE2MC42QzY3LjggMTY0LjkgNjMuOCAxNjkuNSA1OS4zIDE3My40QzU0LjggMTc3LjMgNDguMiAxODEuNyA0NS4wIDE4NC4wQzQxLjcgMTg2LjIgNDAuNiAxODYuNCAzOS43IDE4Ni45IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMzguNCA3MC4zQzEzNS45IDcwLjMgMTI3LjkgNjguNyAxMjIuOSA3MC40QzExNy45IDcyLjEgMTEzLjAgNzYuNiAxMDguNCA4MC4yQzEwMy44IDgzLjkgOTkuNSA4OC4yIDk1LjMgOTIuNUM5MS4yIDk2LjggODcuMyAxMDEuNCA4My4zIDEwNS44Qzc5LjMgMTEwLjMgNzUuMiAxMTQuNyA3MS4yIDExOS4xQzY3LjEgMTIzLjUgNjMuMSAxMjguMCA1OS4wIDEzMi4zQzU0LjkgMTM2LjcgNTAuOSAxNDEuMSA0Ni43IDE0NS4zQzQyLjQgMTQ5LjUgMzcuMCAxNTIuOSAzMy43IDE1Ny41QzMwLjQgMTYyLjEgMjguMSAxNjkuMiAyNi45IDE3Mi43QzI1LjggMTc2LjEgMjYuOCAxNzcuNCAyNi43IDE3OC4zIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUyIiBzdHJva2Utd2lkdGg9IjEuMjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjAuMCAwLjBDMjIxLjggMi4zIDIyNy4zIDkuMyAyMzEuMSAxMy45QzIzNC44IDE4LjUgMjM4LjMgMjMuNCAyNDIuNSAyNy42QzI0Ni43IDMxLjkgMjUxLjUgMzUuNSAyNTYuMiAzOS4zQzI2MC44IDQzLjEgMjY2LjAgNDYuMiAyNzAuMyA1MC4zQzI3NC42IDU0LjQgMjc4LjggNTguOCAyODEuOSA2My44QzI4NS4xIDY4LjcgMjg3LjUgNzQuMiAyODkuMiA3OS44QzI5MS4wIDg1LjQgMjkxLjMgOTEuNSAyOTIuNSA5Ny40QzI5My43IDEwMy4yIDI5NC42IDEwOS4yIDI5Ni40IDExNC44QzI5OC4yIDEyMC41IDMwMC4yIDEyNi4yIDMwMy4yIDEzMS4zQzMwNi4yIDEzNi40IDMxMC40IDE0MC44IDMxNC4zIDE0NS4yQzMxOC4yIDE0OS43IDMyMi44IDE1My43IDMyNi43IDE1OC4yQzMzMC41IDE2Mi44IDMzNC41IDE2Ny41IDMzNy40IDE3Mi41QzM0MC40IDE3Ny41IDM0My4zIDE4My4yIDM0NC41IDE4OC40QzM0NS43IDE5My42IDM0NS44IDIwMC4yIDM0NC42IDIwMy42QzM0My40IDIwNy4xIDMzOC40IDIwOC4xIDMzNy4yIDIwOS4wIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjY1IiBzdHJva2Utd2lkdGg9IjEuNjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMDIuNiAxMzEuN0MzMDEuMCAxMzMuOCAyOTMuOCAxNDAuMCAyOTIuNyAxNDQuOEMyOTEuNiAxNDkuNyAyOTQuMiAxNTUuNCAyOTYuMCAxNjAuOEMyOTcuOSAxNjYuMSAzMDEuOSAxNzEuMyAzMDMuOCAxNzYuOEMzMDUuOCAxODIuMyAzMDcuMSAxOTAuMSAzMDcuOCAxOTQuMEMzMDguNSAxOTcuOCAzMDguMSAxOTguOSAzMDguMSAxOTkuOSIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSIxLjA3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjkyLjEgOTcuNEMyOTQuNyA5OC43IDMwMi45IDEwMS45IDMwNy44IDEwNS4wQzMxMi44IDEwOC4xIDMxNy4wIDExMi42IDMyMS44IDExNi4xQzMyNi42IDExOS42IDMzMS43IDEyMi45IDMzNi44IDEyNi4xQzM0MS44IDEyOS4yIDM0Ny4zIDEzMS43IDM1Mi4zIDEzNS4wQzM1Ny4zIDEzOC4yIDM2Mi4zIDE0MS42IDM2Ni44IDE0NS41QzM3MS4zIDE0OS41IDM3NS42IDE1My43IDM3OS4xIDE1OC40QzM4Mi43IDE2My4xIDM4NS4yIDE2OC42IDM4OC4xIDE3My44QzM5MS4wIDE3OC45IDM5Mi45IDE4NC43IDM5Ni40IDE4OS40QzM5OS45IDE5NC4xIDQwNi4yIDE5OS4xIDQwOS4xIDIwMS44QzQxMi4wIDIwNC41IDQxMy4wIDIwNC45IDQxMy44IDIwNS42IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNzguNSA1OC45QzI4MS4wIDU4LjUgMjg4LjcgNTUuMSAyOTMuNCA1Ni40QzI5OC4yIDU3LjcgMzAyLjkgNjIuNiAzMDYuOSA2Ni44QzMxMC45IDcwLjkgMzEzLjYgNzYuNiAzMTcuNSA4MS4xQzMyMS4zIDg1LjYgMzI1LjUgODkuOSAzMzAuMCA5My44QzMzNC41IDk3LjYgMzM5LjUgMTAxLjAgMzQ0LjYgMTA0LjFDMzQ5LjYgMTA3LjIgMzU1LjAgMTA5LjkgMzYwLjQgMTEyLjVDMzY1LjcgMTE1LjIgMzcxLjMgMTE3LjMgMzc2LjcgMTIwLjFDMzgyLjAgMTIyLjggMzg3LjQgMTI1LjUgMzkyLjMgMTI4LjlDMzk3LjEgMTMyLjIgNDAyLjUgMTM1LjUgNDA1LjYgMTQwLjBDNDA4LjggMTQ0LjUgNDA4LjggMTUxLjAgNDExLjIgMTU1LjdDNDEzLjYgMTYwLjUgNDE3LjIgMTY0LjMgNDIwLjEgMTY4LjdDNDIzLjAgMTczLjEgNDI3LjAgMTc5LjIgNDI4LjYgMTgyLjRDNDMwLjIgMTg1LjYgNDI5LjcgMTg3LjEgNDI5LjkgMTg4LjEiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDkiIHN0cm9rZS13aWR0aD0iMS4xOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxjaXJjbGUgY3g9IjI2MC4wIiBjeT0iNTIuMCIgcj0iMTMiIGZpbGw9InVybCgjc3VuKSIvPjwvc3ZnPg==',
+  'Grow Smarter':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9Ii4zNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDRBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZBMzZDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTQwIDI2OEg0ODAiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9Ii4zIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwLjAgMjY4KSBzY2FsZSgxIC0xKSI+PHBhdGggZD0iTTIxMC4wIDAuMEMyMDguOSAyLjggMjA1LjMgMTEuMCAyMDMuMyAxNi42QzIwMS4yIDIyLjIgMTk5LjkgMjguMyAxOTcuOCAzMy42QzE5NS43IDM4LjkgMTk0LjMgNDQuNCAxOTAuOSA0OC41QzE4Ny40IDUyLjUgMTgxLjYgNTQuMiAxNzcuMyA1Ny45QzE3My4xIDYxLjYgMTY4LjQgNjUuNyAxNjUuMyA3MC41QzE2Mi4yIDc1LjQgMTYwLjYgODEuNCAxNTguNyA4Ny4wQzE1Ni45IDkyLjcgMTU1LjcgOTguNiAxNTQuNSAxMDQuNUMxNTMuMiAxMTAuMyAxNTIuNyAxMTYuMyAxNTEuMCAxMjIuMEMxNDkuMyAxMjcuNyAxNDcuMCAxMzMuMiAxNDQuMiAxMzguNUMxNDEuNCAxNDMuNyAxMzcuOSAxNDguNyAxMzQuMiAxNTMuM0MxMzAuNSAxNTguMCAxMjYuMyAxNjIuMyAxMjIuMCAxNjYuNEMxMTcuNyAxNzAuNSAxMTIuOCAxNzQuMSAxMDguMiAxNzguMEMxMDMuNyAxODEuOSA5OS4zIDE4Ni4wIDk0LjcgMTg5LjhDOTAuMCAxOTMuNSA4NS40IDE5Ny40IDgwLjMgMjAwLjZDNzUuMyAyMDMuOCA2OS4wIDIwNi44IDY0LjUgMjA4LjlDNjAuMCAyMTEuMCA1NS4yIDIxMi42IDUzLjQgMjEzLjMiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuODUiIHN0cm9rZS13aWR0aD0iMi4yMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NC4wIDEwNC40QzE1MS42IDEwNS45IDE0My45IDEwOS41IDEzOS42IDExMy4zQzEzNS40IDExNy4xIDEzMi4wIDEyMi4zIDEyOC4zIDEyNi45QzEyNC42IDEzMS41IDEyMS4zIDEzNi41IDExNy4yIDE0MC44QzExMy4xIDE0NS4yIDEwOC40IDE0OC45IDEwMy45IDE1Mi44Qzk5LjQgMTU2LjcgOTQuOSAxNjAuNyA5MC4yIDE2NC40Qzg1LjYgMTY4LjIgODAuOCAxNzEuNyA3Ni4xIDE3NS4zQzcxLjQgMTc5LjAgNjYuNiAxODIuNiA2Mi4wIDE4Ni4zQzU3LjMgMTkwLjAgNTIuOCAxOTMuOCA0OC4xIDE5Ny41QzQzLjUgMjAxLjIgMzcuMyAyMDYuMiAzNC4yIDIwOC43QzMxLjEgMjExLjEgMzAuNCAyMTEuOCAyOS42IDIxMi40IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ2IiBzdHJva2Utd2lkdGg9IjEuMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzIuMiA2MC45QzE2OS44IDU5LjkgMTYyLjcgNTQuNyAxNTcuOCA1NS4xQzE1My4wIDU1LjQgMTQ3LjUgNTkuMyAxNDMuMCA2Mi44QzEzOC41IDY2LjMgMTM0LjcgNzEuNCAxMzAuNyA3NS44QzEyNi44IDgwLjIgMTIyLjggODQuNyAxMTkuMSA4OS4zQzExNS4zIDkzLjkgMTExLjcgOTguNyAxMDguMiAxMDMuNUMxMDQuNyAxMDguMyAxMDEuNiAxMTMuNSA5OC4xIDExOC4zQzk0LjUgMTIzLjAgOTAuOCAxMjcuNiA4Ny4xIDEzMi4yQzgzLjMgMTM2LjggNzkuNiAxNDEuNSA3NS42IDE0NS45QzcxLjcgMTUwLjMgNjcuOCAxNTQuOCA2My40IDE1OC44QzU5LjAgMTYyLjcgNTMuOSAxNjYuMSA0OS4xIDE2OS41QzQ0LjIgMTczLjAgMzguNSAxNzcuMSAzNC4zIDE3OS42QzMwLjAgMTgyLjEgMjUuMiAxODMuNyAyMy40IDE4NC41IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjU0IiBzdHJva2Utd2lkdGg9IjEuMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOTMuMyA1MS4wQzE5My40IDU0LjAgMTkyLjggNjMuMCAxOTMuNSA2OC45QzE5NC4zIDc0LjcgMTk2LjYgODAuNCAxOTcuOSA4Ni4xQzE5OS4zIDkxLjkgMjAxLjUgOTcuNSAyMDEuOCAxMDMuM0MyMDIuMCAxMDkuMSAyMDEuMSAxMTUuMiAxOTkuNiAxMjAuOEMxOTguMCAxMjYuNSAxOTUuNSAxMzIuMCAxOTIuNiAxMzcuMUMxODkuNiAxNDIuMiAxODUuNCAxNDYuNSAxODEuOCAxNTEuM0MxNzguMiAxNTYuMCAxNzQuNSAxNjAuOSAxNzAuOSAxNjUuNkMxNjcuMyAxNzAuNCAxNjMuOSAxNzUuMiAxNjAuMSAxNzkuOUMxNTYuNCAxODQuNiAxNTIuMyAxODkuMCAxNDguNiAxOTMuN0MxNDQuOSAxOTguNCAxNDEuOSAyMDMuOSAxMzcuOCAyMDguMEMxMzMuOCAyMTIuMSAxMjguNSAyMTYuMyAxMjQuNCAyMTguM0MxMjAuMyAyMjAuMyAxMTUuMSAyMTkuNiAxMTMuMyAyMTkuOCIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC41OSIgc3Ryb2tlLXdpZHRoPSIxLjQ4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTc0LjIgMTYwLjZDMTc1LjEgMTYzLjMgMTc4LjcgMTcxLjEgMTc5LjggMTc2LjdDMTgwLjkgMTgyLjQgMTgxLjEgMTg4LjcgMTgxLjAgMTk0LjRDMTgwLjggMjAwLjIgMTgxLjIgMjA2LjUgMTc4LjggMjExLjNDMTc2LjQgMjE2LjAgMTY4LjUgMjIwLjggMTY2LjUgMjIyLjdDMTY0LjQgMjI0LjYgMTY2LjUgMjIyLjcgMTY2LjUgMjIyLjciIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDYiIHN0cm9rZS13aWR0aD0iMS4xMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwMC4zIDEyMS4wQzIwMS43IDEyMy40IDIwNy4wIDEzMC4xIDIwOC42IDEzNS41QzIxMC4yIDE0MC44IDIwOS41IDE0Ny4yIDIxMC4wIDE1My4xQzIxMC41IDE1OS4wIDIxMC43IDE2NS4xIDIxMS43IDE3MC44QzIxMi43IDE3Ni42IDIxNC41IDE4Mi4xIDIxNi4xIDE4Ny41QzIxNy43IDE5My4wIDIxOC45IDE5OC44IDIyMS41IDIwMy43QzIyNC4yIDIwOC41IDIyOS41IDIxMy44IDIzMi4wIDIxNi41QzIzNC41IDIxOS4zIDIzNS45IDIxOS42IDIzNi43IDIyMC4yIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUwIiBzdHJva2Utd2lkdGg9IjEuMjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDMuMiAxNi42QzIwNS4yIDE4LjggMjExLjEgMjUuNiAyMTUuMiAzMC4wQzIxOS4yIDM0LjQgMjIzLjMgMzguNyAyMjcuNiA0Mi45QzIzMS45IDQ3LjEgMjM2LjYgNTAuOSAyNDAuOSA1NS4wQzI0NS4zIDU5LjEgMjUwLjAgNjMuMCAyNTMuOCA2Ny41QzI1Ny42IDcyLjAgMjYxLjIgNzYuOCAyNjMuNiA4Mi4yQzI2NS45IDg3LjUgMjY2LjggOTMuNSAyNjcuOSA5OS40QzI2OS4wIDEwNS4yIDI2OS4yIDExMS4zIDI2OS45IDExNy4yQzI3MC42IDEyMy4xIDI3MC42IDEyOS4yIDI3Mi4yIDEzNC45QzI3My43IDE0MC42IDI3Ni4xIDE0Ni4xIDI3OS4wIDE1MS4zQzI4MS44IDE1Ni40IDI4NS42IDE2MS4yIDI4OS4zIDE2NS45QzI5Mi45IDE3MC43IDI5Ny4zIDE3NC45IDMwMC44IDE3OS43QzMwNC4zIDE4NC41IDMwOC4yIDE4OS40IDMxMC40IDE5NC43QzMxMi43IDE5OS45IDMxNC4xIDIwNi44IDMxNC4yIDIxMS40QzMxNC40IDIxNi4wIDMxMS44IDIyMC40IDMxMS4zIDIyMi4yIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjY4IiBzdHJva2Utd2lkdGg9IjEuNzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNjguMCA5OS40QzI3MC40IDEwMS4wIDI3Ny44IDEwNS40IDI4Mi4yIDEwOS4yQzI4Ni42IDExMy4wIDI5MC4zIDExOC4wIDI5NC41IDEyMi4zQzI5OC42IDEyNi41IDMwMi43IDEzMC45IDMwNy4yIDEzNC45QzMxMS42IDEzOC45IDMxNi41IDE0Mi40IDMyMS4xIDE0Ni4yQzMyNS44IDE0OS45IDMzMC43IDE1My40IDMzNS4zIDE1Ny4zQzMzOS44IDE2MS4xIDM0NC41IDE2NS4wIDM0OC41IDE2OS4zQzM1Mi42IDE3My43IDM1Ni4yIDE3OC41IDM1OS41IDE4My40QzM2Mi44IDE4OC4zIDM2NC45IDE5NC4zIDM2OC41IDE5OC44QzM3Mi4yIDIwMy4zIDM3Ni42IDIwNy41IDM4MS41IDIxMC4xQzM4Ni41IDIxMi44IDM5NS41IDIxMy44IDM5OC4zIDIxNC42QzQwMS4xIDIxNS4zIDM5OC4zIDIxNC42IDM5OC4zIDIxNC42IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjU0IiBzdHJva2Utd2lkdGg9IjEuMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMTEuOCAxMzguN0MzMTEuOCAxNDEuNSAzMTAuNSAxNTAuMiAzMTIuMiAxNTUuNEMzMTMuOCAxNjAuNyAzMTguNyAxNjUuMSAzMjEuNyAxNzAuMUMzMjQuNyAxNzUuMSAzMjguMSAxODAuMCAzMzAuMiAxODUuNUMzMzIuNCAxOTAuOSAzMzMuMyAxOTcuOSAzMzQuNSAyMDIuOEMzMzUuNyAyMDcuNiAzMzcuMCAyMTIuNCAzMzcuNSAyMTQuMyIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NiIgc3Ryb2tlLXdpZHRoPSIxLjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQ5LjYgNjMuMkMyNTIuNCA2Mi42IDI2MS4yIDU5LjAgMjY2LjUgNTkuNUMyNzEuOCA2MC4xIDI3Ny42IDYyLjcgMjgxLjQgNjYuNEMyODUuMyA3MC4xIDI4Ni43IDc2LjYgMjg5LjYgODEuNkMyOTIuNiA4Ni42IDI5NS4xIDkyLjEgMjk5LjAgOTYuNEMzMDIuOSAxMDAuNyAzMDguMiAxMDMuOSAzMTMuMCAxMDcuNEMzMTcuOCAxMTAuOCAzMjIuOCAxMTQuMiAzMjcuOSAxMTcuNEMzMzMuMCAxMjAuNSAzMzguMyAxMjMuMyAzNDMuNSAxMjYuM0MzNDguNiAxMjkuNCAzNTQuMCAxMzIuMSAzNTguOSAxMzUuNEMzNjMuOSAxMzguOCAzNjguNiAxNDIuNSAzNzMuMSAxNDYuNUMzNzcuNSAxNTAuNCAzODIuMiAxNTQuNSAzODUuNiAxNTkuMkMzODkuMCAxNjMuOCAzOTEuOCAxNjkuMSAzOTMuNSAxNzQuNUMzOTUuMyAxNzkuOSAzOTUuNSAxODcuOCAzOTYuMiAxOTEuNUMzOTYuOSAxOTUuMyAzOTcuNSAxOTYuMiAzOTcuNyAxOTcuMiIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NiIgc3Ryb2tlLXdpZHRoPSIxLjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjIzLjQgMzguN0MyMjMuMyA0MS40IDIyMS42IDQ5LjUgMjIyLjkgNTQuN0MyMjQuMiA1OS45IDIyOC42IDY0LjggMjMxLjIgNzAuMUMyMzMuOCA3NS4zIDIzNy4wIDgwLjUgMjM4LjUgODYuMUMyNDAuMSA5MS43IDI0MC4yIDk3LjggMjQwLjMgMTAzLjhDMjQwLjMgMTA5LjcgMjM5LjEgMTE1LjcgMjM4LjggMTIxLjZDMjM4LjQgMTI3LjYgMjM3LjYgMTMzLjYgMjM4LjIgMTM5LjVDMjM4LjcgMTQ1LjMgMjQwLjAgMTUxLjMgMjQyLjEgMTU2LjdDMjQ0LjIgMTYyLjIgMjQ3LjUgMTY3LjIgMjUwLjggMTcyLjJDMjU0LjAgMTc3LjEgMjU4LjMgMTgxLjYgMjYxLjYgMTg2LjRDMjY0LjkgMTkxLjMgMjY5LjAgMTk2LjUgMjcwLjcgMjAxLjVDMjcyLjMgMjA2LjUgMjcyLjcgMjEzLjAgMjcxLjYgMjE2LjRDMjcwLjUgMjE5LjggMjY1LjMgMjIwLjkgMjY0LjEgMjIxLjgiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTAiIHN0cm9rZS13aWR0aD0iMS4yMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxjaXJjbGUgY3g9IjIxNi41IiBjeT0iNDUuMyIgcj0iMTIiIGZpbGw9InVybCgjc3VuKSIvPjxjaXJjbGUgY3g9IjM2MS4zIiBjeT0iNDUuOCIgcj0iOSIgZmlsbD0idXJsKCNzdW4pIi8+PGNpcmNsZSBjeD0iMjg2LjciIGN5PSI0Ny44IiByPSIxMyIgZmlsbD0idXJsKCNzdW4pIi8+PGNpcmNsZSBjeD0iNDQ4LjMiIGN5PSI1My40IiByPSIxMCIgZmlsbD0idXJsKCNzdW4pIi8+PGNpcmNsZSBjeD0iMTAzLjQiIGN5PSI1NC43IiByPSIxMiIgZmlsbD0idXJsKCNzdW4pIi8+PC9zdmc+',
+  'Stay Healthy':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9Ii4zNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDRBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZBMzZDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTQwIDE1MEg0ODAiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9Ii4zIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMC4wIDE1MCkgc2NhbGUoMSAtMSkiPjxwYXRoIGQ9Ik0xNjAuMCAwLjBDMTYwLjUgMi4zIDE2MS40IDkuNCAxNjIuOCAxMy43QzE2NC4zIDE4LjEgMTY1LjcgMjIuOCAxNjguNiAyNi4wQzE3MS41IDI5LjMgMTc2LjEgMzAuOCAxODAuMSAzMy4zQzE4NC4yIDM1LjkgMTg4LjQgMzguOCAxOTIuNiA0MS41QzE5Ni44IDQ0LjEgMjAxLjEgNDYuOCAyMDUuNCA0OS4zQzIwOS43IDUxLjggMjE0LjIgNTQuMCAyMTguNiA1Ni4zQzIyMy4wIDU4LjcgMjI3LjQgNjEuMSAyMzEuOCA2My42QzIzNi4xIDY2LjEgMjQwLjUgNjguNSAyNDQuNiA3MS40QzI0OC42IDc0LjIgMjUyLjYgNzcuMiAyNTYuMyA4MC41QzI1OS45IDgzLjkgMjYzLjIgODcuOCAyNjYuNSA5MS41QzI2OS43IDk1LjMgMjcyLjQgOTkuNyAyNzUuOCAxMDMuMUMyNzkuMyAxMDYuNSAyODIuOCAxMDkuOSAyODcuMCAxMTIuMUMyOTEuMSAxMTQuMyAyOTcuNyAxMTUuNiAzMDAuOCAxMTYuNEMzMDMuOSAxMTcuMiAzMDQuOSAxMTYuOCAzMDUuNyAxMTYuOSIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC44NSIgc3Ryb2tlLXdpZHRoPSIyLjIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQ4LjkgNzMuOEMyNTEuMSA3Mi45IDI1Ny41IDY4LjUgMjYxLjggNjguMUMyNjYuMiA2Ny43IDI3MS40IDY5LjEgMjc1LjIgNzEuNEMyNzkuMCA3My42IDI4MS40IDc4LjEgMjg0LjUgODEuNkMyODcuNyA4NS4xIDI5MS4wIDg5LjkgMjk0LjAgOTIuMkMyOTcuMSA5NC42IDMwMS41IDk1LjMgMzAyLjkgOTUuOSIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NyIgc3Ryb2tlLXdpZHRoPSIxLjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTY2LjQgMjguMkMxNjcuMCAzMC42IDE2OC43IDM3LjggMTcwLjAgNDIuNkMxNzEuMyA0Ny41IDE3Mi4yIDUyLjQgMTc0LjAgNTcuMEMxNzUuOSA2MS42IDE3OC4zIDY1LjkgMTgxLjEgNzAuMEMxODMuOSA3NC4xIDE4Ny40IDc3LjggMTkwLjcgODEuNEMxOTQuMSA4NS4xIDE5OC4wIDg4LjMgMjAxLjQgOTIuMEMyMDQuOCA5NS42IDIwNy45IDk5LjYgMjExLjIgMTAzLjJDMjE0LjUgMTA2LjggMjE3LjIgMTExLjMgMjIxLjIgMTEzLjNDMjI1LjEgMTE1LjQgMjMwLjcgMTE1LjcgMjM0LjggMTE1LjdDMjM4LjkgMTE1LjcgMjQ0LjIgMTEzLjggMjQ2LjAgMTEzLjRDMjQ3LjkgMTEzLjEgMjQ2LjAgMTEzLjQgMjQ2LjAgMTEzLjQiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTkiIHN0cm9rZS13aWR0aD0iMS40OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE3My41IDU3LjJDMTcyLjMgNTkuMiAxNjcuNCA2NC45IDE2Ni40IDY5LjNDMTY1LjUgNzMuNyAxNjYuOCA3OC45IDE2Ny44IDgzLjVDMTY4LjkgODguMiAxNzEuNyA5Mi43IDE3Mi44IDk3LjVDMTczLjkgMTAyLjMgMTc0LjIgMTA5LjggMTc0LjUgMTEyLjNDMTc0LjggMTE0LjcgMTc0LjUgMTEyLjMgMTc0LjUgMTEyLjMiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTIiIHN0cm9rZS13aWR0aD0iMS4yOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1OC41IDQuOEMxNTcuNCA3LjAgMTU0LjMgMTMuOCAxNTEuNSAxNy45QzE0OC44IDIyLjAgMTQ1LjMgMjUuNyAxNDIuMSAyOS41QzEzOC44IDMzLjIgMTM1LjUgMzcuMCAxMzIuMCA0MC41QzEyOC40IDQ0LjAgMTI0LjcgNDcuNCAxMjAuOSA1MC41QzExNy4wIDUzLjYgMTEyLjkgNTYuNSAxMDguNyA1OS4yQzEwNC41IDYyLjAgMTAwLjMgNjQuNiA5NS45IDY3LjBDOTEuNiA2OS40IDg3LjEgNzEuNiA4Mi42IDczLjlDNzguMiA3Ni4yIDczLjggNzguNSA2OS4zIDgwLjdDNjQuOCA4My4wIDYwLjMgODQuOSA1NS44IDg3LjJDNTEuNCA4OS40IDQ2LjggOTEuNyA0Mi43IDk0LjNDMzguNSA5Ni45IDMzLjYgMTAwLjEgMzAuOSAxMDIuOEMyOC4yIDEwNS41IDI3LjMgMTA5LjMgMjYuNiAxMTAuNiIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC42NyIgc3Ryb2tlLXdpZHRoPSIxLjcwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTA4LjggNTkuNEMxMDguMyA2MS44IDEwNy4wIDY5LjEgMTA1LjcgNzMuOUMxMDQuNCA3OC42IDEwMi40IDgzLjIgMTAxLjEgODguMEM5OS43IDkyLjggOTkuMyA5OC4wIDk3LjcgMTAyLjVDOTYuMSAxMDYuOSA5NC43IDExMS45IDkxLjUgMTE0LjZDODguMyAxMTcuMiA4Mi4zIDExNy42IDc4LjUgMTE4LjFDNzQuNyAxMTguNyA3MC4yIDExNy45IDY4LjYgMTE3LjkiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDciIHN0cm9rZS13aWR0aD0iMS4xNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTExNy4wIDUzLjZDMTE0LjcgNTIuOCAxMDguMCA0OS4zIDEwMy4zIDQ4LjRDOTguNiA0Ny41IDkzLjQgNDcuNiA4OC43IDQ4LjJDODMuOSA0OC43IDc5LjIgNDkuOSA3NC43IDUxLjZDNzAuMiA1My4zIDY2LjIgNTYuMSA2MS44IDU4LjNDNTcuNCA2MC41IDUyLjcgNjIuMyA0OC40IDY0LjdDNDQuMiA2Ny4xIDM4LjggNzAuOCAzNi4yIDcyLjZDMzMuNiA3NC41IDMzLjMgNzUuMyAzMi43IDc1LjgiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDciIHN0cm9rZS13aWR0aD0iMS4xNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEzMi4yIDQwLjdDMTMyLjUgNDMuMSAxMzQuMyA1MC40IDEzNC4xIDU1LjJDMTM0LjAgNjAuMCAxMzIuMCA2NC43IDEzMS4xIDY5LjZDMTMwLjIgNzQuNCAxMjguOSA3OS4zIDEyOC42IDg0LjJDMTI4LjQgODkuMSAxMjguMSA5NC44IDEyOS42IDk4LjhDMTMxLjEgMTAyLjkgMTM0LjEgMTA1LjcgMTM3LjUgMTA4LjVDMTQwLjkgMTExLjMgMTQ3LjkgMTE0LjIgMTUwLjAgMTE1LjRDMTUyLjEgMTE2LjUgMTUwLjAgMTE1LjQgMTUwLjAgMTE1LjQiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTIiIHN0cm9rZS13aWR0aD0iMS4yOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwLjAgMTUwKSI+PHBhdGggZD0iTTE5MC4wIDAuMEMxODguNiAyLjAgMTg0LjggOC41IDE4MS42IDEyLjNDMTc4LjQgMTYuMSAxNzQuNiAxOS40IDE3MS4wIDIyLjhDMTY3LjMgMjYuMSAxNjMuNCAyOS4zIDE1OS41IDMyLjRDMTU1LjYgMzUuNSAxNTEuNiAzOC40IDE0Ny41IDQxLjNDMTQzLjQgNDQuMyAxMzkuMyA0Ny4wIDEzNS4xIDQ5LjhDMTMwLjkgNTIuNSAxMjYuOCA1NS4zIDEyMi41IDU3LjlDMTE4LjMgNjAuNiAxMTQuMiA2My40IDEwOS43IDY1LjdDMTA1LjMgNjguMCAxMDAuNiA2OS43IDk2LjEgNzEuOEM5MS42IDczLjkgODcuMSA3Ni4wIDgyLjUgNzguMUM3OC4wIDgwLjIgNzMuNSA4Mi4yIDY5LjAgODQuNEM2NC41IDg2LjYgNjAuMSA4OC45IDU1LjYgOTEuMkM1MS4yIDkzLjYgNDcuMCA5Ni4yIDQyLjUgOTguNEMzOC4wIDEwMC42IDMzLjQgMTAzLjMgMjguOSAxMDQuMkMyNC40IDEwNS4xIDE5LjEgMTA0LjcgMTUuNSAxMDMuN0MxMS45IDEwMi43IDguNyA5OS4zIDcuNCA5OC40IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjczIiBzdHJva2Utd2lkdGg9IjEuODUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik05Ni4xIDcxLjhDOTUuOCA3NC4zIDk0LjYgODEuNyA5NC4xIDg2LjdDOTMuNSA5MS42IDkzLjggOTYuNyA5Mi45IDEwMS41QzkyLjEgMTA2LjIgOTAuNiAxMTEuNSA4OC45IDExNS4xQzg3LjIgMTE4LjYgODMuOCAxMjEuNCA4Mi44IDEyMi43IiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUwIiBzdHJva2Utd2lkdGg9IjEuMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMzUuMiA0OS45QzEzNS4zIDUyLjMgMTM2LjcgNTkuNCAxMzYuMiA2NC4yQzEzNS44IDY5LjAgMTMzLjggNzMuOCAxMzIuNiA3OC42QzEzMS4zIDgzLjQgMTMwLjIgODguMiAxMjguNyA5My4wQzEyNy4zIDk3LjggMTI2LjAgMTAyLjggMTI0LjAgMTA3LjJDMTIyLjAgMTExLjUgMTE5LjQgMTE2LjQgMTE2LjggMTE5LjBDMTE0LjIgMTIxLjUgMTA5LjkgMTIyLjEgMTA4LjUgMTIyLjciIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiIHN0cm9rZS13aWR0aD0iMS4wOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE2My41IDI5LjRDMTYzLjYgMzEuOCAxNjQuMCAzOS4zIDE2NC4yIDQ0LjNDMTY0LjQgNDkuMiAxNjQuMiA1NC4zIDE2NC43IDU5LjJDMTY1LjIgNjQuMSAxNjUuOSA2OS4xIDE2Ny4yIDczLjhDMTY4LjYgNzguNiAxNzEuMiA4My4wIDE3Mi44IDg3LjdDMTc0LjQgOTIuMyAxNzYuNiA5Ny4wIDE3Ni45IDEwMS44QzE3Ny4xIDEwNi41IDE3NS4xIDExMi44IDE3NC4zIDExNS45QzE3My41IDExOS4wIDE3Mi41IDExOS42IDE3Mi4yIDEyMC4zIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUzIiBzdHJva2Utd2lkdGg9IjEuMzEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNjUuNCA2NC4xQzE2My43IDY1LjcgMTU3LjMgNjkuNSAxNTUuNCA3My40QzE1My40IDc3LjMgMTUzLjggODIuNyAxNTMuOSA4Ny41QzE1My45IDkyLjMgMTU1LjYgOTcuNCAxNTUuOCAxMDIuM0MxNTYuMCAxMDcuMiAxNTUuMiAxMTMuNiAxNTQuOCAxMTYuOEMxNTQuNCAxMjAuMCAxNTMuNyAxMjAuNyAxNTMuNCAxMjEuNCIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSIxLjA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTkwLjAgMC4wQzE5MS4xIDIuMiAxOTQuMyA4LjcgMTk2LjMgMTMuMkMxOTguMyAxNy43IDE5OS43IDIyLjYgMjAxLjkgMjcuMUMyMDQuMSAzMS41IDIwNi41IDM1LjkgMjA5LjQgMzkuOUMyMTIuMyA0My45IDIxNS44IDQ3LjUgMjE5LjUgNTAuOUMyMjMuMSA1NC4zIDIyNy4xIDU3LjMgMjMxLjEgNjAuMkMyMzUuMSA2My4yIDIzOS42IDY1LjcgMjQzLjUgNjguN0MyNDcuNCA3MS43IDI1MS4zIDc0LjggMjU0LjcgNzguNEMyNTguMCA4Mi4wIDI2MC44IDg2LjIgMjYzLjUgOTAuNEMyNjYuMiA5NC42IDI2OS4wIDk4LjggMjcwLjcgMTAzLjRDMjcyLjMgMTA3LjkgMjczLjEgMTE1LjMgMjczLjYgMTE3LjdDMjc0LjAgMTIwLjEgMjczLjYgMTE3LjcgMjczLjYgMTE3LjciIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNjgiIHN0cm9rZS13aWR0aD0iMS43MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI2OS4zIDk4LjVDMjcxLjcgOTkuMCAyNzguOSA5OS42IDI4My41IDEwMS4zQzI4OC4wIDEwMi45IDI5Mi4yIDEwNS45IDI5Ni42IDEwOC4zQzMwMC45IDExMC43IDMwNS4yIDExMy41IDMwOS42IDExNS43QzMxNC4xIDExNy45IDMxOC43IDExOS43IDMyMy40IDEyMS40QzMyOC4xIDEyMy4wIDMzNC42IDEyNC41IDMzNy44IDEyNS41QzM0MS4wIDEyNi40IDM0MS44IDEyNi43IDM0Mi42IDEyNy4wIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjMuMSA1NC4zQzIyMy4zIDU2LjcgMjIzLjYgNjMuOSAyMjQuNiA2OC42QzIyNS42IDczLjMgMjI4LjEgNzcuOSAyMjguOSA4Mi43QzIyOS44IDg3LjUgMjI5LjggOTIuNiAyMjkuOCA5Ny41QzIyOS43IDEwMi41IDIyOC43IDEwOC4yIDIyOC42IDExMi4zQzIyOC42IDExNi40IDIyOS40IDEyMC40IDIyOS42IDEyMi4wIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjEuMDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDYuNCAzNS45QzIwNS41IDM4LjAgMjAxLjQgNDMuOSAyMDAuOSA0OC4zQzIwMC41IDUyLjggMjAyLjUgNTcuOSAyMDMuNyA2Mi42QzIwNC45IDY3LjQgMjA3LjIgNzIuMSAyMDguMCA3Ni45QzIwOC45IDgxLjcgMjA5LjAgODYuNyAyMDguNyA5MS41QzIwOC40IDk2LjQgMjA3LjIgMTAxLjMgMjA2LjAgMTA2LjFDMjA0LjggMTExLjAgMjAyLjMgMTE4LjAgMjAxLjYgMTIwLjRDMjAwLjggMTIyLjggMjAxLjYgMTIwLjQgMjAxLjYgMTIwLjQiIHN0cm9rZT0iI0Y2RjBFOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiIHN0cm9rZS13aWR0aD0iMS4wOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwMS45IDI3LjFDMjA0LjMgMjcuMCAyMTEuNyAyNi4wIDIxNi41IDI2LjZDMjIxLjMgMjcuMyAyMjYuMSAyOS4xIDIzMC43IDMwLjhDMjM1LjQgMzIuNSAyMzkuOSAzNC45IDI0NC41IDM2LjhDMjQ5LjEgMzguOCAyNTMuNyA0MC41IDI1OC4zIDQyLjVDMjYyLjkgNDQuNCAyNjcuNyA0Ni4xIDI3Mi4wIDQ4LjRDMjc2LjQgNTAuOCAyODAuNyA1My41IDI4NC41IDU2LjZDMjg4LjMgNTkuNiAyOTIuMCA2My4yIDI5NS4xIDY3LjBDMjk4LjIgNzAuOCAzMDAuNCA3NS4zIDMwMy4xIDc5LjRDMzA1LjkgODMuNSAzMDguMiA4Ny45IDMxMS41IDkxLjVDMzE0LjggOTUuMSAzMTguNyA5OC4zIDMyMi44IDEwMS4wQzMyNi45IDEwMy43IDMzMS41IDEwNS43IDMzNi4wIDEwNy45QzM0MC41IDExMC4wIDM0NS4xIDExMi4wIDM0OS43IDExMy43QzM1NC4zIDExNS41IDM2MC42IDExNy4zIDM2My44IDExOC40QzM2Ni45IDExOS41IDM2Ny42IDEyMC4wIDM2OC40IDEyMC4zIiBzdHJva2U9IiNGNkYwRTgiIHN0cm9rZS1vcGFjaXR5PSIwLjU2IiBzdHJva2Utd2lkdGg9IjEuMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMDAuOCA3NS4wQzMwMy4wIDc1LjIgMzA5LjkgNzQuOCAzMTQuMiA3Ni4zQzMxOC41IDc3LjkgMzIyLjQgODEuOCAzMjYuNyA4NC4yQzMzMS4wIDg2LjUgMzM1LjQgODguOSAzNDAuMCA5MC43QzM0NC42IDkyLjUgMzQ5LjggOTMuMSAzNTQuMyA5NC44QzM1OC45IDk2LjUgMzY0LjcgOTkuNSAzNjcuNSAxMDEuMEMzNzAuNCAxMDIuNSAzNzAuOCAxMDMuNSAzNzEuNCAxMDQuMCIgc3Ryb2tlPSIjRjZGMEU4IiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSIxLjA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGNpcmNsZSBjeD0iMTY4LjYiIGN5PSIzMi4xIiByPSIxMCIgZmlsbD0idXJsKCNzdW4pIi8+PGNpcmNsZSBjeD0iNDA1LjciIGN5PSIzMy4xIiByPSI4IiBmaWxsPSJ1cmwoI3N1bikiLz48Y2lyY2xlIGN4PSIyNTAuMCIgY3k9IjM0LjYiIHI9IjExIiBmaWxsPSJ1cmwoI3N1bikiLz48Y2lyY2xlIGN4PSIzNDYuMCIgY3k9IjM2LjYiIHI9IjkiIGZpbGw9InVybCgjc3VuKSIvPjxjaXJjbGUgY3g9IjEzMi43IiBjeT0iNzQuMiIgcj0iOCIgZmlsbD0idXJsKCNzdW4pIi8+PC9zdmc+',
+};
+/* The Playbook to offer with each service on the last screen. Stay Healthy is monthly support, so it has no Playbook. */
+const playbooks = {
+  'Build Right':  {link:'playbook-build-right',  has:'takes you from idea to first version.'},
+  'Run Smoother': {link:'playbook-run-smoother', has:'has the full setup, with 4 kits inside.'},
+  'Grow Smarter': {link:'playbook-grow-smarter', has:'covers leads, follow-up and payments, with 3 kits inside.'},
+};
+const services = [
+  {says:"I'm launching something new", name:'Build Right', plain:'Plan and launch a new product or service', does:'We turn the idea into a roadmap and a project plan, so you know what gets built first, who does it and when.'},
+  {says:"We're running, but it's messy", name:'Run Smoother', plain:'Project management and operations setup', does:'We put your projects in Asana and plan the work in sprints. A sprint is a two-week block of work with a set list of what gets done.'},
+  {says:"I'm ready for more customers", name:'Grow Smarter', plain:'Lead capture, follow-up and payments setup', does:'We connect your lead form, your follow-up and your payments, so a new lead gets an answer without you typing it.'},
+  {says:"It's set up and I want to keep it healthy", name:'Stay Healthy', plain:'Monthly support for your systems and numbers', does:'I check your numbers and systems every month, and we fix what needs fixing. Cancel anytime.'},
+];
+
+const steps = [
+  {name:'Book a free call', text:'30 minutes on Google Meet.', x:10, y:47.5},
+  {name:'Tell me about your business', text:'A short form, so I come prepared.', x:30, y:10},
+  {name:'Get your plan and price', text:'One price and one deadline, in writing.', x:50, y:42.5},
+  {name:'We build it together', text:'You own everything we set up.', x:70, y:5},
+  {name:'I stay in your corner', text:'Monthly support, if you want it.', x:90, y:27.5},
+];
+
+/* THE WELCOME VIDEO. Add the file to the site, then put its address here, like '/video/welcome.mp4'.
+   While this is empty, the short introduction with Alex's photo shows instead. */
+const welcomeVideo = '';
+
+/* =====================================================================
+   2. WHAT THE VISITOR HAS DONE SO FAR
+   ===================================================================== */
+let visitor = {scene:0, business:'', picks:[], connected:false, service:-1};
+
+/* Tracking: sends the step to Google Analytics when this runs on karposconsulting.com.
+   Only the step and the picks are sent, never the business name. */
+const track = (name, details) => { if (window.kTrack) kTrack(name, {page:location.pathname, ...details}); };
+
+/* =====================================================================
+   3. BUILD THE PARTS THAT REPEAT
+   ===================================================================== */
+const make = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text) el.textContent = text; return el; };
+
+// Split headlines into words so they can arrive one at a time
+document.querySelectorAll('[data-stream]').forEach(headline => {
+  let order = 0;
+  const hour = new Date().getHours();
+  const hello = headline.querySelector('#hello');
+  if (hello) hello.textContent = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const words = headline.textContent.trim().split(/\s+/);
+  headline.textContent = '';
+  words.forEach(word => { const span = make('span', 'w', word); span.style.setProperty('--i', order++); headline.append(span, ' '); });
+});
+
+const taskButtons = tasks.map((task, i) => {
+  const button = make('button', 'task', task.name);
+  button.style.left = task.x + '%'; button.style.top = task.y + '%';
+  button.onclick = () => {
+    visitor.picks = visitor.picks.includes(i) ? visitor.picks.filter(p => p !== i) : [...visitor.picks, i];
+    ripple(); render();
+  };
+  button.append(make('small', 'without', task.without), make('small', 'with', task.withSystems));
+  find('#net').append(button);
+  return button;
+});
+find('#you').style.cssText = 'left:50%;top:50%';
+
+for (let i = 0; i < 50; i++) {               // 18 of 50 bars = 36% of the week
+  const bar = make('i', i < 18 ? 'lit' : ''); bar.style.setProperty('--i', i); find('#week').append(bar);
+}
+services.forEach((service, i) => {
+  const button = make('button', '', service.says);
+  button.onclick = () => { visitor.service = i; ripple(); render(); track('welcome_fit', {service:services[i].name}); };
+  find('#choices').append(button);
+});
+steps.forEach(step => {
+  const stop = make('div', 'stop'), box = make('div', 'box');
+  stop.style.left = step.x + '%'; stop.style.top = step.y + '%';
+  box.append(make('strong', '', step.name), step.text);
+  stop.append(make('i'), box); find('#trail').append(stop);
+});
+
+/* The progress line at the bottom: a hill that climbs from left to right */
+const hillHeight = x => 39 - x * 17 - Math.sin(x * 15) * 5;
+find('#hill').setAttribute('d', Array.from({length:101}, (_, i) => (i ? 'L' : 'M') + i + ' ' + hillHeight(i / 100).toFixed(1)).join(''));
+const railSpot = i => (i + .5) / scenes.length;
+/* One small fruit for every step: an open ring until you get there, then it ripens and stays */
+const railFruit = scenes.map((scene, i) => {
+  const fruit = make('i', 'fruit');
+  fruit.style.left = railSpot(i) * 100 + '%'; fruit.style.top = hillHeight(railSpot(i)) + 'px';
+  find('#rail').append(fruit);
+  return fruit;
+});
+let furthest = 0;
+const railButtons = scenes.map((scene, i) => {
+  const button = make('button', '', scene.label);
+  button.style.left = railSpot(i) * 100 + '%'; button.title = scene.label;
+  button.onclick = () => go(i);
+  find('#rail').append(button);
+  return button;
+});
+
+/* =====================================================================
+   4. PUT THE RIGHT WORDS ON SCREEN
+   ===================================================================== */
+function render() {
+  const {scene, business, picks, connected, service} = visitor;
+  const id = scenes[scene].id;
+  furthest = Math.max(furthest, scene); railFruit.forEach((fruit, i) => fruit.classList.toggle('ripe', i <= furthest));
+  find('#tree').classList.toggle('gone', scene > 0);      // the opening tree fades into the map
+  scenes.forEach((s, i) => { const el = document.getElementById(s.id); el.classList.toggle('on', i === scene); el.inert = i !== scene; });
+
+  // The task map shows in three scenes, but can only be tapped in the first
+  const mapOn = ['test', 'problem', 'fix'].includes(id);
+  find('#net').classList.toggle('on', mapOn);
+  find('#net').classList.toggle('connected', id === 'fix' && connected);
+  taskButtons.forEach((button, i) => { button.disabled = id !== 'test'; button.setAttribute('aria-pressed', picks.includes(i)); });
+
+  find('#nice').textContent = business ? `Nice to meet you, ${business}. I'm Alex.` : "Nice to meet you. I'm Alex.";
+  find('#count').textContent = picks.length ? `${picks.length} of ${tasks.length} would stop without you.` : 'Tap everything that would stop without you.';
+  find('#picked').textContent = picks.length
+    ? `You picked ${picks.length} of ${tasks.length}. ${picks.length === 1 ? 'It runs' : 'They run'} through you, so when you stop, ${picks.length === 1 ? 'it stops' : 'they stop'}. It's the most common problem I see.`
+    : 'When the owner stops, everything stops. It\'s the most common problem I see.';
+  find('#fixText').textContent = connected
+    ? 'I set up the systems with you, and all of this runs in the background while you run the business.'
+    : 'Right now, nothing moves until you get to it. Connect the systems and see what changes.';
+  find('#connect').textContent = connected ? 'Find where to start' : 'Connect the systems';
+
+  document.querySelectorAll('#choices button').forEach((button, i) => button.setAttribute('aria-pressed', i === service));
+  const answer = find('#answer'); answer.textContent = '';
+  if (service >= 0) { const art = make('img', 'art'); art.src = serviceArt[services[service].name]; art.alt = ''; answer.append(art); }
+  if (service < 0) answer.append(make('p', '', "Pick one and I'll show you where we'd start."));
+  else {
+    const s = services[service], next = make('button', 'primary', 'See how it works');
+    next.onclick = () => go(visitor.scene + 1);
+    answer.append(make('h3', '', s.name), make('p', 'plain', s.plain), make('p', '', s.does), next);
+  }
+
+  const playbook = service >= 0 && playbooks[services[service].name], diyLink = find('#diyLink');
+  find('#diyText').textContent = playbook ? `Rather do it yourself? The ${services[service].name} Playbook ${playbook.has} It's the best value.`
+    : 'Not ready to talk yet? The free Business Health Check takes 3 minutes and shows what to fix first.';
+  diyLink.textContent = playbook ? 'Get the Playbook' : 'Take the Health Check';
+  diyLink.href = '/' + (playbook ? 'resources.html#' + playbook.link : 'health-check.html');
+  diyLink.dataset.track = playbook ? 'playbook_click' : 'health_check_click';
+
+  find('#callTitle').textContent = business ? `Let's talk about ${business}` : "Let's talk about your business";
+  const recap = find('#recap'); recap.textContent = '';
+  [['What would stop without you', picks.length ? picks.map(p => tasks[p].name).join(', ') : 'Nothing picked yet'],
+   ['Where you are today', service < 0 ? 'Not picked yet' : services[service].says],
+   ["Where we'd likely start", service < 0 ? "We'll figure it out on the call" : `${services[service].name}: ${services[service].plain.toLowerCase()}`]]
+  .forEach(([question, reply]) => { const row = make('div'); row.append(make('dt', '', question), make('dd', '', reply)); recap.append(row); });
+
+  find('#marker').style.left = railSpot(scene) * 100 + '%';
+  find('#marker').style.top = hillHeight(railSpot(scene)) + 'px';
+  railButtons.forEach((button, i) => i === scene ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'));
+  remember();
+  find('#back').disabled = scene === 0;
+  find('#next').disabled = scene === scenes.length - 1;
+}
+
+/* =====================================================================
+   5. MOVING BETWEEN SCENES (buttons, scroll, swipe, arrow keys, links)
+   ===================================================================== */
+let lastMove = 0;
+function go(i) {
+  if (i < 0 || i >= scenes.length || i === visitor.scene) return;
+  visitor.scene = i; lastMove = performance.now();
+  track('welcome_step', {step:scenes[i].id, step_number:i + 1});
+  if (scenes[i].id === 'problem') track('welcome_picks', {count:visitor.picks.length, picks:visitor.picks.map(p => tasks[p].name).join(', ')});
+  stopVideo(); render();
+  document.getElementById(scenes[i].id).scrollTop = 0;
+  if (location.hash.slice(1) !== scenes[i].id) history.replaceState(null, '', '#' + scenes[i].id);
+}
+const step = direction => { if (performance.now() - lastMove > 1100) go(visitor.scene + direction); };
+
+find('#start').onsubmit = event => { event.preventDefault(); visitor.business = find('#business').value.trim(); find('#business').blur(); go(1); };
+find('#business').oninput = () => ripple();
+document.querySelectorAll('[data-next]').forEach(button => button.onclick = () => go(visitor.scene + 1));
+find('#back').onclick = () => go(visitor.scene - 1);
+find('#next').onclick = () => { if (visitor.scene === 0) visitor.business = find('#business').value.trim(); go(visitor.scene + 1); };
+find('#connect').onclick = () => { if (visitor.connected) go(visitor.scene + 1); else { visitor.connected = true; burstStart = clock() + .25; ripple(); render(); track('welcome_connect'); } };
+
+// Scroll and swipe move to the next scene only when the current one has no more to scroll
+const canMove = direction => { const el = document.getElementById(scenes[visitor.scene].id); return direction > 0 ? el.scrollTop + el.clientHeight >= el.scrollHeight - 3 : el.scrollTop <= 2; };
+addEventListener('wheel', event => { const d = Math.sign(event.deltaY); if (Math.abs(event.deltaY) > 12 && canMove(d)) step(d); }, {passive:true});
+let touchStart = 0, couldMove = {};
+addEventListener('touchstart', event => { touchStart = event.touches[0].clientY; couldMove = {1:canMove(1), '-1':canMove(-1)}; }, {passive:true});
+addEventListener('touchend', event => { const moved = touchStart - event.changedTouches[0].clientY; if (Math.abs(moved) > 70 && couldMove[Math.sign(moved)]) step(Math.sign(moved)); }, {passive:true});
+addEventListener('keydown', event => {
+  if (event.target.tagName === 'INPUT') return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)) step(1);
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) step(-1);
+});
+addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0) go(i); });
+
+/* =====================================================================
+   6. THE WELCOME VIDEO, AND PASSING THEIR ANSWERS TO THE INTAKE FORM
+   ===================================================================== */
+const video = find('#video');
+if (welcomeVideo) {
+  video.src = welcomeVideo; video.hidden = false; find('#intro').hidden = true;
+  video.addEventListener('play', () => track('video_click', {location:'welcome'}), {once:true});
+}
+function stopVideo() { video.pause(); }
+
+/* Keeps their answers in this browser tab only, so intake.html can fill itself in after they book.
+   Nothing is sent to Karpos until they submit that form, and it's gone when they close the tab. */
+function remember() {
+  if (!visitor.business && !visitor.picks.length && visitor.service < 0) return;
+  try { sessionStorage.setItem('kp_welcome', JSON.stringify({
+    business: visitor.business,
+    picks: visitor.picks.map(i => tasks[i].name),
+    service: visitor.service < 0 ? '' : services[visitor.service].name,
+  })); } catch (error) {}
+}
+
+/* =====================================================================
+   7. THE 3D WORLD after the opening: sunset, mountains and hills drawn in map lines
+   ===================================================================== */
+let burstStart = -99;                                    // the big burst of color when the systems connect
+let rippleStart = -99;                                   // a wave of color runs out on every tap or keystroke
+const clock = () => performance.now() / 1000;
+function ripple() { if (clock() - rippleStart > .5) rippleStart = clock(); }
+
+const view = {...scenes[0], travel:0, wire:0};           // where the world is right now; eases toward the scene
+
+let horizonHeight = .25;                                 // how far up the screen the horizon sits (0 to 1)
+let world = null;
+try { world = buildWorld(); } catch (error) { console.log('3D is not available, showing a plain background', error); }
+
+function buildWorld() {
+  const renderer = new THREE.WebGLRenderer({canvas:find('#world'), antialias:true, powerPreference:'high-performance'});
+  let sharpness = Math.min(devicePixelRatio, 1.75);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 300);
+
+  // The same smooth hills as the homepage, plus the function that turns height into contour lines
+  const noise = `float hills(vec2 p){p+=.9*sin(p.yx*.33+vec2(.4,1.7));
+    return .34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.14*sin(p.x*.47-p.y*.29+2.2)+.05*sin(p.x*.71+p.y*.63+.7);}`;
+  const contour = `
+    float line(float v,float width){float d=fwidth(v);return (1.-smoothstep(d*width*.5,d*(width*.5+1.),abs(fract(v-.5)-.5)))*(1.-smoothstep(.25,.7,d));}`;
+
+  const shared = { // values every shader reads
+    time:{value:0}, ripple:{value:99}, day:{value:0}, sky:{value:new THREE.Color()}, horizon:{value:new THREE.Color()},
+    ground:{value:new THREE.Color()}, ink:{value:new THREE.Color()}, sunAt:{value:new THREE.Vector2()}, size:{value:new THREE.Vector2()},
+    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0},
+  };
+  const material = (vertexShader, fragmentShader, options) => new THREE.ShaderMaterial({uniforms:shared, vertexShader, fragmentShader, extensions:{derivatives:true}, ...options});
+
+  // Sky: sunset at the horizon, the sun, a few stars and the mountain range from the homepage
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material(
+    `void main(){gl_Position=vec4(position.xy,1.,1.);}`,
+    `uniform vec3 sky,horizon;uniform vec2 sunAt,size;uniform float horizonAt,day,time,burst;
+     float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+     float ridge(float x,float shift,float sharp){float u=x+shift,y=0.,a=1.,f=1.;for(int o=0;o<5;o++){y+=a*(1.-abs(sin(u*f*1.7+float(o)*1.9+shift)));a*=.46;f*=2.07;}return pow(y/1.8,sharp);}
+     void main(){vec2 p=gl_FragCoord.xy/size;float up=max(p.y-horizonAt,0.);
+       vec2 q=(p-sunAt)*vec2(size.x/size.y,1.);float d=length(q);
+       vec3 c=mix(sky,horizon,exp(-up*mix(7.,4.,day)));
+       float glow=smoothstep(.05,.4,day);
+       c=mix(c,vec3(1.,.64,.42),glow*exp(-d*4.2)*.75);
+       float edge=1.5/size.y;
+       vec3 sun=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),clamp((q.x+q.y*-.4)/.3+.5,0.,1.));
+       c=mix(c,sun,(1.-smoothstep(.13-edge,.13+edge,d))*glow);
+       // the burst: a flash from the sun, a ring that races outward, and rays that fade
+       float fade=exp(-burst*.95),ring=exp(-pow((d-burst*.85)*7.,2.))*exp(-burst*1.1);
+       float rays=pow(.5+.5*sin(atan(q.y,q.x)*14.+burst*.6),3.)*exp(-d*1.6);
+       c+=vec3(.95,.42,.26)*(exp(-d*1.9)*1.1+rays*.8)*fade*smoothstep(0.,.18,burst)+vec3(1.,.7,.5)*ring*.8;
+       vec2 g=gl_FragCoord.xy/(size.y/90.),cell=floor(g);float s=r(cell);
+       c+=step(.982,s)*(1.-smoothstep(.0,.09,length(fract(g)-.5)))*(.35+.35*sin(time*1.3+s*900.))*(1.-smoothstep(.0,.3,day))*smoothstep(.05,.3,up);
+       // two rows of mountains, each with the last light along its edge
+       float x=p.x*size.x/size.y*1.54,px=1./size.y,tall=.105,a=horizonAt-.004+tall*ridge(x,.35,1.25)-p.y,b=horizonAt-.012+tall*.63*ridge(x,2.1,1.2)-p.y;
+       c=mix(c,vec3(.478,.231,.22),smoothstep(-px,px,a));c=mix(c,vec3(1.,.745,.59),.5*(1.-smoothstep(px*.6,px*2.2,abs(a))));
+       c=mix(c,vec3(.29,.172,.184),smoothstep(-px,px,b));c=mix(c,vec3(1.,.64,.42),.45*(1.-smoothstep(px*.6,px*2.2,abs(b))));
+       gl_FragColor=vec4(c,1.);}`, {depthTest:false, depthWrite:false}));
+  sky.renderOrder = -1; sky.frustumCulled = false; scene.add(sky);
+
+  // Landscape: long, smooth hills. The lines drift slowly and stay quiet, like the homepage
+  const valley = noise + `uniform float travel;float ground_(vec2 p){float side=smoothstep(3.,26.,abs(p.x));
+     return hills(vec2(p.x,p.y-travel)*.62)*(1.5+side*1.5);}`;
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(190, 130, 220, 180).rotateX(-Math.PI / 2).translate(0, 0, -45), material(
+    valley + `varying vec3 world;void main(){world=position;world.y=ground_(position.xz);gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
+    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple,time;varying vec3 world;
+     void main(){float h=ground_(world.xz)*4.2-time*.05;float far=length(world-cameraPosition),show=1.-.92*smoothstep(26.,74.,far);
+       float thin=line(h,.7),bold=line(h/4.,1.25),which=mod(floor(h/4.+.5),2.);
+       vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-20.,20.,world.x));
+       vec3 c=ground+.012*world.y;c+=sunset*.07*smoothstep(12.,60.,far);
+       c+=ink*thin*.1*show;
+       c=mix(c,mix(vec3(.62,.6,.6),sunset,which*.6),bold*mix(.36,.55,which)*show);
+       float away=length(world.xz-vec2(cameraPosition.x,cameraPosition.z-6.)),wave=exp(-pow((away-ripple*22.)*.28,2.))*exp(-ripple*1.);
+       c=mix(c,sunset,clamp(wave*(thin*.9+bold*1.1+.08),0.,1.));
+       c=mix(c,vec3(.29,.172,.184),smoothstep(46.,112.,far));
+       gl_FragColor=vec4(c,1.);}`));
+  land.frustumCulled = false; scene.add(land);
+
+  // Color of each part at night, sunrise and daylight
+  const palette = {
+    sky:['#1b1d21','#26262B','#F6F0E8'], horizon:['#A84A43','#E8765A','#FFD3B0'],
+    ground:['#1C1D21','#242125','#F1E4D3'], ink:['#F6F0E8','#FFC9A3','#2A2C31'],
+  };
+  const colors = Object.fromEntries(Object.entries(palette).map(([key, list]) => [key, list.map(c => new THREE.Color(c))]));
+
+  const resize = () => { renderer.setPixelRatio(sharpness); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.getDrawingBufferSize(shared.size.value); };
+  resize(); addEventListener('resize', resize);
+
+  const pointer = {x:0, y:0, easeX:0, easeY:0};
+  addEventListener('pointermove', event => { pointer.x = event.clientX / innerWidth - .5; pointer.y = event.clientY / innerHeight - .5; });
+
+  let slowFrames = 0;
+  return (now, passed) => {
+    // If the computer is struggling, draw fewer pixels
+    if (passed > .034 && sharpness > .7) { if (++slowFrames > 40) { sharpness *= .8; slowFrames = 0; resize(); } } else slowFrames = Math.max(0, slowFrames - 1);
+
+    pointer.easeX += (pointer.x - pointer.easeX) * .04; pointer.easeY += (pointer.y - pointer.easeY) * .04;
+    const time = calmMotion ? 0 : now;
+    shared.time.value = time; shared.ripple.value = calmMotion ? 99 : now - rippleStart;
+    shared.burst.value = calmMotion || now < burstStart ? 99 : now - burstStart; shared.day.value = view.day; shared.travel.value = view.travel + time * .35;
+
+    const part = view.day < .5 ? 0 : 1, mix = view.day * 2 - part;
+    for (const key in colors) shared[key].value.copy(colors[key][part]).lerp(colors[key][part + 1], mix);
+
+    camera.position.set(pointer.easeX * 1.6, view.height - pointer.easeY * .6, 6);
+    camera.rotation.set(-view.tilt * Math.PI / 180 - pointer.easeY * .03, -pointer.easeX * .06, 0);
+    camera.updateMatrixWorld();
+    const far = new THREE.Vector3(0, 0, -400).project(camera);
+    shared.horizonAt.value = horizonHeight = view.tilt > 40 ? 2 : far.y * .5 + .5;
+    shared.sunAt.value.set(innerWidth > 860 ? .72 : .5, shared.horizonAt.value + view.sun);
+    renderer.render(scene, camera);
+  };
+}
+
+/* =====================================================================
+   8. THE THREADS between "You" and the tasks, plus the roots
+   ===================================================================== */
+const pen = find('#threads').getContext('2d');
+function sizeThreads() { const canvas = find('#threads'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; pen.setTransform(scale, 0, 0, scale, 0, 0); }
+sizeThreads(); addEventListener('resize', sizeThreads);
+let threadsShown = 0;
+
+/* When the systems connect, "You" stand on a mound like the tree on the homepage. The roots rest dark in the soil,
+   and only the stretch a pulse is passing through lights up. Each pulse runs up a root and into "You". */
+const mound = (() => {
+  let seed = 11; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, dots = [{x:0, y:-4, up:-1, w:22, far:0}];
+  const brow = x => { const d = Math.min(1, Math.abs(x) / 320); return 128 * (.72 * d * d * (3 - 2 * d) + .28 * d ** 1.6) + 1.8 * Math.sin(x * .041 + 1) * Math.min(1, d * 4); };
+  const limb = (from, angle, long, thick, thin, splits, bend) => {
+    const steps = Math.round(long / 5), wiggle = random() * 6; let id = from, {x, y} = dots[from];
+    for (let i = 1; i <= steps; i++) { angle += bend / steps + Math.sin(i / steps * 6.28 + wiggle) * .055; x += Math.cos(angle) * 5; y += Math.sin(angle) * 5; dots.push({x, y, up:id, w:thick + (thin - thick) * i / steps, far:dots[id].far + 5}); id = dots.length - 1; }
+    if (!splits) return dots[id].end = true;
+    limb(id, angle - .3, long * .75, thin * .9, 1.5, 0, .2); limb(id, angle + .28, long * .66, thin * .8, 1.5, 0, -.2);
+  };
+  [[.42, 170, .16, 17, 2.4, 0], [.83, 92, -.12, 15, 6.4, 1], [1.22, 70, -.2, 13, 6, 1]].forEach(([angle, long, bend, thick, thin, splits]) => [1, -1].forEach(d => limb(0, d > 0 ? angle : Math.PI - angle, long, thick, thin, splits, bend * d)));
+  dots.forEach(p => { p.y = Math.max(p.y, brow(p.x) + 7 + p.far * .11); p.tail = 0; });
+  for (let n = dots.length - 1; n > 0; n--) { const q = dots[dots[n].up]; q.tail = Math.max(q.tail, dots[n].tail + dots[n].far - q.far); }
+  dots.forEach(p => p.w *= .32 + .68 * Math.min(1, p.tail / 46));
+  const paths = dots.filter(p => p.end).map(p => { const path = [p]; while (p.up >= 0) path.push(p = dots[p.up]); return path; });
+  return {brow, dots, paths};
+})();
+const blend = (a, b, t) => { t = Math.max(0, Math.min(1, t)); return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }, paint = (c, a = 1) => `rgba(${c},${a})`;
+const CORAL = [232, 80, 74], PEACH = [255, 163, 108];
+let moundPicture = null, moundKey = '';      // drawn once per screen size, then reused
+
+function drawMound(x, top, size, stem) {
+  const key = [x, top, size, innerWidth, innerHeight].map(Math.round).join() + size.toFixed(2); if (key === moundKey) return moundPicture;
+  moundKey = key; const canvas = moundPicture = make('canvas'), c = canvas.getContext('2d'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; c.setTransform(scale, 0, 0, scale, 0, 0);
+  const edge = () => { c.beginPath(); for (let i = -400; i <= 400; i += 5) c.lineTo(x + i * size, top + mound.brow(i) * size); };
+  let g; edge(); c.lineTo(x + 400 * size, top + 260 * size); c.lineTo(x - 400 * size, top + 260 * size); c.closePath();
+  g = c.createLinearGradient(0, top, 0, top + 150 * size); [[0, '#3A2627'], [.3, '#2A1F22'], [1, '#1B1A1E']].forEach(s => g.addColorStop(...s)); c.fillStyle = g; c.fill();
+  c.save(); c.clip(); [[16, .05], [8, .09], [3.5, .2]].forEach(([wide, glow]) => { edge(); c.strokeStyle = paint(PEACH, glow * 1.5); c.lineWidth = wide * 2 * size; c.stroke(); }); c.restore();
+  edge(); c.strokeStyle = paint([255, 190, 145], .85); c.lineWidth = 1.5; c.stroke();
+  c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(x, top + 20 * size); c.scale(1, .56); g = c.createRadialGradient(0, 0, 190 * size, 0, 0, 325 * size); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-600 * size, -500 * size, 1200 * size, 1500 * size); c.restore(); c.globalCompositeOperation = 'source-over';
+  const wood = (tone, part, lift) => mound.dots.forEach(p => { if (p.up < 0) return; const q = mound.dots[p.up]; c.lineCap = 'round'; c.strokeStyle = paint(blend([33, 27, 31], blend([40, 28, 31], tone, p.far / 30), p.tail / 40)); c.lineWidth = Math.max(1.2, p.w * size) * part; c.beginPath(); c.moveTo(x + q.x * size, top + (q.y - lift) * size); c.lineTo(x + p.x * size, top + (p.y - lift) * size); c.stroke(); });
+  wood([88, 54, 50], 1, 0); wood([122, 74, 66], .42, 1.1);
+  // the trunk, from the mound up to "You"
+  const k = Math.max(.5, size); c.fillStyle = '#1A171B'; c.beginPath(); c.moveTo(x - 9 * k, top - stem); c.bezierCurveTo(x - 11 * k, top - 22 * k, x - 17 * k, top - 6 * k, x - 46 * k, top + 6 * k); c.lineTo(x + 46 * k, top + 6 * k); c.bezierCurveTo(x + 17 * k, top - 6 * k, x + 11 * k, top - 22 * k, x + 9 * k, top - stem); c.fill();
+  return canvas;
+}
+
+function drawRoots(now, shown) {
+  if (shown < .01 || !visitor.connected) return;
+  const you = find('#you').getBoundingClientRect(), x = you.left + you.width / 2, floor = find('footer').getBoundingClientRect().top - 2;
+  const top = you.bottom + (floor - you.bottom) * .42, size = (floor - top) / 142, rise = calmMotion ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - burstStart - .3) / 1.6)) ** 3;
+  pen.save(); pen.globalAlpha = shown * rise; pen.setTransform(1, 0, 0, 1, 0, (1 - rise) * 60); pen.drawImage(drawMound(x, top, size, top - you.bottom + 8), 0, 0); pen.restore();
+  if (rise < 1 || calmMotion) return;
+  // one pulse about every second, each up a different root
+  pen.lineCap = pen.lineJoin = 'round'; pen.globalAlpha = shown; const turn = now / .95, soilEnds = path => path.length - 1;
+  for (let n = 0; n < 4; n++) {
+    const id = Math.floor(turn) - n, path = mound.paths[(id * 5 % mound.paths.length + mound.paths.length) % mound.paths.length], full = [...path.map(p => [x + p.x * size, top + p.y * size]), [x, you.bottom]], at = (turn - id) * .95 * 19, soil = soilEnds(path);
+    const spot = f => { const i = Math.min(full.length - 2, Math.floor(f)), t = f - i; return [full[i][0] + (full[i + 1][0] - full[i][0]) * t, full[i][1] + (full[i + 1][1] - full[i][1]) * t]; };
+    const stretch = (a, b, color, wide) => { if (b - a < .05) return; pen.beginPath(); pen.moveTo(...spot(a)); for (let i = Math.ceil(a); i < b; i++) pen.lineTo(...full[i]); pen.lineTo(...spot(b)); pen.strokeStyle = color; pen.lineWidth = wide; pen.stroke(); };
+    const middle = path[Math.max(0, Math.min(path.length - 1, Math.round(at - 4)))].w * size;
+    for (let t = 0; t < 14; t++) { const a = Math.max(0, at - 15 + t * .8), b = Math.min(full.length - 1, at - t * .3); if (b <= 0 || a >= full.length - 1) continue;
+      stretch(a, Math.min(b, soil), paint(CORAL, .026), (34 - t * 2.1) * Math.max(.7, size)); stretch(a, Math.min(b, soil), paint(blend(CORAL, PEACH, t / 9), .15), Math.max(1.8, Math.min(8, middle)) * (1.06 - t * .035)); stretch(Math.max(a, soil), b, paint(PEACH, .12), 3.2 - t * .1); }
+  }
+  pen.globalAlpha = 1;
+}
+
+const wireNow = () => Math.min(1, view.wire * 1.4);
+function drawThreads(now, passed) {
+  const on = find('#net').classList.contains('on');
+  threadsShown += ((on ? 1 : 0) - threadsShown) * Math.min(1, passed * (on ? 2.2 : 7));
+  pen.clearRect(0, 0, innerWidth, innerHeight);
+  if (threadsShown < .01) return;
+  if (world) drawRoots(now, threadsShown * wireNow());
+  const area = find('#net').getBoundingClientRect(), time = calmMotion ? 0 : now;
+  const spot = task => [area.left + area.width * task.x / 100, area.top + area.height * task.y / 100];
+  const center = spot({x:50, y:50}), wire = view.wire;
+  pen.globalCompositeOperation = 'lighter';
+  tasks.forEach((task, i) => {
+    const from = spot(task), neighbor = spot(tasks[(i + 1) % tasks.length]);
+    // wire 0: the thread ends at "You". wire 1: it ends at the next task.
+    const to = [0, 1].map(k => center[k] + (neighbor[k] - center[k]) * wire);
+    const busy = visitor.picks.includes(i) || wire > .5 || (visitor.scene > 2 && !visitor.picks.length);
+    const middle = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+    const outward = [(middle[0] - center[0]) * .3 * wire, (middle[1] - center[1]) * .3 * wire];
+    const across = [-(to[1] - from[1]), to[0] - from[0]], length = Math.hypot(...across) || 1;
+    const curve = strand => { const sway = (strand - 3) * 7 + Math.sin(time * .9 + strand * 1.3 + i) * 13; return [middle[0] + outward[0] + across[0] / length * sway, middle[1] + outward[1] + across[1] / length * sway]; };
+    const color = pen.createLinearGradient(...from, ...to);
+    if (busy) { color.addColorStop(0, '#FFA36C'); color.addColorStop(1, '#E8504A'); } else { color.addColorStop(0, '#8C9BAF'); color.addColorStop(1, '#4d5562'); }
+    pen.strokeStyle = color;
+    for (let strand = 0; strand < 7; strand++) {
+      pen.globalAlpha = threadsShown * (busy ? .55 : .22); pen.lineWidth = strand === 3 ? 2.4 : 1.1;
+      pen.beginPath(); pen.moveTo(...from); pen.quadraticCurveTo(...curve(strand), ...to); pen.stroke();
+    }
+    // Small lights carry the work along the thread
+    if (busy) for (let light = 0; light < 4; light++) {
+      const t = (time * .32 + light / 4 + i * .13) % 1, bend = curve(light * 2), rest = 1 - t;
+      const x = rest * rest * from[0] + 2 * rest * t * bend[0] + t * t * to[0], y = rest * rest * from[1] + 2 * rest * t * bend[1] + t * t * to[1];
+      pen.fillStyle = '#FFD9BC'; pen.globalAlpha = threadsShown * Math.sin(t * Math.PI);
+      pen.beginPath(); pen.arc(x, y, 3.2, 0, 7); pen.fill();
+      pen.globalAlpha *= .22; pen.beginPath(); pen.arc(x, y, 10, 0, 7); pen.fill();
+    }
+  });
+  // "You" glows hotter with every task it carries, and settles once the systems connect
+  const load = (visitor.scene > 2 && !visitor.picks.length ? 6 : visitor.picks.length) * (1 - wire);
+  if (load > .05) {
+    const reach = 60 + load * 17 + Math.sin(time * 3) * load * 1.5, heat = pen.createRadialGradient(...center, 20, ...center, reach);
+    heat.addColorStop(0, 'rgba(232,80,74,.75)'); heat.addColorStop(1, 'rgba(232,80,74,0)');
+    pen.globalAlpha = threadsShown; pen.fillStyle = heat; pen.beginPath(); pen.arc(...center, reach, 0, 7); pen.fill();
+  }
+  pen.globalCompositeOperation = 'source-over'; pen.globalAlpha = 1;
+}
+
+/* =====================================================================
+   9. THE LOOP: ease the world toward the current scene and draw it
+   ===================================================================== */
+let before = clock();
+function frame() {
+  const now = clock(), passed = Math.min(now - before, .1); before = now;
+  const target = {...scenes[visitor.scene]};
+  const fixed = visitor.connected && target.id === 'fix';
+  if (fixed) {
+    const you = find('#you').getBoundingClientRect();
+    Object.assign(target, sunrise, {sun:1 - (you.top + you.height / 2) / innerHeight - horizonHeight});
+  }
+  target.travel = visitor.scene * 9; target.wire = fixed ? 1 : 0;
+  const ease = calmMotion ? 1 : 1 - Math.exp(-passed * 1.9);
+  for (const key of ['day', 'height', 'tilt', 'sun', 'travel', 'wire']) view[key] += (target[key] - view[key]) * ease;
+  if (world) world(now, passed);
+  drawThreads(now, passed);
+  requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   10. START (and keep the visitor's place if the page refreshes itself)
+   ===================================================================== */
+function begin(saved) {
+  Object.assign(visitor, saved);
+  const linked = scenes.findIndex(s => s.id === location.hash.slice(1));
+  if (linked > 0) visitor.scene = linked;
+  find('#business').value = visitor.business;
+  const s = scenes[visitor.scene];
+  Object.assign(view, s, {travel:visitor.scene * 9});
+  render(); requestAnimationFrame(frame);
+}
+self.claude?.hot?.snapshot?.(() => ({...visitor, business:visitor.business || find('#business').value}));
+if (self.claude?.hot?.ready) self.claude.hot.ready(begin); else begin({});
+}
+</script>
+</body>
+</html>

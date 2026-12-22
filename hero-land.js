@@ -8,8 +8,8 @@
    rolls out over the hills. The land lights up under the cursor, and a
    tap or click sends a wave from that spot and more light up the roots.
    Light in the roots makes the fruit glow.
-   Used by index.html. The space it sits in is set by .hero in
-   graphite.css, section 4. Phones and browsers that can't draw in 3D get
+   Used by index.html and welcome.html. On the homepage, the space it
+   sits in is set by .hero in graphite.css, section 4. Phones and browsers that can't draw in 3D get
    flat map lines instead. If this file can't run, a plain sunset shows.
    ===================================================================== */
 (function () {
@@ -26,6 +26,14 @@
   function setup(w) {
     if (w < 700) return { x: w / 2, size: .58, land: 186 }; if (w < 1200) return { x: w / 2, size: .66, land: 204 };
     var size = Math.min(1.24, 1 + (w - 1200) / 240 * .24); return { x: Math.min(w * .755, w / 2 + 500), size: size, land: Math.round(196 + 20 * size) };
+  }
+
+  /* On the Welcome page this scene fills the screen. data-lift raises the ground (room for the progress bar) and
+     data-below names the last line of words, so the tree always fits under it. */
+  function place(w) {
+    var s = setup(w), words = hero.dataset.below && document.querySelector(hero.dataset.below); if (!hero.dataset.lift) return s; s.land += +hero.dataset.lift * (w < 861 ? .8 : 1);
+    var top = w < 1200 && words ? words.getBoundingClientRect().bottom + 16 : 84; if (w < 1200) s.land = Math.min(s.land, Math.max(110, H - top - 336 * Math.min(s.size, .5)));      // short screens: lower ground before a tiny tree
+    s.size = Math.max(.34, Math.min(s.size, (H - s.land - top) / 336)); return s;
   }
 
   var CORAL = [232, 80, 74], PEACH = [255, 163, 108], CREAM = [255, 206, 168], SAND = [246, 240, 232], NIGHT = [22, 20, 24];
@@ -136,6 +144,7 @@
   }
   // Points the camera so the tree's spot on the ground lands exactly under its trunk
   function aim() {
+    if (hero.dataset.lift) NEAR = 1.7;      // a taller piece of land needs ground closer to the eye
     view.lens = W < 700 ? 620 : 940; view.z = W < 700 ? 44 : 60; view.x = (S.x - W / 2) * view.z / view.lens;
     var h = view.rest = hillsAt(view.x, view.z) * .25 + .5; view.skyline = ground + 40 * S.size - view.lens * (EYE - h) / view.z;
     if (!land3d) return; var gl = land3d.gl, u = land3d.u; view.top = Math.max(0, Math.floor(view.skyline - 150));   // only the land is drawn in 3D, not the sky
@@ -219,7 +228,7 @@
     paintFruit(pen, grown);
   }
   function resize() {
-    W = hero.clientWidth; H = hero.clientHeight; sharp = quality < 1 ? 1 : Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); S = setup(W); ground = H - S.land; if (!tree) { tree = grow(); land3d = build3d(); }
+    W = hero.clientWidth; H = hero.clientHeight; sharp = quality < 1 ? 1 : Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); S = place(W); ground = H - S.land; if (!tree) { tree = grow(); land3d = build3d(); }
     canvas.style.height = H + "px"; [canvas, sky.c, hill.c, veins.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); aim(); paintSky(); paintHill(); ready = false; draw(performance.now());
   }
   // About 30 pictures a second, and only while it's on screen, to save battery
@@ -227,9 +236,11 @@
   // On a slow phone or computer: first draw it less sharp, and if that isn't enough, switch to flat map lines
   function watch(gap) { if (gap > 1500 || !land3d) return; slow = gap > 75 ? slow + 1 : Math.max(0, slow - 1); if (slow < 14) return; slow = 0; if (quality == 1) quality = .5; else land3d = null; resize(); }
   function start() { if (!running && !calm) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  hero.addEventListener("pointerdown", function (event) { if (!ready || calm) return; var s = spotAt(event); waves[1] = [s.x, s.z, (performance.now() - born) / 1000]; for (var i = 0; i < 2; i++) light(tree.tips[Math.floor(Math.random() * tree.tips.length)]); });
-  hero.addEventListener("pointermove", function (event) { if (event.pointerType == "touch") return; var s = spotAt(event); mouse.want = s.ground ? 1 : 0; if (s.ground) { mouse.x = s.x; mouse.z = s.z; } });
-  hero.addEventListener("pointerleave", function () { mouse.want = 0; });
+  var area = hero.dataset.lift ? window : hero;
+  area.addEventListener("pointerdown", function (event) { if (!ready || calm || !onScreen) return; var s = spotAt(event); waves[1] = [s.x, s.z, (performance.now() - born) / 1000]; for (var i = 0; i < 2; i++) light(tree.tips[Math.floor(Math.random() * tree.tips.length)]); });
+  area.addEventListener("pointermove", function (event) { if (event.pointerType == "touch") return; var s = spotAt(event); mouse.want = s.ground ? 1 : 0; if (s.ground) { mouse.x = s.x; mouse.z = s.z; } });
+  area.addEventListener("pointerleave", function () { mouse.want = 0; });
+  if (hero.dataset.below && document.fonts) document.fonts.ready.then(function () { if (tree) resize(); });      // the words move when the fonts arrive
   if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else { resize(); addEventListener("resize", resize); }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; if (onScreen) start(); }).observe(canvas); else start();
 })();

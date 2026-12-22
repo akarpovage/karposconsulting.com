@@ -50,6 +50,7 @@ document.querySelectorAll('a[href="/book.html"]').forEach(function(a){a.setAttri
 <!-- HubSpot tracking -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/247909900.js"></script>
 <style>[hidden]{display:none !important}.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;filter:none}
+.hero-more{font-size:16px;font-weight:500;padding:8px 0;text-underline-offset:4px}
 /* Dec 9 story pass: page reads Karpos first (problem, how we help), then Alex. Photo leads the letter. */
 .story-top .inner .sig.sig-top{border-top:0;padding-top:0;margin-top:0;border-bottom:1px solid var(--band-rule);padding-bottom:20px;margin-bottom:4px;gap:20px}
 .story-top .inner .sig.sig-top .ph{width:132px;height:132px}
@@ -616,6 +617,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       <div class="cta-row center">
         <a class="btn btn-sun" href="/book.html" data-track="book_call_click" data-loc="hero">Book my free call</a>
       </div>
+      <!-- Quiet link to the interactive walkthrough (welcome.html). Dec 22 2026. -->
+      <a class="hero-more" href="/welcome.html" data-track="welcome_click" data-loc="hero">See what's slowing your business down</a>
     </div>
     <!-- LAUNCH: welcome video hidden until it's filmed. Remove style="display:none" to show. Video only, no side photos (Dec 9 2026). -->
     <div class="stage solo" aria-label="Welcome video from Alex" style="display:none">
@@ -896,12 +899,14 @@ window.addEventListener("message",function(e){
     if(c.firstName)q.set("firstname",c.firstName);if(c.lastName)q.set("lastname",c.lastName);if(c.email)q.set("email",c.email);}catch(x){}
   var url="/intake.html"+(q.toString()?"?"+q.toString():"");
   var go=function(){if(go.done)return;go.done=true;location.href=url;};
-  try{gtag("event","book_call_complete",{source:"hubspot_meetings",location:"home",event_callback:go});}catch(x){}
+  // "welcome" if they went through the interactive walkthrough first, so the two can be compared
+  var cameThrough="direct";try{cameThrough=sessionStorage.getItem("kp_path")||"direct";}catch(x){}
+  try{gtag("event","book_call_complete",{source:"hubspot_meetings",location:"home",path:cameThrough,event_callback:go});}catch(x){}
   setTimeout(go,1500);
 });
 </script>
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
-<script src="/hero-land.js?v=2" defer></script>
+<script src="/hero-land.js?v=3" defer></script>
 <script src="/owner-map.js" defer></script>
 <script src="/product-motion.js" defer></script>
 <script src="/forms.js" defer></script>
