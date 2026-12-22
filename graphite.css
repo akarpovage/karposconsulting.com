@@ -47,15 +47,16 @@ main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
 .band.light,.services{color:var(--text)}
 
 /* ---- 4. Homepage: the headline sits in open sky with an arc of light under it ---- */
-body .hero{position:relative;overflow:hidden;padding-block:64px 185px;background:linear-gradient(#202226,#1B1D21 70%)}
+body .hero{position:relative;overflow:hidden;padding-block:64px 270px;background:linear-gradient(#202226,#1B1D21 70%)}
 body .hero .copy{position:relative;z-index:1;background:none;border:0;padding-block:0}
-/* a quiet arc of sunset light under the headline: the edge of the fruit, nothing more */
+/* an arc of sunset light under the headline. hero-globe.js fills it with moving map lines */
+.hero-globe{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}
 .hero::after{
-  content:"";position:absolute;left:50%;top:calc(100% - 92px);width:max(2600px,190vw);aspect-ratio:1;transform:translateX(-50%);
+  content:"";position:absolute;left:50%;top:calc(100% - 180px);width:max(2600px,190vw);aspect-ratio:1;transform:translateX(-50%);
   border-radius:50%;background:radial-gradient(circle at 50% 0,#33282b 0,#24262b 12%,#202226 24%);
   box-shadow:0 -1px 2px rgba(255,217,188,.9),0 -5px 20px rgba(255,163,108,.75),0 -18px 74px rgba(232,80,74,.6),0 -40px 150px rgba(232,80,74,.32);
 }
-@media (max-width:700px){body .hero{padding-block:32px 130px}.hero::after{width:1200px;top:calc(100% - 66px)}}
+@media (max-width:700px){body .hero{padding-block:32px 190px}.hero::after{width:1200px;top:calc(100% - 132px)}}
 body .ribbon{position:relative;z-index:1}
 
 /* Inner pages get a smaller version: a glow along the bottom edge of the first box */
@@ -145,11 +146,8 @@ body #problem .ba .before li{border-top-color:rgba(246,240,232,.17)}
    Use at most one of these per section. Source: make_roots_and_fruit.py in Drive.
    ===================================================================== */
 
-/* ---- 14. Footer: faint roots growing from under the logo ---- */
+/* ---- 14. Footer: square edges, logo on its own ---- */
 footer.site,body footer.site{border-radius:0}
-footer.site .fbrand{flex-direction:column;align-items:center;gap:14px;padding-block:52px 0 !important}
-footer.site .fbrand::after{content:"";width:min(1000px,100%);aspect-ratio:1100/150;background:url(/images/roots-footer.svg) 50% 0/100% 100% no-repeat}
-@media (max-width:700px){footer.site .fbrand::after{height:86px;aspect-ratio:auto;background-size:630px 86px}}
 
 /* ---- 15. The line that connects the steps grows like a root ---- */
 .journey::before{left:7px;top:26px;bottom:40px;width:60px;margin:0;background:url(/images/root-line.svg) 0 0/60px 320px repeat-y}
@@ -173,21 +171,41 @@ footer.site .fbrand::after{content:"";width:min(1000px,100%);aspect-ratio:1100/1
 .hero-art.grow{height:auto;align-self:center}
 .hero-art.grow::after{display:none}
 .hero-art.grow img{position:static;width:100%;transform:none;border-radius:0;box-shadow:none}
-.kitcard{background:#363940;padding:0 0 18px;overflow:hidden;text-align:center}
-.kitcard img{border-radius:0;padding:18px 14px 0}
-.kitcard span{padding:4px 14px 0;font:400 20px/1.25 var(--f-display)}
-.kitcard em{display:block;margin:4px 0 0;font:500 14px/20px var(--f-body)}
-.more.covers a img{display:none}
-.more.covers a{display:block}
-.more.covers a.pb-link{background:#1B1D21;border-color:#FFA36C}
 
-/* ---- 18. Resource library: a drawing, a name and one question. Details open on tap. ---- */
-.pbs .item.pb{padding:0 0 28px;gap:0;overflow:hidden;text-align:center;border-width:1.5px;box-shadow:none;background:linear-gradient(#1B1D21,#1B1D21) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
-.pbs .item.pb .grow{width:100%;height:auto;display:block;padding:26px 24px 0}
-.pbs .item.pb>:not(.grow){margin-inline:28px}
-.pbs .item.pb h3{font-size:clamp(26px,2.6vw,32px);margin-top:24px}
-.item .hook{font-size:19px;line-height:28px;color:#F6F0E8}
-.pbs .item.pb .hook{margin-top:6px;color:#E3D6CA}
+/* ---- 18. Kits, Playbooks and free guides, on every page they appear.
+   Each card reads top to bottom: a picture of what you get, its name, what it does for you, what it is.
+   Pictures come from make_product_art.py in Drive. ---- */
+.items>.item,.kitcard,.more.covers a{position:relative;overflow:hidden;padding:0 0 24px !important;gap:0 !important;text-align:left;background:#363940;border:1px solid var(--edge)}
+.items>.item{display:flex;flex-direction:column}
+.kitcard,.more.covers a{display:flex;flex-direction:column}
+.items>.item>:not(.art),.kitcard>:not(.art),.more.covers a>:not(.art):not(.best){margin-inline:24px}
+.art,.kitcard img.art,.more.covers a img.art{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:contain;margin:0 0 20px;padding:14px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(27,29,33,.5),rgba(27,29,33,.5)),#1B1D21 url(/images/topo-lines-graphite.svg) 30% 20%/900px auto}
+.items>.item h3{order:1;font:500 16px/22px var(--f-body);color:#FFA36C;margin-block:0 6px}
+.items>.item .does,.kitcard b,.more.covers a b{font:400 25px/1.22 var(--f-display);color:#F6F0E8;margin-block:0 10px;text-wrap:balance}
+.items>.item .does{order:2}
+.items>.item .what{order:3;font-size:16px;line-height:24px;color:#D2CBC2;margin-block:0 6px}
+.items>.item .inside{order:4}
+.items>.item .btn{order:5;margin-top:auto;align-self:flex-start}
+.kitcard b,.more.covers a b{font-size:22px;margin-bottom:8px}
+.more.covers a .best{top:16px;right:16px;z-index:1;box-shadow:none}
+.kitcard span,.more.covers a span.nm{text-align:left;align-self:flex-start;justify-self:start;padding:0;font:500 15px/21px var(--f-body);color:#FFA36C}
+.pbs .item.pb,.more.covers a.pb-link{border:1.5px solid transparent;box-shadow:none;background:linear-gradient(#26282D,#26282D) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
+.free-s .items>.item.free,.free-s .items>.item.free:first-child{display:flex;flex-direction:column;border:1px solid var(--edge);background:#363940;grid-template-columns:none}
+.free-s .items>.item.free h3{font:500 16px/22px var(--f-body)}
+.free-s .items>.item.free .btn{margin-top:auto}
+.free-s .what{padding-bottom:12px}
+.pbs .art{aspect-ratio:52/29}
+.pbs .item.pb .does{font-size:clamp(27px,2.5vw,32px)}
+.items.kits,.pbs,.free-s .items{align-items:stretch}
+.fmt-in{font-size:15px;color:#B9B2A9}
+@media (min-width:701px){
+  .free-s .items{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .free-s .items>.item.free{grid-column:span 2}.free-s .items>.item.free:nth-child(n+4){grid-column:span 3}
+  .free-s .items>.item:nth-child(n+4) .art{aspect-ratio:21/9}
+  .more.covers a.pb-link{display:grid;grid-template-columns:minmax(0,360px) 1fr;grid-template-rows:1fr auto auto 1fr;padding:0 !important}
+  .more.covers a.pb-link .art{grid-row:1/5;margin:0;height:100%}
+  .more.covers a.pb-link b{grid-row:2;font-size:28px}.more.covers a.pb-link .nm{grid-row:3}
+}
 .item .inside{margin-block:6px 12px}
 .pbs .item.pb .inside{margin-block:12px 18px}
 .inside summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#FFA36C;font-weight:500}
@@ -196,18 +214,12 @@ footer.site .fbrand::after{content:"";width:min(1000px,100%);aspect-ratio:1100/1
 .inside[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .inside[open]>:not(summary){text-align:left}
 .item .inside p,.item .inside ul{margin-bottom:12px}
-.pbs .item.pb .btn{align-self:center;margin-top:auto}
-.items.kits>.item{position:relative;overflow:hidden;padding:26px 24px 24px;gap:6px}
-.items.kits>.item h3{font-size:25px}
-.items.kits>.item .btn{margin-top:auto}
-.items.kits,.pbs{align-items:stretch}
-.free-s .peek.grow{border:0;background:none;aspect-ratio:auto}
-.free-s .peek.grow img{width:100%;height:auto;display:block}
 .whyd{border-top:1px solid var(--edge)}
 .whyd .why{padding:0 0 12px;background:none;border:0}
 .whyd .why::before{display:none}
-@media (max-width:700px){.item .hook{font-size:17px;line-height:25px}}
 @media (prefers-reduced-motion:reduce){.inside summary::after{transition:none}}
+
+@media (max-width:700px){.more.covers a.pb-link .art{order:-1}.more.covers a .best{position:static;align-self:flex-start;margin:0 24px 12px}}
 
 /* ---- 19. The live "You" map (homepage). Lines are drawn by owner-map.js ---- */
 body #problem .pb-top{flex-direction:column;align-items:center;gap:20px}
