@@ -177,7 +177,7 @@ footer.site,body footer.site{border-radius:0}
    Pictures come from make_product_art.py in Drive. ---- */
 .items>.item,.kitcard,.more.covers a{position:relative;overflow:hidden;padding:0 0 24px !important;gap:0 !important;text-align:left;background:#363940;border:1px solid var(--edge)}
 .items>.item{display:flex;flex-direction:column}
-.kitcard,.more.covers a{display:flex;flex-direction:column}
+.kitcard,.more.covers a{display:flex;flex-direction:column;align-items:flex-start}
 .items>.item>:not(.art),.kitcard>:not(.art),.more.covers a>:not(.art):not(.best){margin-inline:24px}
 .art,.kitcard img.art,.more.covers a img.art{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:contain;margin:0 0 20px;padding:14px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(27,29,33,.5),rgba(27,29,33,.5)),#1B1D21 url(/images/topo-lines-graphite.svg) 30% 20%/900px auto}
 .items>.item h3{order:1;font:500 16px/22px var(--f-body);color:#FFA36C;margin-block:0 6px}
