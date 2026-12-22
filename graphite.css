@@ -249,6 +249,8 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 .owner-switch.new button[aria-pressed=false]{animation:owner-nudge 2.2s ease-in-out infinite}
 @keyframes owner-nudge{50%{box-shadow:inset 0 0 0 1.5px #FFA36C,0 0 0 6px rgba(255,163,108,.2)}}
 .owner-fig figcaption{color:#F6F0E8;font-size:20px;line-height:30px;text-align:center;max-width:34em;min-height:60px;text-wrap:balance}
+.story-top .inner p.more-alex{margin:20px 0 0}
+.more-alex a{color:var(--peach);text-underline-offset:4px}
 .pstat-lead{margin:28px auto 20px;text-align:center;font:400 clamp(23px,2.4vw,28px)/1.3 var(--f-display);color:#F6F0E8}
 @media (max-width:700px){
   #owner-map{height:430px}
