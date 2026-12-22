@@ -162,7 +162,7 @@ footer.site,body footer.site{border-radius:0}
 .soil span{color:#D2CBC2;font-size:16px;line-height:23px}
 .soil figcaption{margin:18px auto 0;max-width:46em;text-align:center;color:#D2CBC2;font-size:16px;line-height:25px}
 @media (max-width:700px){
-  .soil .roots{height:500px;right:-34px}.soil ol{height:500px;padding-top:50px}
+  .soil .roots{height:500px;right:4px}.soil ol{height:500px;padding-top:50px}
   .soil li{padding:0 44% 0 16px}.soil b{font-size:22px}.soil span{font-size:14px;line-height:19px}
 }
 
@@ -323,4 +323,24 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 
 /* The Best value tag on every Playbook card */
 .item.pb .best,.buy.pb .best{position:absolute;top:14px;left:14px;right:auto;z-index:2;margin:0 !important;padding:8px 14px;border:0;border-radius:99px;background:#F6F0E8;color:#2A2C31;font:500 14px/18px var(--f-body);letter-spacing:0;text-transform:none;box-shadow:none;animation:none}
-@media (max-width:700px){.item.pb .best,.buy.pb .best{top:10px;left:10px;padding:4px 10px;font-size:12.5px}}
+/* on phones the tag sits between the picture and the name, so it never covers the picture */
+@media (max-width:700px){
+  .item.pb .art,.buy.pb .art{order:-1;margin-bottom:0}
+  .item.pb .best,.buy.pb .best{position:static;align-self:flex-start;order:0;margin:18px 24px 0 !important;padding:5px 12px;font-size:14px}
+  .item.pb h3{margin-top:14px}.buy.pb .buy-words{padding-top:14px}
+}
+
+/* Small print on the forms sits on the page, not in a patch of its own */
+.trust:where(p){background:none !important;padding:0 !important;border:0}
+/* Room between a closing banner's heading and its words */
+.cta-band h2,.final h2{margin-bottom:10px}
+/* Questions open with the same plus and minus as the homepage */
+.faq-s summary{list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-s summary::-webkit-details-marker{display:none}
+.faq-s summary::after{content:"+";flex:none;color:#FFA36C;font-size:22px;line-height:1.1}
+.faq-s details[open]>summary::after{content:"\2212"}
+@media (max-width:700px){.peek-row,.peek-row.two{scroll-padding-inline:20px;margin-inline:0 !important;padding-inline:20px !important}main.sc{margin-inline:12px !important;width:auto}}
+
+/* Even spacing on phones */
+.pstat-lead,.owner-fig figcaption,.buy .what,.items>.item .what{text-wrap:balance}
+@media (max-width:700px){.rl .season,.rl .disc-s,.rl .alex-s,.rl .final{margin-top:24px !important}.rl .season{padding-block:36px}}
