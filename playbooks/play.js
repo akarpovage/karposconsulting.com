@@ -29,7 +29,8 @@ const board = (el, body, label, close) => { el.innerHTML = `<svg viewBox="${clos
 // form pieces that save as you type
 const field = (data, key, label, place = '', type = 'text', changed) => { const box = make(type == 'area' ? 'textarea' : 'input', {value: data[key] ?? '', placeholder: place, oninput: e => { data[key] = e.target.value; changed(); }}); if (type != 'area') box.type = type; if (type == 'number') { box.min = 0; box.step = 'any'; box.inputMode = 'decimal'; } return make('label', {}, label, box); };
 const pick = (options, value, changed, label) => { const g = make('div', {className:'seg', role:'group', 'aria-label':label}); options.forEach(([v, t]) => g.append(make('button', {type:'button', textContent:t, 'aria-pressed':String(v === value), onclick: e => { g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); e.target.setAttribute('aria-pressed', 'true'); changed(v); }}))); return g; };
-const button = (t, go, cls = 'line') => make('button', {type:'button', className:'btn ' + cls, textContent:t, onclick:go});
+// Buttons are sunset. Only the quiet ones (going back, clearing, starting over) stay outlined.
+const button = (t, go, cls = /^(Back|Clear|Start over|Pause)/.test(t) ? 'line' : 'sun') => make('button', {type:'button', className:'btn ' + cls, textContent:t, onclick:go});
 const note = t => make('p', {className:'note', innerHTML:t});
 
 // ====================================================== START STRONG: build the shop
