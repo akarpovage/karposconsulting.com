@@ -388,6 +388,6 @@ none.hidden=shown>0;if(rail)rail.scrollLeft=0;if(window.kTrack)kTrack('kit_filte
 </script>
 <script src="/product-motion.js" defer></script>
 <!-- A link to one product (like #playbook-run-smoother) opens its details -->
-<script>(function(){function open(){var card=location.hash&&document.getElementById(location.hash.slice(1)),more=card&&card.querySelector("details.inside");if(more)more.open=true;}open();addEventListener("hashchange",open);})();</script>
+<script>(function(){function open(){var card=location.hash&&document.getElementById(location.hash.slice(1)),more=card&&card.matches(".item")&&card.querySelector("details.inside");if(more)more.open=true;}open();addEventListener("hashchange",open);})();</script>
 </body>
 </html>
