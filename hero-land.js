@@ -46,15 +46,19 @@
     for (var i = 1; i <= 16; i++) crown.push({ x: Math.sin(i / 7) * 2.5, y: 4 - i * 5.4, up: i - 1, w: 20 + 30 * Math.pow(1 - i / 16, 3.4), far: i * 5.4 });
     limb(crown, 16, up - .04, 80, 17, 10, 3, .08, .5); limb(crown, 13, up - .86, 70, 14, 8.5, 3, .42, .48); limb(crown, 14, up + .84, 72, 14, 8.5, 3, -.4, .48);
     limb(crown, 11, up - 1.18, 58, 9.5, 5.5, 2, .5, .46); limb(crown, 12, up + 1.2, 56, 9.5, 5.5, 2, -.52, .46);
-    limb(roots, 0, .34, 96, 17, 9, 3, .3, .42); limb(roots, 0, Math.PI - .34, 96, 17, 9, 3, -.3, .42); limb(roots, 0, .95, 66, 14, 7.5, 3, .2, .46); limb(roots, 0, Math.PI - .95, 66, 14, 7.5, 3, -.2, .46); limb(roots, 0, Math.PI / 2 + .05, 58, 14, 7, 2, 0, .44);
+    // six strong roots in a fan that never cross, each with one small side root that fades into the soil, plus a short one in front
+    var strong = []; [[.2, 150, -.12], [.5, 158, -.36], [.94, 146, -.74]].forEach(function (f) { [1, -1].forEach(function (d) {
+      var turn = function (a) { return d > 0 ? a : Math.PI - a; }, first = roots.length; limb(roots, 0, turn(f[0]), f[1] * (d > 0 ? 1 : 1.06), 17, 1.5, 0, f[2] * d, 0); strong.push(roots.length - 1);
+      limb(roots, first + 11, turn(f[0] + .5), 34, 6.5, 2, 0, -.2 * d, 0); for (var n = strong[strong.length - 1] + 1; n < roots.length; n++) roots[n].small = true;
+    }); });
+    limb(roots, 0, Math.PI / 2 + .12, 62, 13, 3, 0, -.25, 0);
     var ends = crown.filter(function (p) { return p.far > 128 && p.w < 6; }), fruit = [];
     ends.slice().sort(function (a, b) { return (a.x * 3.7 + a.y) % 7 - (b.x * 3.7 + b.y) % 7; }).forEach(function (p) { if (fruit.length < 9 && fruit.every(function (f) { return Math.hypot(f.x - p.x, f.y - p.y) > 60; })) { p.glow = 0; fruit.push(p); } });
     // the leaves: a solid crown against the sunset, built from small leaves gathered around the ends of the limbs
     var clumps = []; crown.forEach(function (p, i) { var many = p.end ? 80 : p.far > 112 ? 7 : 0, wide = p.end ? 33 : 20; for (var k = 0; k < many; k++) { var a = random() * 6.28, d = Math.pow(random(), .62) * wide; clumps.push([p.x + Math.cos(a) * d * 1.12, p.y - 4 + Math.sin(a) * d * .8, 1.5 + random() * 3.1 * (1.25 - d / wide * .7), random() * 3.1]); } });
     roots.forEach(function (p) { p.tail = 0; }); for (var n = roots.length - 1; n > 0; n--) { var q = roots[roots[n].up]; q.tail = Math.max(q.tail, roots[n].tail + roots[n].far - q.far); }      // how much root is left before the tip, so every tip can fade into the earth
     var tips = [], joins = []; roots.forEach(function (p, i) { if (p.end) tips.push(i); });
-    // the roots that run on into the map lines: long ones, spread out from each other
-    tips.slice().sort(function (a, b) { return roots[b].far - roots[a].far; }).forEach(function (i) { if (joins.length < 11 && joins.every(function (j) { return Math.hypot(roots[i].x - roots[j].x, roots[i].y - roots[j].y) > 30; })) joins.push(i); });
+    joins = strong;   // the strong roots run on into the map lines
     joins.forEach(function (i) { for (var k = i, n = 0; k > 0 && n < 26; n++, k = roots[k].up) roots[k].tail = 200; });
     return { crown: crown, roots: roots, fruit: fruit, clumps: clumps, tips: tips, joins: joins, high: Math.max.apply(0, crown.map(function (p) { return p.far; })), deep: Math.max.apply(0, roots.map(function (p) { return p.far; })) };
   }
@@ -79,7 +83,7 @@
     for (var r = 0; r < 14; r++) {
       var t = r / 13, x; c.beginPath(); c.moveTo(-10, H + 10); for (x = -10; x <= W + 14; x += 12) c.lineTo(x, row(x, r, time)); c.lineTo(W + 14, H + 10); c.closePath(); c.fillStyle = rgb([Math.round(36 - 14 * t), Math.round(34 - 11 * t), Math.round(38 - 12 * t)]); c.fill();
       c.beginPath(); for (x = -10; x <= Math.min(W + 14, grown * (W + 30)); x += 12) x < 0 ? c.moveTo(x, row(x, r, time)) : c.lineTo(x, row(x, r, time));
-      if (r % 3 == 0) { c.strokeStyle = rgb(mix(PEACH, CORAL, t * 1.3), .95 - .5 * t); c.lineWidth = r ? 1.7 : 2.2; } else { c.strokeStyle = rgb([140, 155, 175], .3); c.lineWidth = 1; } c.stroke();
+      if (r % 3 == 0) { c.strokeStyle = r ? rgb([190, 182, 180], .42) : rgb(PEACH, .8); c.lineWidth = 1.5; } else { c.strokeStyle = rgb([140, 155, 175], .3); c.lineWidth = 1; } c.stroke();
     }
   }
   // ---------- the land in 3D ----------
@@ -87,7 +91,7 @@
   // so the tree always stands on the ground. The mountains behind it are painted in paintSky.
   var HEIGHT = [
     "float hills(vec2 p){p+=.9*sin(p.yx*.33+vec2(.4,1.7));",
-    " return 1.35*(.34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.2*sin(p.x*.47-p.y*.29+2.2)+.13*sin(p.x*.71+p.y*.63+.7)+.08*sin(p.x*1.31-p.y*.93+5.));}",
+    " return 1.35*(.34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.14*sin(p.x*.47-p.y*.29+2.2)+.05*sin(p.x*.71+p.y*.63+.7));}",
     "float far(float z){return smoothstep(45.,112.,z);}",
     "float level_(float z){return mix(.0,rest,smoothstep(12.,60.,z));}",
     "vec2 onMap(vec2 p){return vec2(mapSize.x*.5+lens*p.x/p.y,mapSize.y-skyline-lens*(eye-level_(p.y))/p.y)/mapSize;}",   // the root map is laid over the ground, so roots follow every rise and dip
@@ -95,7 +99,7 @@
     "float ground_(vec2 p){float k=length(p-tree)/9.,side=(p.x/p.y-tree.x/tree.y)*lens/spread,near_=exp(-side*side*side*side)*smoothstep(5.,9.,p.y),h=hills(p);",
     " h=mix(h,level_(p.y)+.42*hills(p*vec2(1.5,.8)+3.),near_*.93*(1.-smoothstep(60.,80.,p.y)));return mix(h,rest,exp(-k*k*2.));}"
   ].join("\n");
-  function hillsAt(x, z) { var a = x + .9 * Math.sin(z * .33 + .4), b = z + .9 * Math.sin(x * .33 + 1.7); return 1.35 * (.34 * Math.sin(a * .23 + b * .11 + 1.3) + .27 * Math.sin(a * -.17 + b * .31 + 4.1) + .2 * Math.sin(a * .47 - b * .29 + 2.2) + .13 * Math.sin(a * .71 + b * .63 + .7) + .08 * Math.sin(a * 1.31 - b * .93 + 5)); }
+  function hillsAt(x, z) { var a = x + .9 * Math.sin(z * .33 + .4), b = z + .9 * Math.sin(x * .33 + 1.7); return 1.35 * (.34 * Math.sin(a * .23 + b * .11 + 1.3) + .27 * Math.sin(a * -.17 + b * .31 + 4.1) + .14 * Math.sin(a * .47 - b * .29 + 2.2) + .05 * Math.sin(a * .71 + b * .63 + .7)); }
   var EYE = 2.2, NEAR = 5, FAR = 118, COLS = 230, ROWS = 150, land3d = null, view = {}, waves = [[0, 0, -99], [0, 0, -99]], nextWave = 3.4, mouse = { x: 0, z: 0, on: 0, want: 0 };
   function build3d() {
     var c = document.createElement("canvas"), gl = c.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
@@ -110,14 +114,14 @@
       "void main(){vec2 p=world.xz;float f=far(p.y),h=ground_(p),e=.05+.012*p.y;",
       " vec3 n=normalize(vec3(h-ground_(p+vec2(e,0.)),e,h-ground_(p+vec2(0.,e))));vec3 toEye=normalize(vec3(-world.x,eye-h,-p.y));",
       " vec2 uv=onMap(p);vec4 wood=texture2D(roots,uv);float soft=texture2D(glow,uv).r,age=wood.g/max(wood.r,.01),up=smoothstep(age-.06,age+.01,grown*1.08),warm=soft*smoothstep(0.,1.,grown),round_=texture2D(tube,uv).r*up;",
-      " float level=h*mix(mix(11.,5.6,smoothstep(7.,34.,p.y)),2.2,f)-time*.11,thin=line(level,.7),bold=line(level/4.,1.25),which=mod(floor(level/4.+.5),2.);",
+      " float level=h*mix(mix(11.,5.6,smoothstep(7.,34.,p.y)),2.2,f)-time*.11,thin=line(level,.7),bold=line(level/4.,1.25);",
       " vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-1.,1.,p.x/p.y*2.2+.2*sin(p.y*.3)));",
       " float rim=pow(1.-clamp(dot(n,toEye),0.,1.),3.),slope=clamp(n.z*.9+n.x*sign(tree.x-p.x)*.5,0.,1.);",       // crests catch the sunset, and so do slopes that face it
       " vec3 c=mix(vec3(.098,.102,.118),vec3(.15,.125,.14),smoothstep(8.,45.,p.y));",
       " c+=sunset*(rim*.2+slope*.1)*smoothstep(4.,30.,p.y);",
-      " float show=1.-.85*smoothstep(50.,108.,p.y);c=mix(c,vec3(.29,.172,.184),f);",
-      " c+=vec3(.96,.94,.91)*thin*.17*show;",
-      " c=mix(c,mix(vec3(.62,.6,.6),sunset,which),bold*mix(.35,.75,which)*show);",
+      " float show=1.-.94*smoothstep(26.,84.,p.y);c=mix(c,vec3(.29,.172,.184),f);",
+      " c+=vec3(.96,.94,.91)*thin*.09*show;",
+      " c=mix(c,vec3(.66,.63,.63),bold*.36*show);",
       " float wave=ring(waveA)*.8+ring(waveB)*1.25,hover=mouse.z*exp(-dot(p-mouse.xy,p-mouse.xy)/(6.+p.y*p.y*.022));",
       " c=mix(c,mix(sunset,vec3(1.,.75,.54),.45),clamp(wave*(thin*.85+bold*1.1+.1),0.,.95));c=mix(c,sunset,clamp(hover*(thin*.75+bold*.9+.09),0.,.9));",
       // The roots are part of the ground. Each one is a rounded ridge lit by the sun behind it. Soil covers its edges, more in some
@@ -155,7 +159,7 @@
   function bury() {
     if (!land3d) return; var gl = land3d.gl, a = layer(), b = layer(), w = canvas.width, h = land3d.c.height;
     a.c.width = w; a.c.height = h; a.p.setTransform(sharp, 0, 0, sharp, 0, -view.top * sharp); limbs(a.p, tree.roots, 1e9, function (p) { return [255, Math.round(p.far / tree.deep * 255), Math.round(Math.min(1, p.tail / 78) * 255)]; });
-    function base(c, color, part) { c.fillStyle = rgb(color); c.beginPath(); c.ellipse(S.x, ground + 1, 33 * S.size * part, 11 * S.size * part, 0, 0, 7); c.fill(); }      // the foot of the trunk swells out of the ground
+    function base(c, color, part) { c.fillStyle = rgb(color); c.beginPath(); c.ellipse(S.x, ground + 1, 21 * S.size * part, 8 * S.size * part, 0, 0, 7); c.fill(); }      // the foot of the trunk swells out of the ground
     base(a.p, [255, 0, 255], 1);
     // the rounded shape of each root: brighter toward the middle
     var tube = layer(); tube.c.width = w; tube.c.height = h; tube.p.setTransform(sharp, 0, 0, sharp, 0, -view.top * sharp); tube.p.fillStyle = "#000"; tube.p.fillRect(0, 0, W, H);
@@ -184,7 +188,7 @@
   // ---------- where the roots become map lines ----------
   // Every joined root tip runs on across the ground until it meets one of the moving map lines, then travels along it.
   // It holds on to that line as the line moves. When the line has moved too far away, it lets go and takes the next one.
-  var ties = [], STEP = 5, LONG = 96, tieAge = 0;
+  var ties = [], STEP = 5, LONG = 190, tieAge = 0;
   function depthAt(y) { var d = view.depth, i = Math.max(0, Math.min(d.length - 1.01, (y - view.skyline) * 2)), k = Math.floor(i); return d[k] + (d[k + 1] - d[k]) * (i - k); }
   function levelAt(u, v) { var z = depthAt(v), x = (u - W / 2) * z / view.lens, near = 11 + (5.6 - 11) * smooth(7, 34, z), f = smooth(45, 112, z); return groundAt(x, z) * (near + (2.2 - near) * f); }
   function onGround(u, v) { var z = depthAt(v), x = (u - W / 2) * z / view.lens, y = view.skyline + view.lens * (EYE - groundAt(x, z) - swellAt(u, v)) / z, seen = 1; for (var i = 1; i < 12; i++) { var n = z + (Math.max(NEAR, z * .45) - z) * i / 12; if (view.skyline + view.lens * (EYE - groundAt(x * n / z, n)) / n < y - 4) { seen = 0; break; } } return { spot: [u, y], show: seen }; }
@@ -193,16 +197,22 @@
   function trace(tie, time) {
     var p = at(tree.roots[tie.tip]), u = p[0], v = p[1], a = tie.angle, out = [], goal = tie.line * 4 + time * .11, k;
     for (k = 0; k < LONG; k++) {
-      var gx = (levelAt(u + 2, v) - levelAt(u - 2, v)) / 4, gy = (levelAt(u, v + 2) - levelAt(u, v - 2)) / 4, g = Math.hypot(gx, gy) || 1e-6, off = goal - levelAt(u, v), tx = -gy / g, ty = gx / g, hold = smooth(0, 13, k), pull;
+      var gx = (levelAt(u + 2, v) - levelAt(u - 2, v)) / 4, gy = (levelAt(u, v + 2) - levelAt(u, v - 2)) / 4, g = Math.hypot(gx, gy) || 1e-6, off = goal - levelAt(u, v), tx = -gy / g, ty = gx / g, hold = smooth(0, 24, k), pull;
       if (tx * tie.side < 0) { tx = -tx; ty = -ty; } pull = Math.max(-1.3, Math.min(1.3, off / g / 22));
       var dx = tx + gx / g * pull, dy = ty + gy / g * pull, l = Math.hypot(dx, dy) || 1, wx = Math.cos(a) * (1 - hold) + dx / l * hold, wy = Math.sin(a) * (1 - hold) + dy / l * hold, w = Math.atan2(wy, wx), turn = Math.atan2(Math.sin(w - a), Math.cos(w - a));
-      a += Math.max(-.16, Math.min(.16, turn)); if (k > 16 && Math.cos(a) * tie.side < -.25) break; u += Math.cos(a) * STEP; v += Math.sin(a) * STEP; if (v < view.skyline + 14 || v > H + 60 || u < -40 || u > W + 40) break;
+      a += Math.max(-.09, Math.min(.09, turn)); if (k > 24 && Math.cos(a) * tie.side < -.1) break; u += Math.cos(a) * STEP; v += Math.sin(a) * STEP; if (v < view.skyline + 14 || v > H + 60 || u < -40 || u > W + 40) break;
       out.push(onGround(u, v));
     }
     return out;
   }
   // the flat version for slow devices: ease from the root tip onto the nearest bright line
   function traceFlat(tie, time) { var p = at(tree.roots[tie.tip]), best = 3, gap = 1e9, out = [], r, k; for (r = 3; r < 14; r += 3) { var d = Math.abs(row(p[0] + tie.side * 90, r, 0) - p[1] - 26); if (d < gap) { gap = d; best = r; } } for (k = 1; k < LONG; k++) { var t = smooth(0, 34, k), dir = Math.cos(tie.angle) * (1 - t) + tie.side * t, x = (out.length ? out[out.length - 1].spot[0] : p[0]) + dir * STEP, y = p[1] + Math.sin(tie.angle) * STEP * Math.min(k, 14); out.push({ spot: [x, y + (row(x, best, time) - y) * t], show: 1 }); } return out; }
+  function tidy(path, others) {
+    for (var k = 0; k < path.length; k++) { var p = path[k]; if (p.show < .5) break; if (k > 3 && others.some(function (o) { return o.some(function (q, n) { return Math.abs(q.spot[0] - p.spot[0]) < 6 && Math.abs(q.spot[1] - p.spot[1]) < 5; }); })) { k++; break; } }
+    return path.slice(0, k);
+  }
+  function reach_(tie, others) { var full = tidy(tie.path, others), goal = Math.min(full.length, tie.goal || full.length); tie.shown = tie.shown == null ? goal : tie.shown + Math.max(-3, Math.min(3, goal - tie.shown)); return tie.path.slice(0, Math.round(tie.shown)); }
+  function roots_(tie) { var list = [], i = tie.tip; for (var n = 0; n < 16 && i > 0; n++) { list.push({ spot: land3d ? tree.roots[i].spot : at(tree.roots[i]) }); i = tree.roots[i].up; } return list; }
   function pickLine(tie, time) { var p = at(tree.roots[tie.tip]), here = levelAt(p[0] + Math.cos(tie.angle) * 45 + tie.side * 30, Math.min(H + 40, p[1] + Math.sin(tie.angle) * 45)); return Math.round((here - time * .11) / 4 - .2); }
   function join(time) {
     ties = tree.joins.map(function (i) { var a = heading(i), t = { tip: i, angle: a, side: Math.cos(a) + tree.roots[i].x * .004 < 0 ? -1 : 1, fade: 1, old: null }; if (land3d) t.line = pickLine(t, time); t.path = land3d ? trace(t, time) : traceFlat(t, time); return t; });
@@ -210,13 +220,13 @@
   function hold(time, pause) {
     tieAge += pause; if (tieAge < 28) return;
     ties.forEach(function (t) {
-      if (!land3d) { t.path = ease(t.path, traceFlat(t, time)); return; }
-      var line = pickLine(t, time), fresh = false; if (t.fade >= 1 && Math.abs(line - t.line) >= 1) { t.old = { tip: t.tip, angle: t.angle, side: t.side, line: t.line, path: t.path, far: t.far }; t.far = 0; t.line = line; t.fade = 0; fresh = true; }
-      t.fade = Math.min(1, t.fade + tieAge / 2600); if (t.old) { if (t.fade >= 1) t.old = null; else t.old.path = ease(t.old.path, trace(t.old, time)); } t.path = fresh ? trace(t, time) : ease(t.path, trace(t, time));
+      if (!land3d) { t.path = ease(t.path, traceFlat(t, time), t); return; }
+      var line = pickLine(t, time), fresh = false; if (t.fade >= 1 && Math.abs(line - t.line) >= 1) { t.old = { tip: t.tip, angle: t.angle, side: t.side, line: t.line, path: t.path, far: t.far, shown: t.shown, goal: t.goal }; t.far = 0; t.shown = null; t.goal = 0; t.line = line; t.fade = 0; fresh = true; }
+      t.fade = Math.min(1, t.fade + tieAge / 2600); if (t.old) { if (t.fade >= 1) t.old = null; else t.old.path = ease(t.old.path, trace(t.old, time), t.old); } t.path = fresh ? trace(t, time) : ease(t.path, trace(t, time), t);
     }); tieAge = 0;
   }
   // when a line changes shape suddenly, the strand slides to its new place instead of jumping
-  function ease(old, now) { return now.map(function (p, k) { var o = old[k]; return o ? { spot: [o.spot[0] + (p.spot[0] - o.spot[0]) * .14, o.spot[1] + (p.spot[1] - o.spot[1]) * .14], show: p.show } : p; }); }
+  function ease(old, now, tie) { tie.goal = now.length; return now.map(function (p, k) { var o = old[k]; return o ? { spot: [o.spot[0] + (p.spot[0] - o.spot[0]) * .14, o.spot[1] + (p.spot[1] - o.spot[1]) * .14], show: p.show } : p; }).concat(old.slice(now.length, Math.max(now.length, Math.ceil(tie.shown || 0)))); }
   function paintTies(c, grown) {
     var out = Math.max(0, Math.min(1, (grown - .75) * 4)); if (!out) return; c.lineCap = c.lineJoin = "round";
     function strand(tie, path, strength) {
@@ -224,10 +234,11 @@
       // one unbroken stroke, bright where it leaves the root and fading out along the map line
       var all = up.map(function (p) { return { spot: land3d ? p.spot : at(p), show: land3d ? p.show : 1 }; }).concat(path), from = all[0].spot, far = 40, on = false;
       all.forEach(function (p) { far = Math.max(far, Math.hypot(p.spot[0] - from[0], p.spot[1] - from[1])); }); tie.far = tie.far ? tie.far + (far - tie.far) * .05 : far;
-      var g = c.createRadialGradient(from[0], from[1], 0, from[0], from[1], tie.far * out + 1); g.addColorStop(0, rgb(PEACH, 0)); g.addColorStop(.14, rgb(PEACH, .9 * strength)); g.addColorStop(.5, rgb(mix(PEACH, CORAL, .55), .85 * strength)); g.addColorStop(1, rgb(CORAL, 0));
+      var g = c.createRadialGradient(from[0], from[1], 0, from[0], from[1], tie.far * out + 1); g.addColorStop(0, rgb(PEACH, 0)); g.addColorStop(.1, rgb(PEACH, .9 * strength)); g.addColorStop(.66, rgb(mix(PEACH, CORAL, .6), .82 * strength)); g.addColorStop(1, rgb(CORAL, 0));
       c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); all.forEach(function (p) { if (p.show < .5) { on = false; return; } if (on) c.lineTo(p.spot[0], p.spot[1]); else c.moveTo(p.spot[0], p.spot[1]); on = true; }); c.stroke();
     }
-    ties.forEach(function (t) { if (t.old) strand(t.old, t.old.path, 1 - t.fade); strand(t, t.path, t.fade); });
+    var laid = ties.map(roots_);
+    ties.forEach(function (t, i) { var others = laid.filter(function (o, n) { return n != i; }); t.seen = reach_(t, others); if (t.old) strand(t.old, reach_(t.old, others), 1 - t.fade); strand(t, t.seen, t.fade); laid.push(t.seen); });
   }
   // Which spot on the ground is under the cursor
   function spotAt(event) { var box = canvas.getBoundingClientRect(), y = event.clientY - box.top - view.skyline, z = y < 8 ? 90 : Math.min(90, view.lens * EYE / y); return { x: (event.clientX - box.left - W / 2) * z / view.lens, z: z, ground: y > 0 }; }
@@ -247,7 +258,7 @@
     c.globalCompositeOperation = "source-atop"; c.fillStyle = foot; c.fillRect(S.x - 60 * S.size, ground - 62 * S.size, 120 * S.size, 100 * S.size); c.globalCompositeOperation = "source-over";
     var melt = c.createLinearGradient(0, ground - 9 * S.size, 0, ground + 5 * S.size); melt.addColorStop(0, "rgba(0,0,0,0)"); melt.addColorStop(1, "#000");      // the foot of the trunk melts into the ground
     c.globalCompositeOperation = "destination-out"; c.fillStyle = melt; c.fillRect(S.x - 60 * S.size, ground - 9 * S.size, 120 * S.size, 60 * S.size); c.globalCompositeOperation = "source-over";
-    if (!land3d) limbs(c, tree.roots, grown * tree.deep, function (p) { return mix(mix(CORAL, PEACH, p.far / tree.deep * 1.4), [30, 29, 33], 1 - p.tail / 60); });
+    if (!land3d) limbs(c, tree.roots.map(function (p) { return p.small ? { up: -1, x: p.x, y: p.y } : p; }), grown * tree.deep, function (p) { return mix(mix(CORAL, PEACH, p.far / tree.deep * 1.4), [30, 29, 33], 1 - p.tail / 60); });
     if (swell) { c.fillStyle = rgb(NIGHT); leaves(c, swell); }
   }
   function paintFruit(c, grown) {
@@ -258,7 +269,7 @@
   }
   // One light: in along a map line, up the root it joins, through the trunk, out to a fruit
   function light(from) {
-    var tie = ties.filter(function (t) { return t.tip == from; })[0], reach = tie ? Math.floor(tie.path.length * .62) : 0, path = [], n, i = from, up = [], goal = tree.fruit[Math.floor(Math.random() * tree.fruit.length)], j = tree.crown.indexOf(goal);
+    var tie = ties.filter(function (t) { return t.tip == from; })[0], reach = tie ? Math.floor((tie.seen || tie.path).length * .62) : 0, path = [], n, i = from, up = [], goal = tree.fruit[Math.floor(Math.random() * tree.fruit.length)], j = tree.crown.indexOf(goal);
     for (n = reach; n >= 0; n--) path.push({ tie: tie, k: n, w: 5 });
     while (i >= 0) { path.push(tree.roots[i]); i = tree.roots[i].up; } while (j >= 0) { up.unshift(tree.crown[j]); j = tree.crown[j].up; } lights.push({ path: path.concat(up), below: path.length, at: 0, goal: goal });
   }
