@@ -6,7 +6,8 @@
    The map lines are separate: they drift slowly across the hills behind
    and never touch the mound. Every few seconds a soft wave of color
    rolls out over the hills. The land lights up under the cursor, and a
-   tap or click sends a wave from that spot and more light up the roots. Light in the roots makes the fruit glow.
+   tap or click sends a wave from that spot and more light up the roots.
+   Light in the roots makes the fruit glow.
    Used by index.html. The space it sits in is set by .hero in
    graphite.css, section 4. Phones and browsers that can't draw in 3D get
    flat map lines instead. If this file can't run, a plain sunset shows.
@@ -24,7 +25,7 @@
      On wide screens the tree stands to the right of the words. On narrower ones it stands under the button. */
   function setup(w) {
     if (w < 700) return { x: w / 2, size: .58, land: 186 }; if (w < 1200) return { x: w / 2, size: .66, land: 204 };
-    var size = Math.min(1.08, .82 + (w - 1200) / 240 * .18); return { x: Math.max(w / 2 + 318 + 157 * size, w * .79), size: size, land: 216 };
+    var size = Math.min(1.24, 1 + (w - 1200) / 240 * .24); return { x: Math.min(w * .755, w / 2 + 500), size: size, land: Math.round(196 + 20 * size) };
   }
 
   var CORAL = [232, 80, 74], PEACH = [255, 163, 108], CREAM = [255, 206, 168], SAND = [246, 240, 232], NIGHT = [22, 20, 24];
@@ -77,7 +78,8 @@
     var c = sky.p, g; c.setTransform(sharp, 0, 0, sharp, 0, 0); c.clearRect(0, 0, W, H);
     g = c.createLinearGradient(0, ground - 250, 0, ground + 30); g.addColorStop(0, rgb(CORAL, 0)); g.addColorStop(.35, rgb(CORAL, .1)); g.addColorStop(.7, rgb(CORAL, .42)); g.addColorStop(.9, rgb([246, 118, 88], .8)); g.addColorStop(1, rgb(PEACH, 1)); c.fillStyle = g; c.fillRect(0, 0, W, H);
     // the sun sits low behind the tree
-    var far = 390 * Math.max(.66, S.size), up = ground - 120 * S.size; g = c.createRadialGradient(S.x, up, 0, S.x, up, far); g.addColorStop(0, rgb([255, 190, 142], .95)); g.addColorStop(.28, rgb([255, 158, 106], .78)); g.addColorStop(.52, rgb([240, 104, 82], .5)); g.addColorStop(.78, rgb(CORAL, .16)); g.addColorStop(1, rgb(CORAL, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var up = ground - 120 * S.size, far = Math.min(390 * Math.max(.66, S.size), up);      // the glow always fades out before the top edge
+    g = c.createRadialGradient(S.x, up, 0, S.x, up, far); g.addColorStop(0, rgb([255, 190, 142], .95)); g.addColorStop(.28, rgb([255, 158, 106], .78)); g.addColorStop(.52, rgb([240, 104, 82], .5)); g.addColorStop(.78, rgb(CORAL, .16)); g.addColorStop(1, rgb(CORAL, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
     var foot = (land3d ? view.skyline : ground) + 12; peaks(c, foot, W < 700 ? 62 : 86, "#7A3B38", rgb([255, 190, 150], .55), .35, 1.25); peaks(c, foot + 8, W < 700 ? 38 : 54, "#4A2C2F", rgb(PEACH, .5), 2.1, 1.2);
   }
   function paintLand(c, time, grown) {

@@ -4,5 +4,16 @@ Disallow: /book.html
 Disallow: /intake.html
 Disallow: /onboarding.html
 Disallow: /thanks/
+Disallow: /playbooks/
+
+# Lets texts and social apps show the link preview for the booking page. These don't list pages in search.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Slackbot-LinkExpanding
+Allow: /
+Disallow: /thanks/
+Disallow: /playbooks/
 
 Sitemap: https://karposconsulting.com/sitemap.xml

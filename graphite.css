@@ -52,6 +52,13 @@ body .hero .copy{position:relative;z-index:1;background:none;border:0;padding-bl
 /* a mountain range at sunset with one strong tree on it, drawn by hero-land.js */
 .hero-land{position:absolute;left:0;bottom:0;width:100%;z-index:0;pointer-events:none}
 /* narrower screens have no room beside the words, so the tree stands under the button */
+/* wide screens: the tree stands on the right, so the words line up on the left with the logo */
+@media (min-width:1200px){
+  body .hero .copy{max-width:var(--max);padding-inline:24px;align-items:flex-start;text-align:left}
+  body .hero h1,body .hero .sub{margin-inline:0}
+  body .hero h1{max-width:12.2em}
+  body .hero .cta-row{justify-content:flex-start}
+}
 @media (max-width:1199px){body .hero{padding-block:64px 424px}}
 @media (max-width:700px){body .hero{padding-block:32px 386px}}
 body .ribbon{position:relative;z-index:1}
