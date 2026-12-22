@@ -401,6 +401,10 @@ function visible(id){
 const PRE=(()=>{const o={};try{const q=new URLSearchParams(location.search);["firstname","lastname","email","phone","company","website"].forEach(k=>{const v=(q.get(k)||"").trim().slice(0,120);if(v)o[k]=v;});}catch(e){}return o;})();
 // referral link (?ref=name, or saved from an earlier visit): answer "how did you hear" for them
 const REF=(()=>{try{const r=(new URLSearchParams(location.search).get("ref")||localStorage.getItem("kp_ref")||"").trim().slice(0,80);return r;}catch(e){return "";}})();
+// answers from the interactive Welcome page (welcome.html), if they came that way in this tab
+const WEL=(()=>{try{const w=JSON.parse(sessionStorage.getItem("kp_welcome"))||{};
+  return {company:String(w.business||"").slice(0,120),need:{"Build Right":"br","Run Smoother":"pm","Grow Smarter":"fa"}[w.service],picks:Array.isArray(w.picks)?w.picks.join(", ").slice(0,200):""};}catch(e){return {};}})();
+if(WEL.company&&!PRE.company)PRE.company=WEL.company;
 if(PRE.firstname)document.getElementById("hello").textContent=`Hi ${PRE.firstname}. Let's figure out what to fix first.`;
 const MIN={you:1.5,wired:1,about:1,goals:2,numbers:1,areas:.5,triage:.5,pm:1.5,fa:1.5,smb:1.5,mp:1.5,wrap:1};
 function render(){
@@ -415,7 +419,12 @@ function render(){
     // fill anything we already know from the booking link (?firstname=&email=...)
     let filled=0;
     Object.entries(PRE).forEach(([id,v])=>{const el=sec.querySelector("#"+id);if(el&&!el.value){el.value=v;filled++;}});
-    if(filled){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in from your booking. Change anything that's off.";sec.children[0].after(n);}
+    if(filled){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in for you. Change anything that's off.";sec.children[0].after(n);}
+    // the service and tasks they picked on the Welcome page
+    let carried=false;
+    if(k==="areas"&&WEL.need){const c=sec.querySelector(`input[name="services_interest"][value="${WEL.need}"]`);if(c){c.checked=true;carried=true;}}
+    if(k==="goals"&&WEL.picks){const el=sec.querySelector("#biggest_bottleneck");if(el&&!el.value){el.value=`These would stop without me: ${WEL.picks}.`;carried=true;}}
+    if(carried){const n=document.createElement("p");n.className="prefilled";n.textContent="Filled in from what you picked on the Welcome page. Change anything that's off.";sec.children[0].after(n);}
     if(REF&&k==="wrap"){const h=sec.querySelector("#heard_about"),r=sec.querySelector("#referred_by");if(h&&!h.value)h.value="Referral";if(r&&!r.value)r.value=REF;}
   }
   sec.hidden=false;

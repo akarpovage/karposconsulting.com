@@ -108,17 +108,14 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 }
 
 /* Meet Alex */
-#meet{align-items:center;text-align:center;gap:20px}
+#meet{align-items:center;justify-content:safe center;text-align:center;gap:20px}
 #meet h2{font-size:clamp(28px,3.6vw,46px)}
-#video{position:relative;width:min(780px,100%,calc((100vh - 390px)*1.78));min-width:min(100%,320px);aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:linear-gradient(110deg,#E8504A,#FFA36C,#E8504A,#FFA36C);background-size:300% 100%;animation:drift 18s linear infinite;color:var(--graphite);display:grid;place-items:center;box-shadow:0 0 120px rgba(232,80,74,.38)}
-@keyframes drift{to{background-position:-300% 0}}
-#play{display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:none;color:var(--graphite);font-weight:500}
-#play span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--graphite)}
-#play small{font-size:14px;font-weight:400;padding:0 12px}
-#play,#caption{grid-area:1/1}
-#caption{padding:0 8%;font:400 clamp(20px,3.1vw,36px)/1.2 Marcellus,Georgia,serif;text-wrap:balance}
-#bar{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--graphite)}
-.playing #play{display:none}
+#intro{width:min(780px,100%);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3.4vw,44px);align-items:center;text-align:left}
+#intro img{width:clamp(130px,19vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 62%}
+#intro div{display:grid;gap:14px}
+#intro .promise{font:400 clamp(21px,2.2vw,28px)/1.2 Marcellus,Georgia,serif;color:var(--peach)}
+#video{width:min(780px,100%,calc((100vh - 390px)*1.78));min-width:min(100%,320px);aspect-ratio:16/9;border-radius:28px;background:#1b1d21;object-fit:cover}
+[hidden]{display:none!important}
 
 /* The three "threads" scenes: words on the left, the map of tasks on the right */
 .split{padding-right:54vw}
@@ -202,7 +199,8 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   .split::before{background:linear-gradient(rgba(34,36,41,.94) 0 44%,transparent 60%);-webkit-mask:none;mask:none}
   .split>*+*,.split>:first-child{margin-top:10px}
   .split .primary{min-height:46px}
-  #play span{width:60px;height:60px}#play{gap:8px}
+  #intro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;border-radius:22px}#intro div{gap:10px}
+  @media(max-height:700px){#meet{gap:12px}#intro{gap:10px;padding:14px 18px}#intro img{width:92px}#intro p{font-size:15px;line-height:1.42}#intro .promise{font-size:20px}}
   .split h2{font-size:clamp(27px,5.4vw,40px)}
   .week{height:16px;gap:2px}
   #net{left:12px;right:12px;top:auto;bottom:var(--foot);height:36vh}
@@ -226,6 +224,7 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   .stop i{position:absolute;left:-34px;top:12px;margin:0}
   .stop div{padding:9px 14px;font-size:14px}.stop strong{font-size:18px;margin-bottom:2px}
 }
+@media(max-width:350px){.logo b{display:none}.logo span{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -252,18 +251,21 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
       <input id="business" maxlength="40" autocomplete="organization" aria-label="Your business name" placeholder="Your business name">
       <button class="primary">Start</button>
     </form>
-    <p class="small">Takes about three minutes. No sign-up, and nothing you type here is saved.<br><a href="/" data-track="full_site_click" data-loc="welcome">Go to the full site instead</a></p>
+    <p class="small">Takes about three minutes. No sign-up. If you book a call, your answers carry over to the form.<br><a href="/" data-track="full_site_click" data-loc="welcome">Go to the full site instead</a></p>
   </section>
 
   <section class="scene" id="meet">
     <h2 id="nice"></h2>
-    <!-- WELCOME VIDEO: when it's filmed, replace everything inside #video with
-         <video src="welcome.mp4" controls playsinline style="width:100%;height:100%;object-fit:cover"></video> -->
-    <div id="video">
-      <button id="play"><span><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 3 27 17 4 31Z" fill="#FFA36C" stroke="#FFA36C" stroke-width="4" stroke-linejoin="round"/></svg></span>Play the welcome, 75 seconds<small>Stand-in until the video is filmed. Plays the script as captions.</small></button>
-      <p id="caption" aria-live="polite"></p>
-      <div id="bar"></div>
+    <!-- Shows until the welcome video is filmed. Then set welcomeVideo in part 1 of the script, and the video takes this spot. -->
+    <div class="box" id="intro">
+      <img src="/images/alex-family-sunset.jpg" width="480" height="640" alt="Alex Karpovage with his wife and son at sunset">
+      <div>
+        <p>Project management is my specialty. I have more than 10 years across people, operations, product, projects and finance.</p>
+        <p>I started Karpos Consulting to fix what's underneath a business: the setup, the system, the tools and the follow-up.</p>
+        <p class="promise">We build it together. You own everything.</p>
+      </div>
     </div>
+    <video id="video" controls playsinline preload="none" hidden></video>
     <button class="primary" data-next>Continue</button>
   </section>
 
@@ -389,21 +391,9 @@ const steps = [
   {name:'I stay in your corner', text:'Monthly support, if you want it.', x:90, y:27.5},
 ];
 
-/* Founder video script: [words, seconds on screen] */
-const script = [
-  ['If you stepped away from your business for two weeks, what would break?',6],
-  ['For most owners, a lot. Every job, every lead and every number runs through your head.',7],
-  ['The average owner spends about 16 hours a week on admin.',6],
-  ['And about 1 in 5 new businesses close in their first year. (U.S. Bureau of Labor Statistics)',6],
-  ["I'm Alex Karpovage. Project management is my specialty.",5],
-  ['I have more than 10 years across people, operations, product, projects and finance.',7],
-  ["I started Karpos Consulting to fix what's underneath a business: the setup, the system, the tools and the follow-up.",9],
-  ['We build it together. You own everything.',5],
-  ['You get one price and one deadline, in writing, before we start.',6],
-  ["Karpos is Greek for fruit. It's also a nod to my last name.",6],
-  ['If that sounds like your business, book a free call.',5],
-  ["You'll leave with a clear next step, even if we never work together.",7],
-];
+/* THE WELCOME VIDEO. Add the file to the site, then put its address here, like '/video/welcome.mp4'.
+   While this is empty, the short introduction with Alex's photo shows instead. */
+const welcomeVideo = '';
 
 /* =====================================================================
    2. WHAT THE VISITOR HAS DONE SO FAR
@@ -531,6 +521,7 @@ function render() {
   find('#marker').style.left = railSpot(scene) * 100 + '%';
   find('#marker').style.top = hillHeight(railSpot(scene)) + 'px';
   railButtons.forEach((button, i) => i === scene ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'));
+  remember();
   find('#back').disabled = scene === 0;
   find('#next').disabled = scene === scenes.length - 1;
 }
@@ -571,23 +562,25 @@ addEventListener('keydown', event => {
 addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0) go(i); });
 
 /* =====================================================================
-   6. THE STAND-IN WELCOME VIDEO (plays the script as captions)
+   6. THE WELCOME VIDEO, AND PASSING THEIR ANSWERS TO THE INTAKE FORM
    ===================================================================== */
-let videoTimer = 0;
-const videoLength = script.reduce((total, line) => total + line[1], 0);
-function stopVideo() { clearInterval(videoTimer); find('#video').classList.remove('playing'); find('#caption').textContent = ''; find('#bar').style.width = 0; }
-find('#play').onclick = () => {
-  const began = performance.now();
-  find('#video').classList.add('playing'); track('video_click', {location:'welcome'});
-  const tick = () => {
-    let seconds = (performance.now() - began) / 1000;
-    if (seconds >= videoLength) return stopVideo();
-    find('#bar').style.width = seconds / videoLength * 100 + '%';
-    const line = script.find(l => (seconds -= l[1]) < 0)[0];
-    if (find('#caption').textContent !== line) find('#caption').textContent = line;
-  };
-  tick(); videoTimer = setInterval(tick, 200);
-};
+const video = find('#video');
+if (welcomeVideo) {
+  video.src = welcomeVideo; video.hidden = false; find('#intro').hidden = true;
+  video.addEventListener('play', () => track('video_click', {location:'welcome'}), {once:true});
+}
+function stopVideo() { video.pause(); }
+
+/* Keeps their answers in this browser tab only, so intake.html can fill itself in after they book.
+   Nothing is sent to Karpos until they submit that form, and it's gone when they close the tab. */
+function remember() {
+  if (!visitor.business && !visitor.picks.length && visitor.service < 0) return;
+  try { sessionStorage.setItem('kp_welcome', JSON.stringify({
+    business: visitor.business,
+    picks: visitor.picks.map(i => tasks[i].name),
+    service: visitor.service < 0 ? '' : services[visitor.service].name,
+  })); } catch (error) {}
+}
 
 /* =====================================================================
    7. THE 3D WORLD after the opening: sunset, mountains and hills drawn in map lines
