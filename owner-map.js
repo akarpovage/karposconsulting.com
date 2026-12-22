@@ -1,20 +1,21 @@
 /* =====================================================================
-   The "You" map on the homepage: every task runs through the owner,
-   until you press the button and the tasks connect to each other.
+   The "You" map on the homepage: every task runs on the owner. A few
+   seconds after it comes into view, it switches by itself (once) to show the
+   systems running it all in the background. Visitors can switch it back and forth.
    Used by index.html. Styles are in graphite.css, section 19.
 
-   To change the tasks, edit the list in index.html (id="owner-map").
+   To change the words or tasks, edit the list in index.html (id="owner-map").
    Each task has data-x and data-y: its place as a percent of the map.
    ===================================================================== */
 (function () {
   var map = document.getElementById("owner-map");
   if (!map) return;
   var canvas = map.querySelector("canvas"), pen = canvas.getContext("2d");
-  var button = document.getElementById("owner-map-button"), caption = document.getElementById("owner-map-caption");
+  var switchBox = document.querySelector(".owner-switch"), buttons = [].slice.call(switchBox.querySelectorAll("button")), caption = document.getElementById("owner-map-caption");
   var taskPills = [].slice.call(map.querySelectorAll("[data-x]"));
   var calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var connected = false;   // has the visitor pressed the button?
+  var connected = false;   // are the systems running it?
   var wire = 0;            // 0 = every line ends at "You", 1 = every line ends at the next task
   var onScreen = false, running = false, lastTime = 0, width = 0, height = 0;
 
@@ -82,15 +83,29 @@
   }
   function start() { if (!running && onScreen) { running = true; lastTime = performance.now() / 1000; requestAnimationFrame(frame); } }
 
-  button.hidden = false;
-  button.addEventListener("click", function () {
-    connected = !connected;
-    map.classList.toggle("connected", connected);
-    button.textContent = connected ? "Show it without systems" : "Connect the systems";
-    caption.textContent = connected ? "The work moves from one step to the next. You check on it instead of carrying it." : "Every question, lead and invoice waits on one person.";
-    if (window.kTrack) kTrack("owner_map_connect", { connected: connected });
+  var secondsBeforeSwitch = 5, autoTimer = null, touched = false;
+  function show(systemsOn) {
+    connected = systemsOn;
+    map.classList.toggle("connected", systemsOn);
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.systems === "on") === systemsOn)); });
+    caption.textContent = systemsOn
+      ? "I set up the systems with you, and all of this runs in the background while you run the business."
+      : "Right now, nothing moves until you get to it.";
     start();
+  }
+  switchBox.hidden = false;
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      touched = true; clearTimeout(autoTimer); show(b.dataset.systems === "on");
+      if (window.kTrack) kTrack("owner_map_connect", { connected: connected });
+    });
   });
+  // Switch by itself once, after the visitor has had time to read the first view
+  new IntersectionObserver(function (entries) {
+    clearTimeout(autoTimer);
+    if (entries[0].isIntersecting && !touched && !calmMotion) autoTimer = setTimeout(function () { touched = true; show(true); }, secondsBeforeSwitch * 1000);
+  }, { threshold: .7 }).observe(map);
+
   new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; start(); }, { rootMargin: "80px" }).observe(map);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(map); else { resize(); addEventListener("resize", resize); }
 })();
