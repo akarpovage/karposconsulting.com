@@ -1,0 +1,217 @@
+/* =====================================================================
+   Karpos Consulting graphite theme (Dec 22, 2026)
+   Loaded after theme.css on every page. It only changes colors and the
+   homepage hero, so removing this one file brings the tan site back.
+
+   The idea: graphite everywhere, and the sunset saved for the big moments
+   (the fruit under the homepage headline, the service strip, the "After"
+   card, the booking card and the main button).
+   ===================================================================== */
+
+/* ---- 1. Color settings ---- */
+:root{
+  --page:#202226;            /* page ground, behind the map lines */
+  --box:#2A2C31;             /* brand graphite: every box of reading text */
+  --raised:#363940;          /* cards that sit inside a box */
+  --edge:rgba(246,240,232,.15);
+  --sand:#F6F0E8; --peach:#FFA36C;
+
+  /* names the existing pages already use, pointed at the graphite colors */
+  --bg:var(--page); --tan:var(--page); --tan-deep:var(--box); --alt:var(--box);
+  --card:var(--raised); --card2:var(--raised); --blush:var(--raised); --peach-tint:var(--raised);
+  --text:#F6F0E8; --muted:#D2CBC2; --accent:#FFA36C; --border:rgba(246,240,232,.17);
+  --field:#202226; --field-line:#767A84; --ph:#363940; --ph2:#363940; --ph-text:#E3D6CA;
+  --tag-bg:#F4F4F5; --tag-fg:#2A2C31;
+  --band-rule:rgba(246,240,232,.17);
+  color-scheme:dark;
+}
+/* the intake and onboarding forms use their own names */
+body.formpage,html:has(body.formpage){
+  --ground:#202226; --card:#2A2C31; --field:#202226; --ink:#F6F0E8; --muted:#D2CBC2;
+  --line:rgba(246,240,232,.24); --accent-text:#FFA36C; --sand:#363940;
+}
+
+/* ---- 2. Page ground: the same map lines, drawn light on dark ---- */
+body,body.formpage{background:#202226 url(/images/topo-lines-graphite.svg) 0 0/1400px 1400px repeat}
+html{background:#202226}
+header.site,header.mini,body::before{background:#202226}
+
+/* ---- 3. Boxes: graphite with a hairline edge ---- */
+#problem>.wrap,.services>.wrap,.faq,body .kitstrip,
+main .hero-s,main .pb-s,main .wyg,main .blk:not(.alex-s),main .card.optin,
+.rl .intro,.rl .season,.bk .copy,.sr .copy,main.sc,main.pp,main.dl,.unsub,
+.rl .disc-s .credit,.formpage>.wrap{
+  background:var(--box) !important;border-color:var(--edge);
+}
+.story-top .inner,.alex-card{border:1px solid var(--edge)}
+.band.light,.services{color:var(--text)}
+
+/* ---- 4. Homepage: the headline sits in open sky with the fruit rising under it ---- */
+body .hero{position:relative;overflow:hidden;padding-block:64px 285px;background:linear-gradient(#202226,#1B1D21 70%)}
+body .hero .copy{position:relative;z-index:1;background:none;border:0;padding-block:0}
+/* the top of a giant fruit, drawn in contour lines (/images/fruit-horizon.svg) */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:330px;background:url(/images/fruit-horizon.svg) 50% 0/max(1700px,118vw) auto no-repeat}
+@media (max-width:700px){body .hero{padding-block:32px 215px}.hero::after{height:235px;background-size:1050px auto}}
+body .ribbon{position:relative;z-index:1}
+
+/* Inner pages get a smaller version: a glow along the bottom edge of the first box */
+main .hero-s,.rl .intro,.r-hero{
+  background:radial-gradient(90% 130px at 50% 100%,rgba(232,80,74,.5),rgba(232,80,74,.12) 55%,transparent 100%) no-repeat,var(--box) !important;
+  border-bottom:2px solid var(--peach) !important;
+}
+main .hero-s{padding-bottom:64px}
+
+/* ---- 5. Cards ---- */
+.tile,.trust,.rev,.xcard,.chip,.kitcard,.item:not(.pb),.credit:not([style]),main .card,.next .card,
+body #problem .ba .before{background:var(--raised);color:var(--text)}
+main .card.optin{background:var(--box) !important}
+.tile,.trust,.xcard{box-shadow:none}
+.kitcard{border-color:var(--edge)}
+.credit:not([style]){background:transparent}
+.tile .key,.item.pb{background:#1B1D21}
+.trust .stat,.trust .chips span{background:var(--page)}
+.faq details[open] summary{color:var(--peach)}
+.layers img{box-shadow:0 0 0 1px var(--edge)}
+
+/* ---- 6. Big numbers and names: solid peach (brand rule: no coral text on graphite) ---- */
+#problem .pstat b,.stat b,.trust .stat b,.pb-s .pb-stat b,.tile .key span,.season.harvest,.r-hero h1 em,
+.alex-card .hello,.story-top .inner p.hello,.pb-solve{background:none !important;-webkit-text-fill-color:var(--peach);color:var(--peach) !important}
+#problem .pstats{background:var(--page)}
+
+/* ---- 7. Links and small text ---- */
+.kitcard em,.kitstrip .textlink,.tile .more,.when,.outcome .ico{color:var(--peach)}
+.layers figcaption,body #problem .ba-intro .ba-h,body section.cal .cal-wait,.kitstrip>p.muted{color:var(--muted)}
+body #problem .ba-intro{border-top-color:var(--edge)}
+body #problem .ba-arrow{background:var(--sand);color:#2A2C31}
+
+/* ---- 8. The "You" diagram in the problem section ---- */
+.hub-line{stroke:#FFA36C !important;stroke-opacity:.7}
+.hub-node rect{fill:#202226 !important;stroke:rgba(246,240,232,.45) !important}
+.hub-node text{fill:#F6F0E8 !important}
+
+/* ---- 9. Buttons ---- */
+.btn-line{border-color:var(--sand);color:var(--sand)}
+.btn-line:hover{background:var(--sand);color:#2A2C31}
+.btn-dark{border-color:transparent}
+body .ghost{border-color:var(--sand);color:var(--sand)}
+
+/* ---- 10. Forms ---- */
+input,select,textarea{color:var(--sand)}
+input::placeholder,textarea::placeholder{color:#B5AFA7}
+.opt.tap:has(input:checked),.rail span.done{background:var(--sand);color:#2A2C31}
+
+/* ---- 11. Anything on the sunset keeps graphite text ---- */
+.ribbon,.statement,.ba .after,.book-card,.final,.guide,.cta-band,.peek-s,.badge,.jnum,.jn{--text:#2A2C31;--muted:#2A2C31;--accent:#2A2C31;--border:rgba(42,44,49,.25);color:#2A2C31}
+.book-card .btn-line,.final .btn-line,.guide .btn-line,.cta-band .btn-line,.peek-s .btn-line{border-color:#2A2C31;color:#2A2C31}
+
+/* ---- 12. Footer: a step darker so it reads as the end of the page ---- */
+footer.site,body footer.site{background:#1B1D21}
+
+/* ---- 13. Spots where a page had its own fixed light colors ---- */
+/* homepage problem section */
+body #problem{--on-band:#F6F0E8;--on-band-muted:#D2CBC2;--band-rule:rgba(246,240,232,.17);color:#F6F0E8}
+body #problem h2,body #problem h3,body #problem .pb-turn,body #problem .ba .before .lbl{color:#F6F0E8}
+body #problem .ba .before li,body #problem .note,body #problem .pb-art figcaption,body #problem .lede{color:#D2CBC2}
+body #problem .ba .before .ico{color:#FFA36C}
+body #problem .ba .before li{border-top-color:rgba(246,240,232,.17)}
+.hub-glow{fill:#4a2f31}
+@media (max-width:700px){#problem .pstats{background:none}#problem .pstat{background:#202226}}
+/* service pages: fact pills, questions, "more services" cards, teaser box */
+.facts span,.faq-s details,.more a,.teaser,.files li,
+.jump a,.kit-filter button{background:#363940;border-color:var(--edge);color:#F6F0E8}
+.facts span{background:#202226}
+.more a:hover,.jump a:hover,.kit-filter button:hover{border-color:#FFA36C}
+.kit-filter button[aria-pressed=true]{background:#F6F0E8;border-color:#F6F0E8;color:#2A2C31}
+.teaser{box-shadow:none}
+/* resource library: the highlighted column, item labels */
+.how .best-col{background:#1B1D21}
+.how .best-col .k{color:#FFA36C}
+.item .when-tag,.item .useit b,.item.free .when-tag{color:#FFA36C}
+.item .useit,.item .fmt,.item p{color:#D2CBC2}
+.item h3{color:#F6F0E8}
+.item.pb .best{border-color:#FFA36C}
+/* links page (it doesn't load theme.css) */
+.box{background:#2A2C31;border-color:rgba(246,240,232,.15)}
+.box .logo,.box .word svg{color:#F6F0E8}
+.box .tag{background:#F4F4F5;color:#2A2C31}
+.box .lede,.box .contact,body>footer:not(.site),body>footer:not(.site) a{color:#D2CBC2}
+.box h1{color:#F6F0E8}
+.box .contact a{color:#FFA36C}
+.lk:not(.primary){background:#363940;border-color:rgba(246,240,232,.3);color:#F6F0E8}
+.lk:not(.primary) small{color:#D2CBC2}
+
+/* =====================================================================
+   ROOTS AND FRUIT (Dec 22, 2026)
+   All of this art is line work generated from contour maps, so it matches the
+   topographic background. Source: make_roots_and_fruit.py in Drive.
+   ===================================================================== */
+
+/* ---- 14. Footer: a fruit sitting on the ground, with its roots running underneath ---- */
+footer.site,body footer.site{border-radius:0;margin-top:190px;position:relative;border-top:1.5px solid rgba(246,240,232,.45)}
+footer.site::before{content:"";display:block;height:300px;margin-bottom:-40px;background:url(/images/roots-ground.svg) 50% 0/max(1500px,100%) auto no-repeat;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+footer.site::after{content:"";position:absolute;left:50%;top:-126px;width:108px;height:127px;margin-left:-52px;background:url(/images/fruit.svg) 50% 100%/auto 124px no-repeat}
+@media (max-width:700px){
+  footer.site,body footer.site{margin-top:150px}
+  footer.site::before{height:210px;background-size:1000px auto}
+  footer.site::after{top:-98px;width:84px;height:99px;margin-left:-40px;background-size:auto 97px}
+}
+
+/* ---- 15. Step markers become small fruits: each one gets the logo's leaf ---- */
+.jnum::after,.journey-s .jn::after{content:"";position:absolute;left:52%;top:-11px;width:22px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 7 10.5 6.2'%3E%3Cpath d='M10.6 11.4C13 7.6 17.2 7 19.8 8.6 18 12 14 13.8 10.6 11.4Z' fill='%23F6F0E8'/%3E%3C/svg%3E") 0 100%/contain no-repeat}
+
+/* ---- 16. Five layers of soil (homepage) ---- */
+.soil{position:relative;margin:24px auto 8px;max-width:900px;width:100%}
+.soil .roots{position:absolute;right:4%;top:0;height:640px;width:auto;z-index:1;pointer-events:none}
+.soil ol{list-style:none;margin:0;padding:137px 0 0;height:640px;display:grid;grid-template-rows:repeat(5,1fr);background:url(/images/soil-layers.svg) 0 0/100% 100% no-repeat;border-radius:0 0 24px 24px;overflow:hidden}
+.soil li{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(20px,5%,48px);padding-right:46%}
+.soil b{font:400 27px/1.2 var(--f-display);color:#F6F0E8}
+.soil span{color:#D2CBC2;font-size:16px;line-height:23px}
+.soil figcaption{margin:18px auto 0;max-width:46em;text-align:center;color:#D2CBC2;font-size:16px;line-height:25px}
+@media (max-width:700px){
+  .soil .roots{height:560px;right:-26px}
+  .soil ol{height:560px;padding-top:120px}
+  .soil li{padding:0 44% 0 16px}
+  .soil b{font-size:22px}.soil span{font-size:14px;line-height:19px}
+}
+
+/* ---- 17. One growth drawing per service, in place of tiny page screenshots ---- */
+.hero-art.grow{height:auto;align-self:center}
+.hero-art.grow::after{display:none}
+.hero-art.grow img{position:static;width:100%;transform:none;border-radius:0;box-shadow:none}
+.kitcard{background:#363940;padding:0 0 18px;overflow:hidden;text-align:center}
+.kitcard img{border-radius:0;background:#26282D;aspect-ratio:13/10;object-fit:cover}
+.kitcard span{padding:6px 14px 0;font:400 20px/1.25 var(--f-display)}
+.kitcard em{display:block;margin:4px 0 0;font:500 14px/20px var(--f-body)}
+.more.covers a img{display:none}
+.more.covers a{display:block}
+.more.covers a.pb-link{background:#1B1D21;border-color:#FFA36C}
+
+/* ---- 18. Resource library: a drawing, a name and one question. Details open on tap. ---- */
+.pbs .item.pb{padding:0 0 28px;gap:0;overflow:hidden;text-align:center;border-width:1.5px;box-shadow:none;background:linear-gradient(#1B1D21,#1B1D21) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
+.pbs .item.pb .grow{width:100%;height:auto;background:#23252A;display:block}
+.pbs .item.pb>:not(.grow){margin-inline:28px}
+.pbs .item.pb h3{font-size:clamp(26px,2.6vw,32px);margin-top:24px}
+.item .hook{font-size:19px;line-height:28px;color:#F6F0E8}
+.pbs .item.pb .hook{margin-top:6px;color:#E3D6CA}
+.item .inside{margin-block:6px 12px}
+.pbs .item.pb .inside{margin-block:12px 18px}
+.inside summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#FFA36C;font-weight:500}
+.inside summary::-webkit-details-marker{display:none}
+.inside summary::after{content:"";width:9px;height:9px;border:solid #FFA36C;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.inside[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.inside[open]>:not(summary){text-align:left}
+.item .inside p,.item .inside ul{margin-bottom:12px}
+.pbs .item.pb .btn{align-self:center;margin-top:auto}
+.items.kits>.item{position:relative;overflow:hidden;padding:26px 24px 24px;gap:6px}
+.items.kits>.item h3{font-size:25px;padding-right:40px}
+.items.kits>.item::after{content:"";position:absolute;right:-38px;top:-30px;width:96px;height:113px;background:url(/images/fruit.svg) 0 0/contain no-repeat;transform:rotate(14deg);pointer-events:none}
+.items.kits>.item .kit-tag{padding-right:70px}
+.items.kits>.item .btn{margin-top:auto}
+.items.kits,.pbs{align-items:stretch}
+.free-s .peek.grow{border:0;background:#26282D;aspect-ratio:auto}
+.free-s .peek.grow img{width:100%;height:auto;display:block}
+.whyd{border-top:1px solid var(--edge)}
+.whyd .why{padding:0 0 12px;background:none;border:0}
+.whyd .why::before{display:none}
+@media (max-width:700px){.item .hook{font-size:17px;line-height:25px}}
+@media (prefers-reduced-motion:reduce){.inside summary::after{transition:none}}
