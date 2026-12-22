@@ -320,3 +320,7 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 .ck h2,.fg h2,.ck strong,.fg strong,.ck label,.fg label,.ck input,.fg input,.ck .chip,.fg .chip{color:#2A2C31}
 .ck input,.fg input,.ck select,.fg select,.ck textarea,.fg textarea,.ck .chip,.fg .chip{background:#fff !important;color-scheme:light}
 .ck .chip[aria-pressed=true],.fg .chip[aria-pressed=true]{background:#FFF4EE !important}
+
+/* The Best value tag on every Playbook card */
+.item.pb .best,.buy.pb .best{position:absolute;top:14px;left:14px;right:auto;z-index:2;margin:0 !important;padding:8px 14px;border:0;border-radius:99px;background:#F6F0E8;color:#2A2C31;font:500 14px/18px var(--f-body);letter-spacing:0;text-transform:none;box-shadow:none;animation:none}
+@media (max-width:700px){.item.pb .best,.buy.pb .best{top:10px;left:10px;padding:4px 10px;font-size:12.5px}}
