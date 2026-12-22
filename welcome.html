@@ -545,7 +545,6 @@ function ripple() { if (clock() - rippleStart > .5) rippleStart = clock(); }
 
 const view = {...scenes[0], travel:0, wire:0};           // where the world is right now; eases toward the scene
 
-let planetTop = {x:0, y:0, shown:0};
 let horizonHeight = .25;                                 // how far up the screen the horizon sits (0 to 1)
 let world = null;
 try { world = buildWorld(); } catch (error) { console.log('3D is not available, showing a plain background', error); }
@@ -678,39 +677,19 @@ function buildWorld() {
     const far = new THREE.Vector3(0, 0, -400).project(camera);
     shared.horizonAt.value = horizonHeight = view.tilt > 40 ? 2 : far.y * .5 + .5;
     shared.sunAt.value.set(innerWidth > 860 ? .72 : .5, shared.horizonAt.value + view.sun);
-    // the leaf is drawn on the 2D layer, so work out where the top of the planet is on screen
-    const crown = new THREE.Vector3(planet.position.x, planet.position.y + globe * .985, planet.position.z + globe * .17).project(camera);
-    planetTop = {x:(crown.x * .5 + .5) * innerWidth, y:(-crown.y * .5 + .5) * innerHeight, shown:shared.planet.value * (1 - THREE.MathUtils.smoothstep(dive, .05, .4))};
     renderer.render(scene, camera);
   };
 }
 
 /* =====================================================================
-   8. THE THREADS between "You" and the tasks, plus the leaf and the roots
+   8. THE THREADS between "You" and the tasks, plus the roots
    ===================================================================== */
 const pen = find('#threads').getContext('2d');
 function sizeThreads() { const canvas = find('#threads'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; pen.setTransform(scale, 0, 0, scale, 0, 0); }
 sizeThreads(); addEventListener('resize', sizeThreads);
 let threadsShown = 0;
 
-/* The logo's leaf, drawn as nested contour lines. It sits on the planet and on the sun, so both read as the fruit. */
-function drawLeaf(x, y, size, turn, shown) {
-  if (shown < .01) return;
-  pen.save(); pen.translate(x, y); pen.rotate(turn + (calmMotion ? 0 : Math.sin(clock() * .8) * .03)); pen.lineJoin = 'round';
-  for (const inset of [0, .2, .4, .6, .79]) {
-    const top = [], low = [];
-    for (let i = 0; i <= 30; i++) {
-      const t = i / 30, width = .27 * Math.sin(Math.PI * t ** .9) ** 1.12 * (1 - inset), along = inset * .4 + t * (1 - inset * .8), bend = -.16 * Math.sin(Math.PI * along);
-      top.push([along * size, (bend - width * .92) * size]); low.unshift([along * size, (bend + width * .72) * size]);
-    }
-    pen.beginPath(); [...top, ...low].forEach(([a, b], i) => i ? pen.lineTo(a, b) : pen.moveTo(a, b)); pen.closePath();
-    if (!inset) { pen.globalAlpha = shown; pen.fillStyle = '#2f2c2f'; pen.fill(); }
-    pen.globalAlpha = shown * (inset ? .7 - inset * .4 : 1); pen.strokeStyle = '#F6F0E8'; pen.lineWidth = inset ? 1 : 1.8; pen.stroke();
-  }
-  pen.restore();
-}
-
-/* Roots: planned once, then drawn growing down from the sun when the systems connect.
+/* Roots: planned once, then drawn growing under the sun when the systems connect.
    Each root is a list of points: across (-1 to 1) and down (0 to 1), plus the moment it starts to grow. */
 const roots = (() => {
   let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -721,11 +700,11 @@ const roots = (() => {
       lean += (random() - .5) * .16; lean *= 1.012;
       across += lean / parts * (.35 + i / parts * 1.1) + Math.sin(i * .55 + phase) * .009; down += reach / parts;
       points.push([across, down]);
-      if (depth < 2 && i > 5 && i < 28 && random() < (depth ? .07 : .15)) grow(across, down, lean + (random() < .5 ? -1 : 1) * (.25 + random() * .4), reach * (1 - i / parts) * (.6 + random() * .5), thick * (1 - i / parts) * .75, starts + i / parts * .55, depth + 1);
+      if (depth < 2 && i > 5 && i < 28 && random() < (depth ? .04 : .09)) grow(across, down, lean + (random() < .5 ? -1 : 1) * (.25 + random() * .4), reach * (1 - i / parts) * (.6 + random() * .5), thick * (1 - i / parts) * .75, starts + i / parts * .55, depth + 1);
     }
     list.push({points, thick, starts, main:!depth});
   };
-  [-.95, -.62, -.34, -.1, .14, .4, .68, 1].forEach((lean, i) => grow(0, 0, lean, .75 + random() * .3, i % 3 ? 5 : 7, 0, 0));
+  [-.95, -.62, -.34, -.1, .14, .4, .68, 1].forEach((lean, i) => grow(0, 0, lean, .75 + random() * .3, i % 3 ? 1.6 : 2.3, 0, 0));
   return list;
 })();
 
@@ -736,18 +715,13 @@ function drawRoots(now, shown) {
   const sunMiddle = innerHeight * (1 - horizonHeight - view.sun), sunBottom = sunMiddle + innerHeight * .128;
   const horizon = innerHeight * (1 - horizonHeight), ground = sunBottom > horizon ? horizon + innerHeight * .05 : horizon, wide = Math.min(innerWidth * .5, 470), deep = innerHeight - ground;
   const place = ([across, down]) => [x + across * wide, ground + down * deep];
-  const color = pen.createLinearGradient(0, sunBottom, 0, innerHeight); color.addColorStop(0, '#FFA36C'); color.addColorStop(.6, '#E8504A'); color.addColorStop(1, 'rgba(232,80,74,.15)');
+  const color = pen.createLinearGradient(0, sunBottom, 0, innerHeight); color.addColorStop(0, 'rgba(255,217,188,.95)'); color.addColorStop(.72, 'rgba(246,240,232,.6)'); color.addColorStop(1, 'rgba(246,240,232,.12)');
   pen.strokeStyle = color; pen.lineCap = 'round'; pen.globalAlpha = shown;
-  // the trunk: from the fruit down to the ground
-  if (sunBottom < ground) for (let strand = -2; strand <= 2; strand++) {
-    const end = sunBottom + (ground - sunBottom) * Math.min(1, grown * 4);
-    pen.lineWidth = 3; pen.beginPath(); pen.moveTo(x + strand * 2, sunBottom - 3); pen.quadraticCurveTo(x + strand * 3 + 3, (sunBottom + end) / 2, x + strand * 2.4, end); pen.stroke();
-  }
   roots.forEach(root => {
     const reached = Math.min(1, Math.max(0, grown - .2 - root.starts) / .8) * (root.points.length - 1);
     for (let i = 0; i < reached; i++) {
       const a = place(root.points[i]), b = place(root.points[i + 1]), part = Math.min(1, reached - i);
-      pen.lineWidth = Math.max(.7, root.thick * (1 - i / root.points.length) ** .8);
+      pen.lineWidth = Math.max(.6, root.thick * (1 - i / root.points.length) ** .8);
       pen.beginPath(); pen.moveTo(...a); pen.lineTo(a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part); pen.stroke();
     }
     // small lights travel up the main roots and feed the fruit
@@ -756,7 +730,6 @@ function drawRoots(now, shown) {
       pen.fillStyle = '#FFE3CC'; pen.globalAlpha = shown * Math.sin(t * Math.PI); pen.beginPath(); pen.arc(a[0] + (b[0] - a[0]) * (at - i), a[1] + (b[1] - a[1]) * (at - i), 2.6, 0, 7); pen.fill(); pen.globalAlpha = shown;
     }
   });
-  drawLeaf(x + 2, sunMiddle - innerHeight * .128, innerHeight * .13, -.32, shown * Math.min(1, view.day * 2.4));
   pen.globalAlpha = 1;
 }
 
@@ -765,7 +738,6 @@ function drawThreads(now, passed) {
   const on = find('#net').classList.contains('on');
   threadsShown += ((on ? 1 : 0) - threadsShown) * Math.min(1, passed * (on ? 2.2 : 7));
   pen.clearRect(0, 0, innerWidth, innerHeight);
-  if (world) drawLeaf(planetTop.x - 3, planetTop.y + 2, Math.min(150, innerWidth * .24), -.3, planetTop.shown);
   if (threadsShown < .01) return;
   if (world) drawRoots(now, threadsShown * wireNow());
   const area = find('#net').getBoundingClientRect(), time = calmMotion ? 0 : now;
