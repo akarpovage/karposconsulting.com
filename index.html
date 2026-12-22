@@ -570,7 +570,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <!-- Dec 15 2026 theme: graphite header, tan grounds. Loaded last so it wins. -->
 <link rel="stylesheet" href="/theme.css">
 <!-- Dec 22 2026: graphite theme with the roots and fruit artwork. Remove this line to go back to tan. -->
-<link rel="stylesheet" href="/graphite.css?v=6">
+<link rel="stylesheet" href="/graphite.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -641,10 +641,15 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
         <p class="lede">Running your own business is something to be proud of. But when everything waits on you, growth stalls.</p>
       </div>
         <!-- The live "You" map. The lines and the switch are run by /owner-map.js.
+             Visitors can use the switch or tap anywhere on the map.
              Each task has two small lines: "without" shows when it runs on the owner, "with" shows once the systems run it.
              Move a task by changing its data-x and data-y (percent). -->
         <figure class="owner-fig">
           <h3>If you're the owner, all of this runs on you. <span>It doesn't have to.</span></h3>
+          <p class="owner-hint" id="owner-hint" hidden>Tap a side to see the difference</p>
+          <div class="owner-switch" role="group" aria-label="Compare your business with and without systems" hidden>
+            <button type="button" data-systems="off" aria-pressed="true"><span class="long">Running </span>on you</button><button type="button" data-systems="on" aria-pressed="false"><span class="long">Running </span>in the background</button>
+          </div>
           <div id="owner-map" role="group" aria-label="Every task in the business connects to the owner in the center">
             <canvas aria-hidden="true"></canvas>
             <span class="you">You<small class="without">the owner</small><small class="with">free to lead</small></span>
@@ -654,9 +659,6 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
             <span class="task" data-x="76" data-y="85">Team questions<small class="without">all come to you</small><small class="with">answered in one place</small></span>
             <span class="task" data-x="24" data-y="85">Invoices<small class="without">wait on you to send</small><small class="with">sent and tracked</small></span>
             <span class="task" data-x="14" data-y="50">Your numbers<small class="without">only you know them</small><small class="with">ready every week</small></span>
-          </div>
-          <div class="owner-switch" role="group" aria-label="Compare your business with and without systems" hidden>
-            <button type="button" data-systems="off" aria-pressed="true"><span class="long">Running </span>on you</button><button type="button" data-systems="on" aria-pressed="false"><span class="long">Running </span>in the background</button>
           </div>
           <figcaption id="owner-map-caption" aria-live="polite">Right now, nothing moves until you get to it.</figcaption>
         </figure>
@@ -907,7 +909,7 @@ window.addEventListener("message",function(e){
 </script>
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 <script src="/hero-land.js?v=3" defer></script>
-<script src="/owner-map.js" defer></script>
+<script src="/owner-map.js?v=2" defer></script>
 <script src="/product-motion.js" defer></script>
 <script src="/forms.js" defer></script>
 <script src="/checkout.js?v=20261223" defer></script>

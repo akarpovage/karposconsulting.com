@@ -1,7 +1,8 @@
 /* =====================================================================
    The "You" map on the homepage: every task runs on the owner. A few
    seconds after it comes into view, it switches by itself (once) to show the
-   systems running it all in the background. Visitors can switch it back and forth.
+   systems running it all in the background. Visitors can switch it back and forth with the
+   two buttons above it, or by tapping anywhere on the map.
    Used by index.html. Styles are in graphite.css, section 19.
 
    To change the words or tasks, edit the list in index.html (id="owner-map").
@@ -93,12 +94,15 @@
       : "Right now, nothing moves until you get to it.";
     start();
   }
-  switchBox.hidden = false;
+  // A hint and a slow glow point to the switch until the visitor uses it
+  switchBox.hidden = false; switchBox.classList.add("new"); document.getElementById("owner-hint").hidden = false;
+  function choose(systemsOn) {
+    touched = true; clearTimeout(autoTimer); switchBox.classList.remove("new"); show(systemsOn);
+    if (window.kTrack) kTrack("owner_map_connect", { connected: connected });
+  }
+  map.addEventListener("click", function () { choose(!connected); });
   buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      touched = true; clearTimeout(autoTimer); show(b.dataset.systems === "on");
-      if (window.kTrack) kTrack("owner_map_connect", { connected: connected });
-    });
+    b.addEventListener("click", function () { choose(b.dataset.systems === "on"); });
   });
   // Switch by itself once, after the visitor has had time to read the first view
   new IntersectionObserver(function (entries) {
