@@ -147,7 +147,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <!-- Dec 15 2026 theme: graphite header, tan grounds. Loaded last so it wins. -->
 <link rel="stylesheet" href="/theme.css">
 <!-- Dec 22 2026: graphite theme with the roots and fruit artwork. Remove this line to go back to tan. -->
-<link rel="stylesheet" href="/graphite.css">
+<link rel="stylesheet" href="/graphite.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -192,6 +192,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 // pass UTM tags through to the booking calendar
 (function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
 </script>
+<script src="/calendar-fit.js"></script>
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 <noscript><p class="muted">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
 </section>
