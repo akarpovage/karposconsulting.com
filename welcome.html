@@ -11,7 +11,7 @@
 <meta property="og:title" content="If you stepped away for two weeks, what would break?">
 <meta property="og:description" content="A three-minute walkthrough from Karpos Consulting.">
 <meta property="og:url" content="https://karposconsulting.com/welcome.html">
-<meta property="og:image" content="https://karposconsulting.com/og-image.png?v=2">
+<meta property="og:image" content="https://karposconsulting.com/og-image-tree.jpg">
 <meta name="theme-color" content="#202226">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%22.36%22%3E%3Cstop offset=%220%22 stop-color=%22%23E8504A%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FFA36C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2224%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2238%22 fill=%22%232A2C31%22 text-anchor=%22middle%22%3EK%3C/text%3E%3Cg transform=%22translate(36.5 22.5) scale(.92)%22%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%228.5%22 fill=%22%232A2C31%22/%3E%3Cpath d=%22M5 16.6 C5.8 14.6 7.4 13.3 9.4 12.9%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%22.7%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10.6 11.4 C13 7.6 17.2 7 19.8 8.6 C18 12 14 13.8 10.6 11.4 Z%22 fill=%22%232A2C31%22/%3E%3C/g%3E%3C/svg%3E%0A">
 <!-- Remember that this visitor came through Welcome, so book.html can report it with the booking -->
@@ -71,6 +71,9 @@ button{cursor:pointer}
 /* The two drawing layers behind the words: the 3D world and the threads between tasks */
 #world,#threads{position:fixed;inset:0;width:100%;height:100%;display:block}
 #threads{pointer-events:none}
+#tree{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#202226,#1B1D21 55%);transition:opacity 1s,visibility 0s}
+#tree.gone{opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+.hero-land{position:absolute;left:0;bottom:0;width:100%}
 
 /* ---------- Top bar ---------- */
 header{position:fixed;z-index:5;inset:0 0 auto;height:var(--head);padding:0 max(3vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -97,6 +100,12 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 #welcome form:focus-within{border-color:var(--peach);box-shadow:0 0 60px rgba(232,80,74,.4)}
 #welcome input{flex:1;background:none;border:0;outline:0;padding:0 8px 0 20px;font-size:18px}
 #welcome input::placeholder{color:var(--sand);opacity:.75}
+
+/* Wide screens: the tree stands on the right, so the words line up on the left with the logo */
+@media(min-width:1200px){
+  #welcome{align-items:flex-start;text-align:left;padding-left:max(3vw,16px);padding-top:clamp(4px,calc(22vh - 122px),170px)}
+  #welcome h1{max-width:10.5em;font-size:clamp(33px,min(4.7vw,7.6vh),60px)}
+}
 
 /* Meet Alex */
 #meet{align-items:center;text-align:center;gap:20px}
@@ -222,6 +231,8 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
+<!-- The opening: the same tree, mound and mountains as the homepage. Drawn by hero-land.js. -->
+<div class="hero" id="tree" data-lift="58" data-below="#welcome .small" aria-hidden="true"></div>
 <canvas id="threads" aria-hidden="true"></canvas>
 
 <noscript><p style="position:fixed;z-index:9;inset:40% 24px auto;text-align:center">This page needs JavaScript. <a href="/">Go to the full site</a>.</p></noscript>
@@ -313,6 +324,7 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   <button class="step" id="next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 6 6-6 6"/></svg></button>
 </footer>
 
+<script src="/hero-land.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -323,19 +335,18 @@ const find = selector => document.querySelector(selector);
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* One line per scene. The numbers tell the 3D world what to show:
-   planet 1 = seen from space, 0 = down on the ground
    day    0 = night graphite, 0.5 = full sunrise
    height, tilt = where the camera sits and how far down it looks (degrees)
    sun    = how far the sun is above the horizon                         */
 const scenes = [
-  {id:'welcome', label:'Welcome',      planet:1, day:0,   height:4,  tilt:-13, sun:-.3},
-  {id:'meet',    label:'Meet Alex',    planet:0, day:0,   height:3.4,tilt:-14, sun:-.25},
-  {id:'test',    label:'The test',     planet:0, day:.08, height:4.2,tilt:-14, sun:-.2},
-  {id:'problem', label:'The problem',  planet:0, day:.08, height:3.2,tilt:-14, sun:-.17},
-  {id:'fix',     label:'The fix',      planet:0, day:.14, height:4.5,tilt:-14, sun:-.12},
-  {id:'fit',     label:'Your fit',     planet:0, day:.2,  height:6,  tilt:-14,sun:-.16},
-  {id:'route',   label:'How it works', planet:0, day:.06, height:26, tilt:74, sun:.4},
-  {id:'call',    label:'Your call',    planet:0, day:.3,  height:5,  tilt:-14,sun:-.02},
+  {id:'welcome', label:'Welcome',      day:.1,  height:4,  tilt:-13, sun:-.3},
+  {id:'meet',    label:'Meet Alex',    day:.05,  height:3.4,tilt:-14, sun:-.25},
+  {id:'test',    label:'The test',     day:.08, height:4.2,tilt:-14, sun:-.2},
+  {id:'problem', label:'The problem',  day:.08, height:3.2,tilt:-14, sun:-.17},
+  {id:'fix',     label:'The fix',      day:.14, height:4.5,tilt:-14, sun:-.12},
+  {id:'fit',     label:'Your fit',     day:.2,  height:6,  tilt:-14,sun:-.16},
+  {id:'route',   label:'How it works', day:.06, height:26, tilt:74, sun:.4},
+  {id:'call',    label:'Your call',    day:.3,  height:5,  tilt:-14,sun:-.02},
 ];
 const sunrise = {day:.5};   // what "Connect the systems" does to the sky; the sun rises to sit behind "You"
 
@@ -474,6 +485,7 @@ function render() {
   const {scene, business, picks, connected, service} = visitor;
   const id = scenes[scene].id;
   furthest = Math.max(furthest, scene); railFruit.forEach((fruit, i) => fruit.classList.toggle('ripe', i <= furthest));
+  find('#tree').classList.toggle('gone', scene > 0);      // the opening tree fades into the map
   scenes.forEach((s, i) => { const el = document.getElementById(s.id); el.classList.toggle('on', i === scene); el.inert = i !== scene; });
 
   // The task map shows in three scenes, but can only be tapped in the first
@@ -578,7 +590,7 @@ find('#play').onclick = () => {
 };
 
 /* =====================================================================
-   7. THE 3D WORLD: sky, planet and landscape, all drawn in map lines
+   7. THE 3D WORLD after the opening: sunset, mountains and hills drawn in map lines
    ===================================================================== */
 let burstStart = -99;                                    // the big burst of color when the systems connect
 let rippleStart = -99;                                   // a wave of color runs out on every tap or keystroke
@@ -596,32 +608,29 @@ function buildWorld() {
   let sharpness = Math.min(devicePixelRatio, 1.75);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 300);
 
-  // Smooth random hills, plus the function that turns height into contour lines
-  const noise = `
-    vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return -1.+2.*fract(sin(p)*43758.5453);}
-    float n3(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
-      return mix(mix(mix(dot(h3(i),f),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
-                 mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1)),f-vec3(1)),u.x),u.y),u.z);}
-    float hills(vec3 p){return n3(p)+.42*n3(p*2.1+7.)+.14*n3(p*4.3+3.);}`;
+  // The same smooth hills as the homepage, plus the function that turns height into contour lines
+  const noise = `float hills(vec2 p){p+=.9*sin(p.yx*.33+vec2(.4,1.7));
+    return .34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.14*sin(p.x*.47-p.y*.29+2.2)+.05*sin(p.x*.71+p.y*.63+.7);}`;
   const contour = `
     float line(float v,float width){float d=fwidth(v);return (1.-smoothstep(d*width*.5,d*(width*.5+1.),abs(fract(v-.5)-.5)))*(1.-smoothstep(.25,.7,d));}`;
 
   const shared = { // values every shader reads
     time:{value:0}, ripple:{value:99}, day:{value:0}, sky:{value:new THREE.Color()}, horizon:{value:new THREE.Color()},
     ground:{value:new THREE.Color()}, ink:{value:new THREE.Color()}, sunAt:{value:new THREE.Vector2()}, size:{value:new THREE.Vector2()},
-    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0}, planet:{value:1},
+    horizonAt:{value:.3}, burst:{value:99}, travel:{value:0},
   };
   const material = (vertexShader, fragmentShader, options) => new THREE.ShaderMaterial({uniforms:shared, vertexShader, fragmentShader, extensions:{derivatives:true}, ...options});
 
-  // Sky: night, sunrise or daylight, with the sun and a few stars
+  // Sky: sunset at the horizon, the sun, a few stars and the mountain range from the homepage
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material(
     `void main(){gl_Position=vec4(position.xy,1.,1.);}`,
-    `uniform vec3 sky,horizon;uniform vec2 sunAt,size;uniform float horizonAt,day,planet,time,burst;
+    `uniform vec3 sky,horizon;uniform vec2 sunAt,size;uniform float horizonAt,day,time,burst;
      float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+     float ridge(float x,float shift,float sharp){float u=x+shift,y=0.,a=1.,f=1.;for(int o=0;o<5;o++){y+=a*(1.-abs(sin(u*f*1.7+float(o)*1.9+shift)));a*=.46;f*=2.07;}return pow(y/1.8,sharp);}
      void main(){vec2 p=gl_FragCoord.xy/size;float up=max(p.y-horizonAt,0.);
        vec2 q=(p-sunAt)*vec2(size.x/size.y,1.);float d=length(q);
        vec3 c=mix(sky,horizon,exp(-up*mix(7.,4.,day)));
-       float glow=smoothstep(.05,.4,day)*(1.-planet);
+       float glow=smoothstep(.05,.4,day);
        c=mix(c,vec3(1.,.64,.42),glow*exp(-d*4.2)*.75);
        float edge=1.5/size.y;
        vec3 sun=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),clamp((q.x+q.y*-.4)/.3+.5,0.,1.));
@@ -631,57 +640,36 @@ function buildWorld() {
        float rays=pow(.5+.5*sin(atan(q.y,q.x)*14.+burst*.6),3.)*exp(-d*1.6);
        c+=vec3(.95,.42,.26)*(exp(-d*1.9)*1.1+rays*.8)*fade*smoothstep(0.,.18,burst)+vec3(1.,.7,.5)*ring*.8;
        vec2 g=gl_FragCoord.xy/(size.y/90.),cell=floor(g);float s=r(cell);
-       c+=step(.982,s)*(1.-smoothstep(.0,.09,length(fract(g)-.5)))*(.35+.35*sin(time*1.3+s*900.))*(1.-smoothstep(.0,.3,day))*smoothstep(.05,.3,up+planet);
+       c+=step(.982,s)*(1.-smoothstep(.0,.09,length(fract(g)-.5)))*(.35+.35*sin(time*1.3+s*900.))*(1.-smoothstep(.0,.3,day))*smoothstep(.05,.3,up);
+       // two rows of mountains, each with the last light along its edge
+       float x=p.x*size.x/size.y*1.54,px=1./size.y,tall=.105,a=horizonAt-.004+tall*ridge(x,.35,1.25)-p.y,b=horizonAt-.012+tall*.63*ridge(x,2.1,1.2)-p.y;
+       c=mix(c,vec3(.478,.231,.22),smoothstep(-px,px,a));c=mix(c,vec3(1.,.745,.59),.5*(1.-smoothstep(px*.6,px*2.2,abs(a))));
+       c=mix(c,vec3(.29,.172,.184),smoothstep(-px,px,b));c=mix(c,vec3(1.,.64,.42),.45*(1.-smoothstep(px*.6,px*2.2,abs(b))));
        gl_FragColor=vec4(c,1.);}`, {depthTest:false, depthWrite:false}));
   sky.renderOrder = -1; sky.frustumCulled = false; scene.add(sky);
 
-  // Planet: graphite globe wrapped in contour lines, lit by sunset on one edge
-  const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), material(
-    `varying vec3 spot,facing,world;void main(){spot=position;facing=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);world=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    noise + contour + `uniform float time,ripple,planet;varying vec3 spot,facing,world;
-     void main(){vec3 toEye=normalize(cameraPosition-world);float rim=1.-max(dot(facing,toEye),0.);
-       float h=hills(spot*3.1+vec3(0.,0.,time*.018))*9.;
-       float thin=line(h,.7),bold=line(h/5.,1.2),level=floor(h/5.+.5);
-       float light=max(dot(facing,normalize(vec3(.55,.75,-.25))),0.);
-       vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-.4,.8,facing.x));
-       vec3 c=vec3(.105,.112,.128)+vec3(.05)*light;
-       c+=vec3(.96,.94,.91)*(thin*.26+bold*.4)*(.35+light);
-       c=mix(c,sunset,bold*step(abs(level),.5)*.95);
-       float away=acos(clamp(facing.y,-1.,1.)),wave=exp(-pow((away-ripple*.75)*9.,2.))*exp(-ripple*1.1);
-       c+=sunset*wave*(thin*1.6+bold*2.+.18);
-       c+=sunset*pow(rim,3.2)*light*1.9;
-       gl_FragColor=vec4(c,planet);}`, {transparent:true}));
-  const air = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), material(
-    `varying vec3 facing,world;void main(){facing=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);world=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    `uniform float planet;varying vec3 facing,world;void main(){float edge=max(-dot(facing,normalize(cameraPosition-world)),0.);
-       float light=max(dot(facing,normalize(vec3(.55,.75,-.25)))+.25,0.);
-       gl_FragColor=vec4(mix(vec3(.91,.314,.29),vec3(1.,.64,.42),light),pow(edge*2.6,2.6)*light*.75*planet);}`,
-    {transparent:true, side:THREE.BackSide, depthWrite:false, blending:THREE.AdditiveBlending}));
-  planet.renderOrder = 3; air.renderOrder = 2;
-  scene.add(air, planet);
-
-  // Landscape: a valley that opens toward the sun
-  const valley = noise + `uniform float travel;float ground_(vec2 p){float side=smoothstep(1.5,20.,abs(p.x));
-     return (hills(vec3(p.x*.085,(p.y-travel)*.085,2.))+.25)*(1.1+side*7.5);}`;
-  const land = new THREE.Mesh(new THREE.PlaneGeometry(150, 130, 200, 180).rotateX(-Math.PI / 2).translate(0, 0, -45), material(
+  // Landscape: long, smooth hills. The lines drift slowly and stay quiet, like the homepage
+  const valley = noise + `uniform float travel;float ground_(vec2 p){float side=smoothstep(3.,26.,abs(p.x));
+     return hills(vec2(p.x,p.y-travel)*.62)*(1.5+side*1.5);}`;
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(190, 130, 220, 180).rotateX(-Math.PI / 2).translate(0, 0, -45), material(
     valley + `varying vec3 world;void main(){world=position;world.y=ground_(position.xz);gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
-    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple;varying vec3 world;
-     void main(){float h=ground_(world.xz)*2.1;float far=length(world-cameraPosition);
-       float thin=line(h,.8),bold=line(h/5.,1.5),level=floor(h/5.+.5);
-       vec3 c=ground+(day<.5?.02:-.012)*world.y;
-       c=mix(c,ink,thin*mix(.34,.2,day)+bold*mix(.34,.24,day));
+    valley + contour + `uniform vec3 ground,ink,horizon;uniform float day,ripple,time;varying vec3 world;
+     void main(){float h=ground_(world.xz)*4.2-time*.05;float far=length(world-cameraPosition),show=1.-.92*smoothstep(26.,74.,far);
+       float thin=line(h,.7),bold=line(h/4.,1.25),which=mod(floor(h/4.+.5),2.);
        vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-20.,20.,world.x));
-       c=mix(c,sunset,bold*step(abs(level-1.),.5));
+       vec3 c=ground+.012*world.y;c+=sunset*.07*smoothstep(12.,60.,far);
+       c+=ink*thin*.1*show;
+       c=mix(c,mix(vec3(.62,.6,.6),sunset,which*.6),bold*mix(.36,.55,which)*show);
        float away=length(world.xz-vec2(cameraPosition.x,cameraPosition.z-6.)),wave=exp(-pow((away-ripple*22.)*.28,2.))*exp(-ripple*1.);
-       c=mix(c,sunset,clamp(wave*(thin*1.4+bold*1.6+.12),0.,1.));
-       c=mix(c,horizon,smoothstep(28.,92.,far));
+       c=mix(c,sunset,clamp(wave*(thin*.9+bold*1.1+.08),0.,1.));
+       c=mix(c,vec3(.29,.172,.184),smoothstep(46.,112.,far));
        gl_FragColor=vec4(c,1.);}`));
   land.frustumCulled = false; scene.add(land);
 
   // Color of each part at night, sunrise and daylight
   const palette = {
-    sky:['#1b1d21','#2A2C31','#F6F0E8'], horizon:['#30323a','#d9634f','#FFD3B0'],
-    ground:['#202226','#2f2b2f','#F1E4D3'], ink:['#F6F0E8','#FFC9A3','#2A2C31'],
+    sky:['#1b1d21','#26262B','#F6F0E8'], horizon:['#A84A43','#E8765A','#FFD3B0'],
+    ground:['#1C1D21','#242125','#F1E4D3'], ink:['#F6F0E8','#FFC9A3','#2A2C31'],
   };
   const colors = Object.fromEntries(Object.entries(palette).map(([key, list]) => [key, list.map(c => new THREE.Color(c))]));
 
@@ -704,15 +692,6 @@ function buildWorld() {
     const part = view.day < .5 ? 0 : 1, mix = view.day * 2 - part;
     for (const key in colors) shared[key].value.copy(colors[key][part]).lerp(colors[key][part + 1], mix);
 
-    // Coming down from space: the planet grows and fades while the ground appears
-    const dive = 1 - view.planet, tall = innerHeight > innerWidth;
-    shared.planet.value = 1 - THREE.MathUtils.smoothstep(dive, .35, .8);
-    planet.visible = air.visible = shared.planet.value > .01; land.visible = !planet.visible || dive > .3;
-    const globe = tall ? 9 : 14;
-    planet.position.set(0, view.height - globe * (tall ? 1.2 : 1.1) - dive * 2, -globe * 1.42 + dive * globe * .5);
-    planet.scale.setScalar(globe); air.position.copy(planet.position); air.scale.setScalar(globe * 1.1);
-    planet.rotation.set(time * .012 + pointer.easeY * .25, time * .03 + pointer.easeX * .5, 0);
-
     camera.position.set(pointer.easeX * 1.6, view.height - pointer.easeY * .6, 6);
     camera.rotation.set(-view.tilt * Math.PI / 180 - pointer.easeY * .03, -pointer.easeX * .06, 0);
     camera.updateMatrixWorld();
@@ -731,47 +710,60 @@ function sizeThreads() { const canvas = find('#threads'), scale = Math.min(devic
 sizeThreads(); addEventListener('resize', sizeThreads);
 let threadsShown = 0;
 
-/* Roots: planned once, then drawn growing under the sun when the systems connect.
-   Each root is a list of points: across (-1 to 1) and down (0 to 1), plus the moment it starts to grow. */
-const roots = (() => {
-  let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const list = [];
-  const grow = (across, down, lean, reach, thick, starts, depth) => {
-    const points = [[across, down]], parts = 34, phase = random() * 6;
-    for (let i = 1; i <= parts; i++) {
-      lean += (random() - .5) * .16; lean *= 1.012;
-      across += lean / parts * (.35 + i / parts * 1.1) + Math.sin(i * .55 + phase) * .009; down += reach / parts;
-      points.push([across, down]);
-      if (depth < 2 && i > 5 && i < 28 && random() < (depth ? .04 : .09)) grow(across, down, lean + (random() < .5 ? -1 : 1) * (.25 + random() * .4), reach * (1 - i / parts) * (.6 + random() * .5), thick * (1 - i / parts) * .75, starts + i / parts * .55, depth + 1);
-    }
-    list.push({points, thick, starts, main:!depth});
+/* When the systems connect, "You" stand on a mound like the tree on the homepage. The roots rest dark in the soil,
+   and only the stretch a pulse is passing through lights up. Each pulse runs up a root and into "You". */
+const mound = (() => {
+  let seed = 11; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, dots = [{x:0, y:-4, up:-1, w:22, far:0}];
+  const brow = x => { const d = Math.min(1, Math.abs(x) / 320); return 128 * (.72 * d * d * (3 - 2 * d) + .28 * d ** 1.6) + 1.8 * Math.sin(x * .041 + 1) * Math.min(1, d * 4); };
+  const limb = (from, angle, long, thick, thin, splits, bend) => {
+    const steps = Math.round(long / 5), wiggle = random() * 6; let id = from, {x, y} = dots[from];
+    for (let i = 1; i <= steps; i++) { angle += bend / steps + Math.sin(i / steps * 6.28 + wiggle) * .055; x += Math.cos(angle) * 5; y += Math.sin(angle) * 5; dots.push({x, y, up:id, w:thick + (thin - thick) * i / steps, far:dots[id].far + 5}); id = dots.length - 1; }
+    if (!splits) return dots[id].end = true;
+    limb(id, angle - .3, long * .75, thin * .9, 1.5, 0, .2); limb(id, angle + .28, long * .66, thin * .8, 1.5, 0, -.2);
   };
-  [-.95, -.62, -.34, -.1, .14, .4, .68, 1].forEach((lean, i) => grow(0, 0, lean, .75 + random() * .3, i % 3 ? 1.6 : 2.3, 0, 0));
-  return list;
+  [[.42, 170, .16, 17, 2.4, 0], [.83, 92, -.12, 15, 6.4, 1], [1.22, 70, -.2, 13, 6, 1]].forEach(([angle, long, bend, thick, thin, splits]) => [1, -1].forEach(d => limb(0, d > 0 ? angle : Math.PI - angle, long, thick, thin, splits, bend * d)));
+  dots.forEach(p => { p.y = Math.max(p.y, brow(p.x) + 7 + p.far * .11); p.tail = 0; });
+  for (let n = dots.length - 1; n > 0; n--) { const q = dots[dots[n].up]; q.tail = Math.max(q.tail, dots[n].tail + dots[n].far - q.far); }
+  dots.forEach(p => p.w *= .32 + .68 * Math.min(1, p.tail / 46));
+  const paths = dots.filter(p => p.end).map(p => { const path = [p]; while (p.up >= 0) path.push(p = dots[p.up]); return path; });
+  return {brow, dots, paths};
 })();
+const blend = (a, b, t) => { t = Math.max(0, Math.min(1, t)); return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }, paint = (c, a = 1) => `rgba(${c},${a})`;
+const CORAL = [232, 80, 74], PEACH = [255, 163, 108];
+let moundPicture = null, moundKey = '';      // drawn once per screen size, then reused
+
+function drawMound(x, top, size, stem) {
+  const key = [x, top, size, innerWidth, innerHeight].map(Math.round).join() + size.toFixed(2); if (key === moundKey) return moundPicture;
+  moundKey = key; const canvas = moundPicture = make('canvas'), c = canvas.getContext('2d'), scale = Math.min(devicePixelRatio, 2); canvas.width = innerWidth * scale; canvas.height = innerHeight * scale; c.setTransform(scale, 0, 0, scale, 0, 0);
+  const edge = () => { c.beginPath(); for (let i = -400; i <= 400; i += 5) c.lineTo(x + i * size, top + mound.brow(i) * size); };
+  let g; edge(); c.lineTo(x + 400 * size, top + 260 * size); c.lineTo(x - 400 * size, top + 260 * size); c.closePath();
+  g = c.createLinearGradient(0, top, 0, top + 150 * size); [[0, '#3A2627'], [.3, '#2A1F22'], [1, '#1B1A1E']].forEach(s => g.addColorStop(...s)); c.fillStyle = g; c.fill();
+  c.save(); c.clip(); [[16, .05], [8, .09], [3.5, .2]].forEach(([wide, glow]) => { edge(); c.strokeStyle = paint(PEACH, glow * 1.5); c.lineWidth = wide * 2 * size; c.stroke(); }); c.restore();
+  edge(); c.strokeStyle = paint([255, 190, 145], .85); c.lineWidth = 1.5; c.stroke();
+  c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(x, top + 20 * size); c.scale(1, .56); g = c.createRadialGradient(0, 0, 190 * size, 0, 0, 325 * size); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-600 * size, -500 * size, 1200 * size, 1500 * size); c.restore(); c.globalCompositeOperation = 'source-over';
+  const wood = (tone, part, lift) => mound.dots.forEach(p => { if (p.up < 0) return; const q = mound.dots[p.up]; c.lineCap = 'round'; c.strokeStyle = paint(blend([33, 27, 31], blend([40, 28, 31], tone, p.far / 30), p.tail / 40)); c.lineWidth = Math.max(1.2, p.w * size) * part; c.beginPath(); c.moveTo(x + q.x * size, top + (q.y - lift) * size); c.lineTo(x + p.x * size, top + (p.y - lift) * size); c.stroke(); });
+  wood([88, 54, 50], 1, 0); wood([122, 74, 66], .42, 1.1);
+  // the trunk, from the mound up to "You"
+  const k = Math.max(.5, size); c.fillStyle = '#1A171B'; c.beginPath(); c.moveTo(x - 9 * k, top - stem); c.bezierCurveTo(x - 11 * k, top - 22 * k, x - 17 * k, top - 6 * k, x - 46 * k, top + 6 * k); c.lineTo(x + 46 * k, top + 6 * k); c.bezierCurveTo(x + 17 * k, top - 6 * k, x + 11 * k, top - 22 * k, x + 9 * k, top - stem); c.fill();
+  return canvas;
+}
 
 function drawRoots(now, shown) {
   if (shown < .01 || !visitor.connected) return;
-  const grown = calmMotion ? 9 : Math.max(0, now - burstStart - .5) / 2.6;
-  const you = find('#you').getBoundingClientRect(), x = you.left + you.width / 2;
-  const sunMiddle = innerHeight * (1 - horizonHeight - view.sun), sunBottom = sunMiddle + innerHeight * .128;
-  const horizon = innerHeight * (1 - horizonHeight), ground = sunBottom > horizon ? horizon + innerHeight * .05 : horizon, wide = Math.min(innerWidth * .5, 470), deep = innerHeight - ground;
-  const place = ([across, down]) => [x + across * wide, ground + down * deep];
-  const color = pen.createLinearGradient(0, sunBottom, 0, innerHeight); color.addColorStop(0, 'rgba(255,217,188,.95)'); color.addColorStop(.72, 'rgba(246,240,232,.6)'); color.addColorStop(1, 'rgba(246,240,232,.12)');
-  pen.strokeStyle = color; pen.lineCap = 'round'; pen.globalAlpha = shown;
-  roots.forEach(root => {
-    const reached = Math.min(1, Math.max(0, grown - .2 - root.starts) / .8) * (root.points.length - 1);
-    for (let i = 0; i < reached; i++) {
-      const a = place(root.points[i]), b = place(root.points[i + 1]), part = Math.min(1, reached - i);
-      pen.lineWidth = Math.max(.6, root.thick * (1 - i / root.points.length) ** .8);
-      pen.beginPath(); pen.moveTo(...a); pen.lineTo(a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part); pen.stroke();
-    }
-    // small lights travel up the main roots and feed the fruit
-    if (root.main && grown > 1.1 && !calmMotion) {
-      const t = 1 - (now * .16 + root.points[9][0] * 3 + 9) % 1, at = t * (root.points.length - 1), i = Math.floor(at), a = place(root.points[i]), b = place(root.points[Math.min(i + 1, root.points.length - 1)]);
-      pen.fillStyle = '#FFE3CC'; pen.globalAlpha = shown * Math.sin(t * Math.PI); pen.beginPath(); pen.arc(a[0] + (b[0] - a[0]) * (at - i), a[1] + (b[1] - a[1]) * (at - i), 2.6, 0, 7); pen.fill(); pen.globalAlpha = shown;
-    }
-  });
+  const you = find('#you').getBoundingClientRect(), x = you.left + you.width / 2, floor = find('footer').getBoundingClientRect().top - 2;
+  const top = you.bottom + (floor - you.bottom) * .42, size = (floor - top) / 142, rise = calmMotion ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - burstStart - .3) / 1.6)) ** 3;
+  pen.save(); pen.globalAlpha = shown * rise; pen.setTransform(1, 0, 0, 1, 0, (1 - rise) * 60); pen.drawImage(drawMound(x, top, size, top - you.bottom + 8), 0, 0); pen.restore();
+  if (rise < 1 || calmMotion) return;
+  // one pulse about every second, each up a different root
+  pen.lineCap = pen.lineJoin = 'round'; pen.globalAlpha = shown; const turn = now / .95, soilEnds = path => path.length - 1;
+  for (let n = 0; n < 4; n++) {
+    const id = Math.floor(turn) - n, path = mound.paths[(id * 5 % mound.paths.length + mound.paths.length) % mound.paths.length], full = [...path.map(p => [x + p.x * size, top + p.y * size]), [x, you.bottom]], at = (turn - id) * .95 * 19, soil = soilEnds(path);
+    const spot = f => { const i = Math.min(full.length - 2, Math.floor(f)), t = f - i; return [full[i][0] + (full[i + 1][0] - full[i][0]) * t, full[i][1] + (full[i + 1][1] - full[i][1]) * t]; };
+    const stretch = (a, b, color, wide) => { if (b - a < .05) return; pen.beginPath(); pen.moveTo(...spot(a)); for (let i = Math.ceil(a); i < b; i++) pen.lineTo(...full[i]); pen.lineTo(...spot(b)); pen.strokeStyle = color; pen.lineWidth = wide; pen.stroke(); };
+    const middle = path[Math.max(0, Math.min(path.length - 1, Math.round(at - 4)))].w * size;
+    for (let t = 0; t < 14; t++) { const a = Math.max(0, at - 15 + t * .8), b = Math.min(full.length - 1, at - t * .3); if (b <= 0 || a >= full.length - 1) continue;
+      stretch(a, Math.min(b, soil), paint(CORAL, .026), (34 - t * 2.1) * Math.max(.7, size)); stretch(a, Math.min(b, soil), paint(blend(CORAL, PEACH, t / 9), .15), Math.max(1.8, Math.min(8, middle)) * (1.06 - t * .035)); stretch(Math.max(a, soil), b, paint(PEACH, .12), 3.2 - t * .1); }
+  }
   pen.globalAlpha = 1;
 }
 
@@ -835,7 +827,7 @@ function frame() {
   }
   target.travel = visitor.scene * 9; target.wire = fixed ? 1 : 0;
   const ease = calmMotion ? 1 : 1 - Math.exp(-passed * 1.9);
-  for (const key of ['planet', 'day', 'height', 'tilt', 'sun', 'travel', 'wire']) view[key] += (target[key] - view[key]) * ease;
+  for (const key of ['day', 'height', 'tilt', 'sun', 'travel', 'wire']) view[key] += (target[key] - view[key]) * ease;
   if (world) world(now, passed);
   drawThreads(now, passed);
   requestAnimationFrame(frame);
