@@ -1,11 +1,13 @@
 /* =====================================================================
-   The landscape under the homepage headline: a mountain range at sunset,
-   rolling ground made of map lines, and one strong tree with its roots
-   running down through it. The tree grows once when the page opens. Then
-   the ground rolls slowly, light travels up the roots, and the fruit
-   brightens when it arrives. A tap or click sends a rush of light up.
+   The landscape under the homepage headline: 3D hills and mountains made
+   of map lines at sunset, and one strong oak with its roots running down
+   through them. The map lines keep flowing across the hills. Every few
+   seconds a wave of color rolls out from the tree. The land lights up
+   under the cursor, and a tap or click sends a wave from that spot and a
+   rush of light up the roots. Light in the roots makes the fruit glow.
    Used by index.html. The space it sits in is set by .hero in
-   graphite.css, section 4. If this file can't run, a plain sunset shows.
+   graphite.css, section 4. Phones and browsers that can't draw in 3D get
+   flat map lines instead. If this file can't run, a plain sunset shows.
    ===================================================================== */
 (function () {
   var hero = document.querySelector(".hero"); if (!hero) return;
@@ -14,7 +16,7 @@
   function layer() { var c = document.createElement("canvas"); return { c: c, p: c.getContext("2d") }; }
   var sky = layer(), wood = layer();                      // drawn once and reused, so each frame is cheap
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, GROW = 2400;
-  var W, H, sharp, S, tree, ground, lights = [], nextLight = 0, born = 0, last = 0, ready = false, running = false, onScreen = true;
+  var W, H, sharp, S, tree, ground, lights = [], nextLight = 0, born = 0, last = 0, ready = false, running = false, onScreen = true, quality = 1, slow = 0;
 
   /* Where things sit. x = the tree's spot in pixels, size = how big it is, land = height of the ground above the bottom edge.
      On wide screens the tree stands to the right of the words. On narrower ones it stands under the button. */
@@ -76,6 +78,66 @@
       if (r % 3 == 0) { c.strokeStyle = rgb(mix(PEACH, CORAL, t * 1.3), .95 - .5 * t); c.lineWidth = r ? 1.7 : 2.2; } else { c.strokeStyle = rgb([140, 155, 175], .3); c.lineWidth = 1; } c.stroke();
     }
   }
+  // ---------- the land in 3D ----------
+  // Height of the ground at any spot (x = left and right, z = distance away). The same math runs here and in the drawing code below,
+  // so the tree always stands on the ground. Close by it's rolling hills. Far away it turns into mountains.
+  var HEIGHT = [
+    "float hills(vec2 p){p+=.9*sin(p.yx*.33+vec2(.4,1.7));",
+    " return 1.35*(.34*sin(p.x*.23+p.y*.11+1.3)+.27*sin(p.x*-.17+p.y*.31+4.1)+.2*sin(p.x*.47-p.y*.29+2.2)+.13*sin(p.x*.71+p.y*.63+.7)+.08*sin(p.x*1.31-p.y*.93+5.));}",
+    "float ridge(vec2 p){p.x+=2.2*sin(p.y*.09+p.x*.05);float a=1.-sqrt(pow(sin(p.x*.074+1.5*sin(p.x*.027+1.)+p.y*.012),2.)+.012),b=1.-sqrt(pow(sin(p.x*.171+p.y*.03+1.),2.)+.03);return (.72*a*a+.3*b)*mix(.5,1.,smoothstep(.05,.38,abs(p.x/p.y)));}",
+    "float far(float z){return smoothstep(52.,100.,z);}",
+    "float ground_(vec2 p){float k=length(p-tree)/7.;return hills(p)*(1.-.8*far(p.y))*(1.-.75*exp(-k*k))+.5*exp(-k*k)+far(p.y)*ridge(p)*peak;}"
+  ].join("\n");
+  function hillsAt(x, z) { var a = x + .9 * Math.sin(z * .33 + .4), b = z + .9 * Math.sin(x * .33 + 1.7); return 1.35 * (.34 * Math.sin(a * .23 + b * .11 + 1.3) + .27 * Math.sin(a * -.17 + b * .31 + 4.1) + .2 * Math.sin(a * .47 - b * .29 + 2.2) + .13 * Math.sin(a * .71 + b * .63 + .7) + .08 * Math.sin(a * 1.31 - b * .93 + 5)); }
+  var EYE = 2.2, NEAR = 5, FAR = 118, COLS = 230, ROWS = 150, land3d = null, view = {}, waves = [[0, 0, -99], [0, 0, -99]], nextWave = 3.4, mouse = { x: 0, z: 0, on: 0, want: 0 };
+  function build3d() {
+    var c = document.createElement("canvas"), gl = c.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
+    var program = gl.createProgram();
+    [[gl.VERTEX_SHADER, ["precision highp float;attribute vec2 spot;uniform vec2 size,tree;uniform float peak,lens,eye,skyline,near,far_;varying vec3 world;", HEIGHT,
+      "void main(){float z=near*pow(far_/near,spot.y),x=spot.x*(size.x*.5+30.)*z/lens,h=ground_(vec2(x,z));world=vec3(x,h,z);",
+      " vec2 px=vec2(size.x*.5+lens*x/z,skyline+lens*(eye-h)/z);gl_Position=vec4(px.x/size.x*2.-1.,1.-px.y/size.y*2.,spot.y*1.8-.9,1.);}"].join("\n")],
+     [gl.FRAGMENT_SHADER, ["#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 world;uniform vec2 tree;uniform float peak,time,lens,eye;uniform vec3 waveA,waveB,mouse;", HEIGHT,
+      // turns height into thin map lines
+      "float line(float v,float w){float d=fwidth(v);return (1.-smoothstep(d*w*.5,d*(w*.5+1.),abs(fract(v-.5)-.5)))*(1.-smoothstep(.35,.9,d));}",
+      "float ring(vec3 w){float t=time-w.z;if(t<0.||t>7.)return 0.;float a=length((world.xz-w.xy)*vec2(1.,.8)),b=a-t*7.5;return exp(-b*b*.14)*exp(-t*.42)*smoothstep(0.,.25,t);}",
+      "void main(){vec2 p=world.xz;float f=far(p.y),h=ground_(p),e=.05+.012*p.y;",
+      " vec3 n=normalize(vec3(h-ground_(p+vec2(e,0.)),e,h-ground_(p+vec2(0.,e))));vec3 toEye=normalize(vec3(-world.x,eye-h,-p.y));",
+      " float level=h*mix(mix(11.,5.6,smoothstep(7.,34.,p.y)),1.3,f)-time*.11,thin=line(level,.7),bold=line(level/4.,1.25),which=mod(floor(level/4.+.5),2.);",
+      " vec3 sunset=mix(vec3(.91,.314,.29),vec3(1.,.64,.42),smoothstep(-1.,1.,p.x/p.y*2.2+.2*sin(p.y*.3)));",
+      " float rim=pow(1.-clamp(dot(n,toEye),0.,1.),3.),slope=clamp(n.z*.9+n.x*sign(tree.x-p.x)*.5,0.,1.);",       // crests catch the sunset, and so do slopes that face it
+      " vec3 c=mix(vec3(.098,.102,.118),vec3(.15,.125,.14),smoothstep(8.,45.,p.y));",
+      " c+=sunset*(rim*.2+slope*.1)*smoothstep(4.,30.,p.y);",
+      " c=mix(c,vec3(.36,.165,.16)+sunset*(slope*.24+rim*.05),f*.85);",
+      " c+=vec3(.96,.94,.91)*thin*mix(.17,.1,f);",
+      " c=mix(c,mix(vec3(.62,.6,.6),sunset,which),bold*mix(.35,.75,which)*mix(1.,.55,f));",
+      " float wave=ring(waveA)*.8+ring(waveB)*1.25,hover=mouse.z*exp(-dot(p-mouse.xy,p-mouse.xy)/(6.+p.y*p.y*.022));",
+      " c=mix(c,mix(sunset,vec3(1.,.75,.54),.45),clamp(wave*(thin*.85+bold*1.1+.1),0.,.95));c=mix(c,sunset,clamp(hover*(thin*.75+bold*.9+.09),0.,.9));",
+      " gl_FragColor=vec4(min(c,1.),1.);}"].join("\n")]].forEach(function (part) { var s = gl.createShader(part[0]); gl.shaderSource(s, part[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && window.console) console.warn("hero-land", gl.getShaderInfoLog(s)); gl.attachShader(program, s); });
+    gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null; gl.useProgram(program); gl.enable(gl.DEPTH_TEST);
+    var spots = new Float32Array((COLS + 1) * (ROWS + 1) * 2), faces = new Uint16Array(COLS * ROWS * 6), n = 0, y, x, k;
+    for (y = 0; y <= ROWS; y++) for (x = 0; x <= COLS; x++) { spots[n++] = x / COLS * 2 - 1; spots[n++] = y / ROWS; }
+    for (n = 0, y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) { k = y * (COLS + 1) + x; faces[n++] = k; faces[n++] = k + 1; faces[n++] = k + COLS + 1; faces[n++] = k + 1; faces[n++] = k + COLS + 2; faces[n++] = k + COLS + 1; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, spots, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, faces, gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(program, "spot"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    var u = {}; ["size", "tree", "peak", "lens", "eye", "skyline", "near", "far_", "time", "waveA", "waveB", "mouse"].forEach(function (name) { u[name] = gl.getUniformLocation(program, name); });
+    c.addEventListener("webglcontextlost", function () { land3d = null; });
+    return { c: c, gl: gl, u: u, count: faces.length };
+  }
+  // Points the camera so the tree's spot on the ground lands exactly under its trunk
+  function aim() {
+    view.lens = W < 700 ? 620 : 940; view.z = W < 700 ? 30 : 36; view.x = (S.x - W / 2) * view.z / view.lens; view.peak = W < 700 ? 10 : 11.5;
+    var h = hillsAt(view.x, view.z) * .25 + .5; view.skyline = ground - view.lens * (EYE - h) / view.z;
+    if (!land3d) return; var gl = land3d.gl, u = land3d.u; view.top = Math.max(0, Math.floor(view.skyline - 150));   // only the land is drawn in 3D, not the sky
+    land3d.c.width = canvas.width; land3d.c.height = Math.round((H - view.top) * sharp); gl.viewport(0, 0, land3d.c.width, land3d.c.height);
+    gl.uniform2f(u.size, W, H - view.top); gl.uniform2f(u.tree, view.x, view.z); gl.uniform1f(u.peak, view.peak); gl.uniform1f(u.lens, view.lens); gl.uniform1f(u.eye, EYE); gl.uniform1f(u.skyline, view.skyline - view.top); gl.uniform1f(u.near, NEAR); gl.uniform1f(u.far_, FAR);
+  }
+  // Which spot on the ground is under the cursor
+  function spotAt(event) { var box = canvas.getBoundingClientRect(), y = event.clientY - box.top - view.skyline, z = y < 8 ? 90 : Math.min(90, view.lens * EYE / y); return { x: (event.clientX - box.left - W / 2) * z / view.lens, z: z, ground: y > 0 }; }
+  function paint3d(time, pause) {
+    var gl = land3d.gl, u = land3d.u; if (!calm && time > nextWave) { waves[0] = [view.x, view.z, time]; nextWave = time + 8; } mouse.on += (mouse.want - mouse.on) * Math.min(1, pause * .006);
+    gl.uniform1f(u.time, time); gl.uniform3f(u.waveA, waves[0][0], waves[0][1], waves[0][2]); gl.uniform3f(u.waveB, waves[1][0], waves[1][1], waves[1][2]); gl.uniform3f(u.mouse, mouse.x, mouse.z, mouse.on);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, land3d.count, gl.UNSIGNED_SHORT, 0);
+  }
   function at(p) { return [S.x + p.x * S.size, ground + p.y * S.size]; }
   function limbs(c, list, limit, color, extra) { c.lineCap = "round"; list.forEach(function (p) { if (p.up < 0 || p.far > limit) return; var a = at(list[p.up]), b = at(p); c.strokeStyle = rgb(color(p)); c.lineWidth = Math.max(1.3, p.w * S.size) + (extra || 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }); }
   function leaves(c, swell) { c.beginPath(); tree.clumps.forEach(function (k) { var b = at({ x: k[0], y: k[1] }), r = k[2] * S.size * swell; c.moveTo(b[0] + r * 1.5 * Math.cos(k[3]), b[1] + r * 1.5 * Math.sin(k[3])); c.ellipse(b[0], b[1], r * 1.5, r * .85, k[3], 0, 7); }); c.fill(); }
@@ -108,19 +170,23 @@
   }
   function draw(now) {
     if (!born) born = now; var grown = calm ? 1 : Math.min(1, (now - born) / GROW), pause = Math.min(60, now - last), time = calm ? 0 : (now - born) / 1000; grown = 1 - Math.pow(1 - grown, 2); last = now;
-    pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(sky.c, 0, 0); pen.setTransform(sharp, 0, 0, sharp, 0, 0); paintLand(pen, time, grown);
+    pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(sky.c, 0, 0); if (land3d) { paint3d(time, pause); pen.drawImage(land3d.c, 0, Math.round(view.top * sharp)); } else { pen.setTransform(sharp, 0, 0, sharp, 0, 0); paintLand(pen, time, grown); }
     if (!ready) { wood.p.setTransform(sharp, 0, 0, sharp, 0, 0); wood.p.clearRect(0, 0, W, H); paintTree(wood.p, grown); ready = grown >= 1; }
     pen.setTransform(1, 0, 0, 1, 0, 0); pen.drawImage(wood.c, 0, 0); pen.setTransform(sharp, 0, 0, sharp, 0, 0); if (ready && !calm) paintLights(pen, pause, now);
     paintFruit(pen, grown);
   }
   function resize() {
-    W = hero.clientWidth; H = hero.clientHeight; sharp = Math.min(devicePixelRatio || 1, 2); S = setup(W); ground = H - S.land; if (!tree) tree = grow();
-    canvas.style.height = H + "px"; [canvas, sky.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); paintSky(); ready = false; draw(performance.now());
+    W = hero.clientWidth; H = hero.clientHeight; sharp = quality < 1 ? 1 : Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); S = setup(W); ground = H - S.land; if (!tree) { tree = grow(); land3d = build3d(); }
+    canvas.style.height = H + "px"; [canvas, sky.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); aim(); paintSky(); ready = false; draw(performance.now());
   }
   // About 30 pictures a second, and only while it's on screen, to save battery
-  function frame(now) { if (!onScreen) { running = false; return; } if (now - last > 30) draw(now); requestAnimationFrame(frame); }
+  function frame(now) { if (!onScreen) { running = false; return; } if (now - last > 30) { if (ready) watch(now - last); draw(now); } requestAnimationFrame(frame); }
+  // On a slow phone or computer: first draw it less sharp, and if that isn't enough, switch to flat map lines
+  function watch(gap) { if (gap > 1500 || !land3d) return; slow = gap > 75 ? slow + 1 : Math.max(0, slow - 1); if (slow < 14) return; slow = 0; if (quality == 1) quality = .5; else land3d = null; resize(); }
   function start() { if (!running && !calm) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  hero.addEventListener("pointerdown", function () { if (ready && !calm) tree.tips.forEach(light); });
+  hero.addEventListener("pointerdown", function (event) { if (!ready || calm) return; var s = spotAt(event); waves[1] = [s.x, s.z, (performance.now() - born) / 1000]; tree.tips.forEach(light); });
+  hero.addEventListener("pointermove", function (event) { if (event.pointerType == "touch") return; var s = spotAt(event); mouse.want = s.ground ? 1 : 0; if (s.ground) { mouse.x = s.x; mouse.z = s.z; } });
+  hero.addEventListener("pointerleave", function () { mouse.want = 0; });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else { resize(); addEventListener("resize", resize); }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; if (onScreen) start(); }).observe(canvas); else start();
 })();
