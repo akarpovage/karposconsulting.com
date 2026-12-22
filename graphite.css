@@ -353,3 +353,10 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 body .meetings-iframe-container{max-width:400px;height:696px;margin-inline:auto;overflow:hidden;border-radius:16px;background:#2A2C31}
 body .meetings-iframe-container iframe{display:block;width:calc(100% + 8px) !important;max-width:none;margin-left:-4px;height:712px !important}
 body .cal-embed,body section.cal{min-height:0;background:#2A2C31}
+
+/* ---------- Kit and Playbook prices (checkout.js adds them next to each button) ---------- */
+.cost{font:400 30px/1 var(--f-display);color:#F6F0E8}
+.cost-row{order:5;margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.items>.item .cost-row .btn{margin-top:0;align-self:auto}
+.buy-row .cost{margin-right:-4px}
+.worth{flex:0 0 100%;font-size:15px;line-height:20px;color:#FFA36C;margin-bottom:-2px}

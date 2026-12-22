@@ -11,7 +11,7 @@
    Needs:
      forms.js on the same page (Part 2 uses it to send to HubSpot)
    Safe to change:
-     The payment links, CHECKOUT_FORM_ID, the WORKING_ON_OPTIONS list, and
+     The payment links, the prices, CHECKOUT_FORM_ID, the WORKING_ON_OPTIONS list, and
      the wording inside the pop-up
    ========================================================================== */
 
@@ -42,6 +42,35 @@ var KARPOS_PAYMENT_LINKS = {
   "Fees & Reconciliation Kit": "https://247909900.hs-sites-na2.com/hs/payments/Nm6FPGDqC7ts?referrer=PAYMENT_LINK"
 };
 
+/* PRICES shown next to each button and in the checkout pop-up. One list for the whole site.
+   These only DISPLAY the price. HubSpot does the charging, so change it there first, then here.
+   Kits and Playbooks only. Service prices never go on the website. */
+var KARPOS_PRICES = {
+  "The Start Strong Playbook": 97,
+  "The Build Right Playbook": 97,
+  "The Run Smoother Playbook": 97,
+  "The Grow Smarter Playbook": 97,
+  "Business Setup Kit": 27,
+  "Tech Stack Kit": 27,
+  "Claude Business Setup Kit": 47,
+  "Product Roadmap Kit": 47,
+  "Project Rhythm Kit": 27,
+  "Inbox & Priorities Kit": 27,
+  "Timeline Kit": 27,
+  "Intake & Estimate Kit": 47,
+  "Get Found Kit": 27,
+  "Follow-Up & Reviews Kit": 47,
+  "Fees & Reconciliation Kit": 47
+};
+
+/* The kits inside each Playbook. The site adds up their prices for the "$128 of kits included" line.
+   Build Right is left out because it has one kit, which costs less than the Playbook. */
+var KARPOS_KITS_INSIDE = {
+  "The Start Strong Playbook": ["Business Setup Kit", "Tech Stack Kit", "Claude Business Setup Kit"],
+  "The Run Smoother Playbook": ["Project Rhythm Kit", "Inbox & Priorities Kit", "Timeline Kit", "Intake & Estimate Kit"],
+  "The Grow Smarter Playbook": ["Get Found Kit", "Follow-Up & Reviews Kit", "Fees & Reconciliation Kit"]
+};
+
 (function(){
 
   // Finds every "Coming soon" product button and swaps it for a live link
@@ -62,6 +91,29 @@ var KARPOS_PAYMENT_LINKS = {
       if (comingSoonButton.hasAttribute("data-loc")) liveButton.setAttribute("data-loc", comingSoonButton.getAttribute("data-loc"));
       liveButton.textContent = /Playbook/.test(productName) ? "Get the Playbook" : "Get the kit";
       comingSoonButton.replaceWith(liveButton);
+
+      // Put the price right before the button, on the same line
+      if (KARPOS_PRICES[productName]){
+        var price = document.createElement("span");
+        price.className = "cost";
+        price.textContent = "$" + KARPOS_PRICES[productName];
+        if (liveButton.parentElement.classList.contains("buy-row")) liveButton.before(price);
+        else { // Resource library cards: wrap the price and button in their own row
+          var row = document.createElement("div");
+          row.className = "cost-row";
+          liveButton.replaceWith(row);
+          row.append(price, liveButton);
+        }
+
+        // "$128 of kits included", only when the kits add up to more than the Playbook costs
+        var kitsTotal = (KARPOS_KITS_INSIDE[productName] || []).reduce(function(total, kit){ return total + KARPOS_PRICES[kit]; }, 0);
+        if (kitsTotal > KARPOS_PRICES[productName]){
+          var worth = document.createElement("span");
+          worth.className = "worth";
+          worth.textContent = "$" + kitsTotal + " of kits included";
+          price.before(worth);
+        }
+      }
 
       // Hide any "coming soon" notes for this product, and show its "available now" notes
       document.querySelectorAll('[data-soon-for]').forEach(function(note){
@@ -149,7 +201,7 @@ var KARPOS_PAYMENT_LINKS = {
     popupBackground.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ck-h">'
       + '<button class="x" type="button" aria-label="Close">&times;</button>'
       + '<h2 id="ck-h">Great pick!</h2>'
-      + '<p>Tell me who the <strong>' + makeSafeText(productName) + '</strong> is for. You\'ll pay on the next screen, and your files open right after. A copy comes by email too.</p>'
+      + '<p>Tell me who the <strong>' + makeSafeText(productName.replace(/^The /, '')) + '</strong>' + (KARPOS_PRICES[productName] ? ' ($' + KARPOS_PRICES[productName] + ')' : '') + ' is for. You\'ll pay on the next screen, and your files open right after. A copy comes by email too.</p>'
       + '<form novalidate>'
       + '<label for="ck-f">First name</label><input id="ck-f" type="text" autocomplete="given-name">'
       + '<label for="ck-e">Email</label><input id="ck-e" type="email" autocomplete="email">'
