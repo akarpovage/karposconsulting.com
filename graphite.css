@@ -84,7 +84,6 @@ main .card.optin{background:var(--box) !important}
 #problem .pstats{background:var(--page)}
 
 /* ---- 7. Links and small text ---- */
-.kitcard em,.kitstrip .textlink,.tile .more,.when,.outcome .ico{color:var(--peach)}
 .layers figcaption,body #problem .ba-intro .ba-h,body section.cal .cal-wait,.kitstrip>p.muted{color:var(--muted)}
 body #problem .ba-intro{border-top-color:var(--edge)}
 body #problem .ba-arrow{background:var(--sand);color:#2A2C31}
@@ -175,21 +174,17 @@ footer.site,body footer.site{border-radius:0}
 /* ---- 18. Kits, Playbooks and free guides, on every page they appear.
    Each card reads top to bottom: a picture of what you get, its name, what it does for you, what it is.
    Pictures come from make_product_art.py in Drive. ---- */
-.items>.item,.kitcard,.more.covers a{position:relative;overflow:hidden;padding:0 0 24px !important;gap:0 !important;text-align:left;background:#363940;border:1px solid var(--edge)}
+.items>.item,.buy{position:relative;overflow:hidden;padding:0 0 24px !important;gap:0 !important;text-align:left;background:#363940;border:1px solid var(--edge)}
 .items>.item{display:flex;flex-direction:column}
-.kitcard,.more.covers a{display:flex;flex-direction:column;align-items:flex-start}
-.items>.item>:not(.art),.kitcard>:not(.art),.more.covers a>:not(.art):not(.best){margin-inline:24px}
-.art,.kitcard .art,.more.covers a .art{display:block;width:100%;height:auto;aspect-ratio:9/5;flex:none;box-sizing:border-box;margin:0 0 20px;padding:14px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(27,29,33,.5),rgba(27,29,33,.5)),#1B1D21 url(/images/topo-lines-graphite.svg) 30% 20%/900px auto}
+.items>.item>:not(.art){margin-inline:24px}
+.art{display:block;width:100%;height:auto;aspect-ratio:9/5;flex:none;box-sizing:border-box;margin:0 0 20px;padding:14px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(27,29,33,.5),rgba(27,29,33,.5)),#1B1D21 url(/images/topo-lines-graphite.svg) 30% 20%/900px auto}
 .items>.item h3{order:1;font:500 16px/22px var(--f-body);color:#FFA36C;margin-block:0 6px}
-.items>.item .does,.kitcard b,.more.covers a b{font:400 25px/1.22 var(--f-display);color:#F6F0E8;margin-block:0 10px;text-wrap:balance}
+.items>.item .does,.buy .does{font:400 25px/1.22 var(--f-display);color:#F6F0E8;margin-block:0 10px;text-wrap:balance}
 .items>.item .does{order:2}
 .items>.item .what{order:3;font-size:16px;line-height:24px;color:#D2CBC2;margin-block:0 6px}
 .items>.item .inside{order:4}
 .items>.item .btn{order:5;margin-top:auto;align-self:flex-start}
-.kitcard b,.more.covers a b{font-size:22px;margin-bottom:8px}
-.more.covers a .best{top:16px;right:16px;z-index:1;box-shadow:none}
-.kitcard span,.more.covers a span.nm{text-align:left;align-self:flex-start;justify-self:start;padding:0;font:500 15px/21px var(--f-body);color:#FFA36C}
-.pbs .item.pb,.more.covers a.pb-link{border:1.5px solid transparent;box-shadow:none;background:linear-gradient(#26282D,#26282D) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
+.pbs .item.pb,.buy.pb{border:1.5px solid transparent;box-shadow:none;background:linear-gradient(#26282D,#26282D) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box}
 .free-s .items>.item.free,.free-s .items>.item.free:first-child{display:flex;flex-direction:column;border:1px solid var(--edge);background:#363940;grid-template-columns:none}
 .free-s .items>.item.free h3{font:500 16px/22px var(--f-body)}
 .free-s .items>.item.free .btn{margin-top:auto}
@@ -202,9 +197,6 @@ footer.site,body footer.site{border-radius:0}
   .free-s .items{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
   .free-s .items>.item.free{grid-column:span 2}.free-s .items>.item.free:nth-child(n+4){grid-column:span 3}
   .free-s .items>.item:nth-child(n+4) .art{aspect-ratio:21/9}
-  .more.covers a.pb-link{display:grid;grid-template-columns:minmax(0,360px) 1fr;grid-template-rows:1fr auto auto 1fr;padding:0 !important}
-  .more.covers a.pb-link .art{grid-row:1/5;margin:0;height:100%}
-  .more.covers a.pb-link b{grid-row:2;font-size:28px}.more.covers a.pb-link .nm{grid-row:3}
 }
 .item .inside{margin-block:6px 12px}
 .pbs .item.pb .inside{margin-block:12px 18px}
@@ -219,7 +211,6 @@ footer.site,body footer.site{border-radius:0}
 .whyd .why::before{display:none}
 @media (prefers-reduced-motion:reduce){.inside summary::after{transition:none}}
 
-@media (max-width:700px){.more.covers a.pb-link .art{order:-1}.more.covers a .best{position:static;align-self:flex-start;margin:0 24px 12px}}
 
 /* ---- 19. The live "You" map (homepage). Lines and switch are run by owner-map.js ---- */
 body #problem .pb-top{flex-direction:column;align-items:center;gap:20px}
@@ -291,3 +282,39 @@ body #problem .pb-head .pb-solve{margin-top:8px}
 @keyframes art-spread{from{opacity:0;transform:scale(.4)}}
 @keyframes art-draw{from{stroke-dashoffset:1}}
 @keyframes art-feed{from{stroke-dashoffset:-1}}
+
+/* ---- 21. Playbooks and kits for sale on the homepage and service pages ---- */
+.buys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.buys.one{grid-template-columns:1fr}
+.buys.kits-3{grid-template-columns:repeat(3,minmax(0,1fr))}.buys.kits-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.buy{display:flex;flex-direction:column;border-radius:16px;scroll-margin-top:96px}
+.buy .art{margin:0}
+.buy.pb .art{aspect-ratio:52/29}
+.buy-words{display:flex;flex-direction:column;flex:1;padding:22px 24px 0}
+.buy h3{font:500 16px/22px var(--f-body);color:#FFA36C;margin:0 0 6px}
+.buy .does{margin:0 0 8px}
+.buy .what{font-size:16px;line-height:24px;color:#D2CBC2;margin:0}
+.buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:auto;padding-top:20px}
+.buy-row>a:not(.btn){color:#FFA36C;font-weight:500;font-size:16px;padding-block:10px}
+.kits-3 .does,.kits-4 .does{font-size:21px}
+.only-one{text-align:center;margin:28px auto 0;color:#D2CBC2;font-size:17px;line-height:27px;max-width:40em}
+.only-one a{color:#FFA36C}
+@media (min-width:701px){
+  .buys.one .buy,.buys.kits-1 .buy{flex-direction:row;padding:0 !important}
+  .buys.kits-1{grid-template-columns:1fr}
+  .buys.one .art{width:46%}.buys.kits-1 .art{width:34%}
+  .buys.one .buy-words,.buys.kits-1 .buy-words{justify-content:center;padding:28px 36px}
+  .buys.one .buy-row,.buys.kits-1 .buy-row{margin-top:0}
+  .buys.one .does{font-size:32px}
+}
+@media (min-width:701px) and (max-width:1050px){.buys.kits-3,.buys.kits-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .buys.one{display:block}
+  .buys.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-22px;padding-inline:22px;scroll-padding-inline:22px;gap:14px}
+  .buys.rail .buy{flex:0 0 min(86%,330px);scroll-snap-align:start}
+}
+/* The checkout and free guide pop-ups are white, so their words stay dark */
+.ck,.fg{--muted:#5b5d63;--text:#2A2C31;--border:#e4d9d2;color:#2A2C31}
+.ck h2,.fg h2,.ck strong,.fg strong,.ck label,.fg label,.ck input,.fg input,.ck .chip,.fg .chip{color:#2A2C31}
+.ck input,.fg input,.ck select,.fg select,.ck textarea,.fg textarea,.ck .chip,.fg .chip{background:#fff !important;color-scheme:light}
+.ck .chip[aria-pressed=true],.fg .chip[aria-pressed=true]{background:#FFF4EE !important}
