@@ -690,7 +690,41 @@ const view = {...scenes[0], travel:0, wire:0};           // where the world is r
 
 let horizonHeight = .25;                                 // how far up the screen the horizon sits (0 to 1)
 let world = null;
-try { world = buildWorld(); } catch (error) { console.log('3D is not available, showing a plain background', error); }
+try { world = buildWorld(); } catch (error) { console.log('3D is not available, drawing the same view flat', error); try { world = flatWorld(); } catch (e) {} }
+
+// The same sunset, mountains and topographic ground, drawn flat. For phones and in-app browsers that don't run 3D.
+function flatWorld() {
+  const canvas = find('#world'), c = canvas.getContext('2d'); let W, H;
+  const resize = () => { const scale = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; canvas.width = W * scale; canvas.height = H * scale; c.setTransform(scale, 0, 0, scale, 0, 0); };
+  resize(); addEventListener('resize', resize);
+  const ridge = (x, shift, sharp) => { let u = x + shift, y = 0, a = 1, f = 1; for (let o = 0; o < 5; o++) { y += a * (1 - Math.abs(Math.sin(u * f * 1.7 + o * 1.9 + shift))); a *= .46; f *= 2.07; } return (y / 1.8) ** sharp; };
+  return now => {
+    const time = calmMotion ? 0 : now, wire = Math.min(1, view.wire * 1.15), slope = Math.tan(view.tilt * Math.PI / 180) / Math.tan(Math.PI * 25 / 180);
+    horizonHeight = view.tilt > 40 ? 2 : (1 + slope) / 2;
+    const down = view.tilt > 0, skyline = down ? -H * .12 : H * (1 - horizonHeight);            // looking straight down, the map fills the screen
+    c.fillStyle = '#1b1d21'; c.fillRect(0, 0, W, H);
+    if (!down) {
+      const warm = Math.min(1, view.day * 2), g = c.createLinearGradient(0, skyline, 0, skyline - H * (.3 + warm * .35));
+      g.addColorStop(0, paint(blend([168, 74, 67], [232, 118, 90], warm))); g.addColorStop(.4, paint(blend([168, 74, 67], [232, 118, 90], warm), .38)); g.addColorStop(1, paint([168, 74, 67], 0)); c.fillStyle = g; c.fillRect(0, 0, W, skyline + 2);
+      const glow = Math.max(0, Math.min(1, (view.day - .05) / .35)), sx = W * (W > 860 ? .72 : .5), sy = skyline - view.sun * H, sr = H * .13;
+      if (glow > .02) {
+        const halo = c.createRadialGradient(sx, sy, sr * .6, sx, sy, H * .5); halo.addColorStop(0, paint(PEACH, .5 * glow)); halo.addColorStop(1, paint(PEACH, 0)); c.fillStyle = halo; c.fillRect(0, 0, W, skyline + 2);
+        const disc = c.createLinearGradient(sx - sr, sy, sx + sr, sy + sr * .4); disc.addColorStop(0, paint(CORAL, glow)); disc.addColorStop(1, paint(PEACH, glow)); c.fillStyle = disc; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
+      }
+      [[.35, 1.25, 1, [122, 59, 56], .5], [2.1, 1.2, .63, [74, 44, 47], .45]].forEach(([shift, sharp, tall, fill, light]) => {
+        c.beginPath(); for (let x = -4; x <= W + 4; x += 3) c.lineTo(x, skyline + 3 - H * .105 * tall * ridge(x / H * 1.54, shift, sharp)); c.strokeStyle = paint([255, 190, 150], light); c.lineWidth = 1.2; c.stroke(); c.lineTo(W + 4, skyline + 12); c.lineTo(-4, skyline + 12); c.fillStyle = paint(fill); c.fill();
+      });
+    }
+    // the ground: rows of hills from the mountains to your feet, each one edged with a map line
+    const rows = down ? 26 : 22, deep = H - skyline;
+    for (let n = 0; n <= rows; n++) {
+      const t = n / rows, y = skyline + deep * (down ? t : t ** 1.55), high = down ? 26 : 3 + 19 * t, wide = down ? 1 : .55 + t * .9, move = view.travel * .25 + time * .06;
+      c.beginPath(); for (let x = -8; x <= W + 8; x += 8) { const u = (x - W / 2) / (190 * wide); c.lineTo(x, y + high * (.55 * Math.sin(u * 1.1 + n * .52 + move) + .35 * Math.sin(u * 2.1 - n * .37 + 1.4 - move * .7) + .16 * Math.sin(u * 3.7 + n * .8))); }
+      const strong = n % 3 === 0; c.strokeStyle = strong ? (n % 6 === 0 ? paint(blend(CORAL, PEACH, .4), .4 + wire * .3) : paint([200, 192, 190], .32 + wire * .22)) : paint([246, 240, 232], .12 + wire * .12); c.lineWidth = strong ? 1.5 : 1;
+      if (down) { c.stroke(); continue; }
+      c.stroke(); c.lineTo(W + 8, H + 40); c.lineTo(-8, H + 40); c.closePath(); c.fillStyle = paint(blend([44, 32, 35], [28, 28, 32], Math.min(1, t * 2.2)), .82); c.fill(); }
+  };
+}
 
 function buildWorld() {
   const renderer = new THREE.WebGLRenderer({canvas:find('#world'), antialias:true, powerPreference:'high-performance'});
