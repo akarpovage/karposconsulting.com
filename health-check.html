@@ -343,7 +343,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function renderResult(first,timing,bottleneck){
   const s=R[season()],ready=timing!=="Just exploring";
   const call=`<div class="card"><h3>Talk it through with Alex</h3><p class="muted">A free 30 minute call about your business. You'll leave with a clear next step, whether you work with me or not.</p><a class="btn ${ready?"btn-sun":"btn-line"}" href="/book.html" data-track="book_call_click" data-loc="health-check-${s.name}">Book my free call</a></div>`;
-  const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><a class="btn btn-line" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
+  const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><a class="btn btn-sun" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
   $("result").innerHTML=`
    <div class="r-hero"><span class="kicker">${esc(first)}, your business is in</span><h1>The <em>${s.name}</em> season</h1><p>${s.line}</p></div>
    <p class="muted small" style="border-left:3px solid #E8504A;padding-left:12px">You're not alone. ${s.proof} <span style="opacity:.8">(${s.src})</span></p>
