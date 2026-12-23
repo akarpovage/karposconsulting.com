@@ -227,6 +227,8 @@ nav.main a.nl:hover{color:var(--accent)}
 .panel{flex:1;background:rgba(255,255,255,.55);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:center}
 .cal-embed{flex:1;min-width:0;background:#2A2C31;border-radius:16px;overflow:hidden;min-height:620px}
 .cal-embed .meetings-iframe-container{width:100%}
+.cal-embed .no-time{color:#F4F0E8;margin:14px 12px 16px;text-align:center;font-size:16px;line-height:24px}
+.cal-embed .no-time a{color:#FFA36C;font-weight:500}
 .book-card .pick{font-size:16px;line-height:24px}
 @media (max-width:600px){.cal-embed{min-height:680px}}
 .panel .t{font-family:var(--f-display);font-size:24px}
@@ -868,6 +870,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       <div class="r"><div class="cal-embed">
         <p class="cal-wait">Loading the calendar...<br>Not showing? <a href="https://meetings-na2.hubspot.com/alex-karpovage" target="_blank" rel="noopener">Open it here</a>.</p>
         <div class="meetings-iframe-container" id="hs-meetings" data-src="https://meetings-na2.hubspot.com/alex-karpovage?embed=true"></div>
+        <!-- For when the calendar is full or closed: they can still send their answers, and the form asks which times work -->
+        <p class="no-time">Don't see a time that works? <a href="/intake.html" data-track="intake_without_booking" data-loc="home">Fill out the intake form</a> and I'll email you a time.</p>
         <noscript><p style="padding:24px">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
       </div></div>
     </div>
