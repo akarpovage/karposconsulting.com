@@ -156,7 +156,7 @@ details summary{cursor:pointer}
 
   <div class="intro">
     <h1 id="hello">Let's figure out what to fix first</h1>
-    <p class="muted">You're booked. This short form helps me show up to our call with ideas for your business. It takes about 10 minutes. Pick what you want help with, and you'll only see questions about what you pick.</p>
+    <p class="muted"><span id="bookedLine" hidden>You're booked. </span>This short form helps me show up to our call with ideas for your business. It takes about 10 minutes. Pick what you want help with, and you'll only see questions about what you pick.</p>
     <p class="trust">Free, no obligation. Only Alex sees your answers. I use AI tools to help organize them into your plan, and nothing is ever sold or shared.</p>
   </div>
 
@@ -404,6 +404,11 @@ const REF=(()=>{try{const r=(new URLSearchParams(location.search).get("ref")||lo
 // answers from the interactive Welcome page (welcome.html), if they came that way in this tab
 const WEL=(()=>{try{const w=JSON.parse(sessionStorage.getItem("kp_welcome"))||{};
   return {company:String(w.business||"").slice(0,120),need:{"Build Right":"br","Run Smoother":"pm","Grow Smarter":"fa"}[w.service],picks:Array.isArray(w.picks)?w.picks.join(", ").slice(0,200):""};}catch(e){return {};}})();
+// The calendar and its confirmation email both send the name or email along. Without them, this person hasn't booked a time yet,
+// so the last step asks which times work and Alex emails them back.
+const BOOKED=!!(PRE.email||PRE.firstname);
+document.getElementById("bookedLine").hidden=!BOOKED;
+if(!BOOKED){const q=S.wrap.q.find(f=>f[0]==="anything_else");q[1]="What days and times work for a call? Add anything else I should know.";q[3]=1;q[5]="Two or three options is perfect. I'll email you back with a time.";}
 if(WEL.company&&!PRE.company)PRE.company=WEL.company;
 if(PRE.firstname)document.getElementById("hello").textContent=`Hi ${PRE.firstname}. Let's figure out what to fix first.`;
 const MIN={you:1.5,wired:1,about:1,goals:2,numbers:1,areas:.5,triage:.5,pm:1.5,fa:1.5,smb:1.5,mp:1.5,wrap:1};
@@ -483,7 +488,7 @@ function showSummary(d){
   const nx=document.createElement("div");nx.className="next";
   const ht=document.createElement("span");ht.className="eyebrow";ht.textContent="What happens next";
   const ol=document.createElement("ol");
-  ["Alex reads every answer himself.",
+  ["Alex reads every answer himself."+(BOOKED?"":" Then he emails you a time for your call."),
    "Before your call, he builds a plan around what you wrote: what to fix first, what it takes, and one quick win you can do this week.",
    "On the call, you walk through it together and decide what makes sense. No pressure."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ol.append(li);});
   nx.append(ht,ol);box.append(nx);

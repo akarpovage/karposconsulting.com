@@ -131,6 +131,8 @@ footer .motto{color:#FFA36C}
 .steps b{display:block;font-weight:500}
 .cal{min-height:640px;padding:12px}
 .meetings-iframe-container{width:100%}
+.no-time{margin:14px 8px 10px;text-align:center;font-size:16px;line-height:24px}
+.no-time a{font-weight:500}
 .cal .t{font-family:var(--f-display);font-size:26px}
 </style>
 <style>
@@ -194,6 +196,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 (function(){try{var q=new URLSearchParams(location.search),u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^ref$/.test(k))u.set(k,v);});var s=u.toString();if(s){var el=document.getElementById("hs-meetings");el.setAttribute("data-src",el.getAttribute("data-src")+"&"+s);}}catch(e){}})();
 </script>
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<!-- For when the calendar is full or closed: they can still send their answers, and the form asks which times work -->
+<p class="no-time">Don't see a time that works? <a href="/intake.html" data-track="intake_without_booking" data-loc="book">Fill out the intake form</a> and I'll email you a time.</p>
 <noscript><p class="muted">Turn on JavaScript to see the calendar, or email alex@karposconsulting.com to book.</p></noscript>
 </section>
 </main>
