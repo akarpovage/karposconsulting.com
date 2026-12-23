@@ -166,6 +166,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </div>
 
 <script src="/forms.js"></script>
+<script src="/formsave.js"></script>
 <script>
 // Question format: [id, label, type, required, options, help, showIf]
 const o=a=>a.map(x=>({v:x,t:x}));
@@ -378,12 +379,14 @@ document.getElementById("next").addEventListener("click",()=>{
   data.email=SIGNER||data.ob_main_email;
   const btn=document.getElementById("next");btn.disabled=true;btn.textContent="Sending...";err.hidden=true;
   kSubmit("b3e42845-b024-4bbb-835c-18770ad52032",data).then(()=>{
-    form.hidden=true;rail.hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+    SAVED.clear();form.hidden=true;rail.hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
   }).catch(x=>{err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent="Submit";});
 });
 document.getElementById("back").addEventListener("click",()=>{if(i>0){i--;render();}});
 form.addEventListener("submit",e=>e.preventDefault());
 render();
+// remember their answers on this device until they send them (formsave.js)
+const SAVED=kFormSave({key:"onboarding",form,email:SIGNER,render,get:()=>({order,i}),set:(o,n)=>{order=o.filter(k=>S[k]);i=Math.min(n,order.length-1);}});
 </script>
 </body>
 </html>

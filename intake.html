@@ -112,7 +112,7 @@ input:focus,select:focus,textarea:focus,.opt input:focus-visible+span{outline:2p
 .opt.tap{align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 12px;transition:background .15s,border-color .15s,color .15s}
 .opt.tap input{position:absolute;opacity:0;width:1px;height:1px}
 .opt.tap:hover{border-color:var(--ink)}
-.opt.tap:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.tap:has(input:checked){background:var(--ink);border-color:var(--ink);color:#2A2C31}
 .opt.tap:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
@@ -182,6 +182,7 @@ details summary{cursor:pointer}
 </div>
 
 <script src="/forms.js"></script>
+<script src="/formsave.js"></script>
 <script>
 // Question format: [id, label, type, required, options, help, showIf]
 // showIf: {f:"field", in:[...]} | {f, not:[...]} (answered, and not one of these) | {f, has:[...]} (checkbox includes any) | {f, empty:true}; an array means all must match
@@ -514,12 +515,13 @@ document.getElementById("next").addEventListener("click",()=>{
   }
   if(i<order.length-1){i++;render();window.scrollTo({top:0,behavior:"smooth"});return;}
   const data=collect();
-  data.lead_source="Master intake form";
+  // lead_source is left alone here so the way they first found Karpos is kept. The Form Router zap fills it in if it's blank.
   data.form_version="2026-12-08";
   data.submitted_at=new Date().toISOString();
   data.services_named=[...new Set(order.filter(x=>NAMES[x]).map(x=>NAMES[x]))].join("; ")||"Not sure yet";
   const btn=document.getElementById("next");btn.disabled=true;btn.textContent="Sending...";err.hidden=true;
   kSubmit("913070b5-1d7f-4bd1-b861-7c6628ab258e",data).then(()=>{
+    SAVED.clear();
     showSummary(data);
     form.hidden=true;rail.hidden=true;document.getElementById("steptxt").hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
   }).catch(x=>{err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent="Submit";});
@@ -527,6 +529,8 @@ document.getElementById("next").addEventListener("click",()=>{
 document.getElementById("back").addEventListener("click",()=>{if(i>0){i--;render();}});
 form.addEventListener("submit",e=>e.preventDefault());
 render();
+// remember their answers on this device until they send them (formsave.js)
+const SAVED=kFormSave({key:"intake",form,email:PRE.email||"",render,get:()=>({order,i}),set:(o,n)=>{order=o.filter(k=>S[k]);i=Math.min(n,order.length-1);}});
 </script>
 </body>
 </html>
