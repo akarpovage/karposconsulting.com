@@ -166,6 +166,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </div>
 
 <script src="/forms.js"></script>
+<script src="/formsave.js"></script>
 <script>
 // Question format: [id, label, type, required, options, help, showIf]
 const o=a=>a.map(x=>({v:x,t:x}));
@@ -313,18 +314,20 @@ document.getElementById("next").addEventListener("click",()=>{
   if(miss){err.textContent="One more thing on this page: "+miss;err.hidden=false;return;}
   clearBad();
   if(i<order.length-1){i++;render();window.scrollTo({top:0,behavior:"smooth"});return;}
-  const trap=form.querySelector("input[name='k_website']");
+  const trap=form.querySelector("input[name='k_leave_blank']");
   if((trap&&trap.value)||Date.now()-loadedAt<20000){form.hidden=true;rail.hidden=true;document.getElementById("done").hidden=false;return;}
   const btn=document.getElementById("next");btn.disabled=true;btn.textContent="Sending...";
   const body=new URLSearchParams({email:val("br_email"),name:val("br_person"),business:val("br_business"),answers:JSON.stringify(answers())});
   fetch("https://hooks.zapier.com/hooks/catch/29361592/eJ8PNJwyyViLzDxX/",{method:"POST",mode:"no-cors",body:body})
     .then(()=>{try{kTrack("brand_intake_submit",{page:location.pathname})}catch(e){}
-      form.hidden=true;rail.hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});})
+      SAVED.clear();form.hidden=true;rail.hidden=true;document.getElementById("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});})
     .catch(()=>{err.textContent="That didn't send. Check your connection and try again, or email your answers to hello@karposconsulting.com.";err.hidden=false;btn.disabled=false;btn.textContent="Send to Alex";});
 });
 document.getElementById("back").addEventListener("click",()=>{if(i>0){i--;render();}});
 form.addEventListener("submit",e=>e.preventDefault());
 render();
+// remember their answers on this device until they send them (formsave.js)
+const SAVED=kFormSave({key:"brand",form,email:(Q.get("email")||"").trim(),render,get:()=>({order,i}),set:(o,n)=>{order=o.filter(k=>S[k]);i=Math.min(n,order.length-1);}});
 </script>
 </body>
 </html>

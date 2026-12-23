@@ -25,7 +25,8 @@
   var MIN_SECONDS_BEFORE_SUBMIT = 3;
 
   // The hidden "trap" field's name. People never see it, so only bots fill it in.
-  var SPAM_TRAP_FIELD_NAME = "k_website";
+  // Keep words like "website", "name" or "email" out of it, or autofill could fill it in for a real person.
+  var SPAM_TRAP_FIELD_NAME = "k_leave_blank";
 
   // When this page finished loading (used for the spam timer)
   var pageLoadedAt = Date.now();
