@@ -175,11 +175,14 @@ footer{position:sticky;bottom:0;padding:26px max(3vw,14px) max(14px,env(safe-are
    [HubSpot name, question, kind, needed, answers, help line, only-if]
    kind     one = tap one, moves on by itself | many = tap as many as fit | line | long | email | tel | url
    needed   1 = must answer, 0 = can skip, "x" = nice to know: asked only in the extra round at the end
-   only-if  {f:"name",in:[...]} | {f,not:[...]} | {f,has:[...]} | {f,empty:true}; a list means all must be true
+            {must:rule} = must answer when the rule is true, otherwise can skip
+            {core:rule} = must answer when the rule is true, otherwise saved for the extra round
+   only-if  {f:"name",in:[...]} | {f,not:[...]} | {f,has:[...]} | {f,lacks:[...]} | {f,unless:[...]} | {f,empty:true} | {noTopic:"pm"} | {nothing:true}
+            a list means all must be true; {any:[...]} means one is enough
    The names and answers must match HubSpot exactly. The questions can be reworded freely.
    A screen is one question, or {title, help, ask:[questions]} for short ones that belong together.
    ===================================================================== */
-const o = list => list.map(text => ({v:text, t:text}));
+const o = list => list.map(a => a.v ? a : {v:a, t:a});   // v is what HubSpot stores, t is what they read
 const needs = {   // what they can ask for help with, and the group of questions it opens
   smb:'Start or set up my business right', br:'Plan and launch a new product, service or program', pm:'Get organized so things stop slipping',
   fa:'Capture leads and follow up automatically', mp:'Take card payments, or pay less to take them', unsure:"I'm not sure yet",
@@ -187,6 +190,7 @@ const needs = {   // what they can ask for help with, and the group of questions
 const apps = ['Asana','Monday.com','Trello','ClickUp','Jobber / ServiceTitan / similar'];
 const work = ['Working with customers','Selling and closing','Doing the work itself (the craft)','Leading and training the team','Coming up with ideas','Marketing and posting','Numbers and money','Planning and organizing','Admin and paperwork','Following up with people','Tech and software'];
 const tests = ['DISC','Enneagram','Myers-Briggs / 16Personalities','CliftonStrengths (StrengthsFinder)','Working Genius','Spiritual gifts test','Other','Not yet'];
+const open = {f:'years_in_business',unless:['Not started yet']}, takesCards = {f:'mp_processor',not:['Not taking cards yet']}, site = 'Website or landing page', siteForm = 'Contact or intake form';   // rules used more than once
 const sounds = ['Yes','Somewhat','No'], marketplace = 'Marketplaces (Angi, Thumbtack, etc.)';
 
 const questions = {
@@ -209,41 +213,44 @@ goals:[
 business:[
   ['industry','What does your business do?','one',1,['Trades / construction','Home services','Retail','Food and hospitality','Professional services','Health and wellness','Creator / online business','Nonprofit or church','Other']],
   ['industry_other','Tell me what you do in a sentence','line',1,null,null,{f:'industry',in:['Other']}],
+  ['years_in_business','How long have you been in business?','one',1,[{v:'Not started yet',t:'Not started yet'},{v:'Under 1',t:'Under a year'},{v:'1 to 3',t:'1 to 3 years'},{v:'3 to 10',t:'3 to 10 years'},{v:'10+',t:'10+ years'}]],
   ['team_size','How many people are on your team, including you?','one',1,['Just me','2 to 5','6 to 15','16 to 50','50+']],
-  ['annual_revenue_range','About what does the business bring in a year?','one',1,['Not started yet','Under $100K','$100K to $250K','$250K to $500K','$500K to $1M','$1M to $2M','$2M+','Prefer not to say'],'A range is fine. I use it to size the plan to your business.'],
-  ['admin_hours','How many hours a week do you spend on admin?','one',1,['Under 5','5 to 10','10 to 20','20+','Not sure'],'Email, scheduling, quotes, invoices, chasing people.'],
+  ['annual_revenue_range','About what does the business bring in a year?','one',1,['Under $100K','$100K to $250K','$250K to $500K','$500K to $1M','$1M to $2M','$2M+','Prefer not to say'],'A range is fine. I use it to size the plan to your business.',open],
+  ['admin_hours','How many hours a week do you spend on admin?','one',1,['Under 5','5 to 10','10 to 20','20+','Not sure'],'Email, scheduling, quotes, invoices, chasing people.',open],
+  ['pm_admin_tasks','Which admin eats the most time?','many',1,o(['Scheduling','Quotes and estimates','Invoicing and collections','Follow-up calls and texts','Ordering materials','Payroll and timesheets','Email']),null,{f:'admin_hours',in:['5 to 10','10 to 20','20+']}],
   ['hour_value',"What's an hour of your time worth?",'one',1,['Under $50','$50 to $100','$100 to $200','$200+','Not sure'],"What you charge, or what you'd pay someone to do the work."],
-  ['leads_per_month','How many new inquiries or leads do you get a month?','one',1,['Under 10','10 to 30','30 to 100','100+',"Don't know",'Not open yet']],
+  ['leads_per_month','How many new inquiries or leads do you get a month?','one',1,['Under 10','10 to 30','30 to 100','100+',"Don't know"],null,open],
 ],
 pm:[
   ['pm_current_tools','How do you track jobs and tasks now?','many',1,o(['Paper or whiteboard','Spreadsheets','Texts and email',...apps,'Nothing consistent'])],
-  ['pm_tool_review',"What works about your current app, and what doesn't?",'long',0,null,null,{f:'pm_current_tools',has:apps}],
+  ['pm_tool_review',"What works about your current app, and what doesn't?",'long',1,null,null,{f:'pm_current_tools',has:apps}],
   ['pm_tool_keep','Do you want to keep using it?','one',1,['Yes, make it work better','Open to switching','I want to switch'],null,{f:'pm_current_tools',has:apps}],
-  ['pm_slip_story','Think of the last thing that slipped. What happened?','long',0,null,'A missed callback, a late order, a double-booked crew.',{f:'pm_current_tools',has:['Paper or whiteboard','Texts and email','Nothing consistent']}],
+  ['pm_slip_story','Think of the last thing that slipped. What happened?','long',{must:{f:'pm_current_tools',lacks:apps}},null,'A missed callback, a late order, a double-booked crew.'],
   ['pm_team_assign','How does your team get their assignments?','one',1,['Group text','In person / at the shop','Email','An app','It varies'],null,{f:'team_size',not:['Just me']}],
   ['pm_active_projects','How many jobs or projects run at once?','one',1,['1 to 3','4 to 10','11 to 25','25+']],
-  ['pm_admin_tasks','Which admin eats the most time?','many',1,o(['Scheduling','Quotes and estimates','Invoicing and collections','Follow-up calls and texts','Ordering materials','Payroll and timesheets','Email']),null,{f:'admin_hours',in:['10 to 20','20+']}],
-  ['pm_dropped_balls','Where do things fall through the cracks?','long','x'],
+],
+cracks:[   // asked up front when nothing on the quick check was a yes, so there's still something to work from
+  ['pm_dropped_balls','Where do things fall through the cracks?','long',{core:{nothing:true}},null,'Follow-ups, scheduling, invoices, something else. One example is plenty.'],
 ],
 fa:[
-  ['fa_lead_sources','Where do your leads come from?','many',1,o(['Referrals','Google','Facebook / Instagram','Website form','Phone calls','Walk-ins','Ads',marketplace])],
+  ['fa_lead_sources','Where do your leads come from, or where will they?','many',1,o(['Referrals','Google','Facebook / Instagram','Website form','Phone calls','Walk-ins','Ads',marketplace])],
   ['fa_ad_spend','What do you spend on ads each month?','one',1,['Under $500','$500 to $2K','$2K to $5K','$5K+'],null,{f:'fa_lead_sources',has:['Ads']}],
-  ['fa_response_time','How fast do you usually reply to a new lead?','one',1,['Under 1 hour','Same day','1 to 2 days','Longer','Depends']],
-  ['fa_reply_blocker','Who answers new leads, and what slows the reply down?','long',0,null,null,{f:'fa_response_time',in:['1 to 2 days','Longer','Depends']}],
-  ['leads_no_followup','Out of 10 quotes, how many never get a follow-up?','one',0,['None','1 to 2','3 to 5','More than half',"Don't know"]],
-  ['avg_job_value',"What's your average job or sale worth?",'one',0,['Under $250','$250 to $1K','$1K to $5K','$5K to $20K','$20K+','Not open yet']],
+  ['fa_marketplace_cost','About what do you pay marketplaces, per lead or per month?','line',1,null,'A rough number is fine.',{f:'fa_lead_sources',has:[marketplace]}],
+  ['fa_referral_system','Do you ask for referrals?','one',1,['No','Sometimes, by hand','Yes, I have a system'],null,[{f:'fa_lead_sources',has:['Referrals']},open]],
+  ['fa_response_time','How fast do you usually reply to a new lead?','one',1,['Under 1 hour','Same day','1 to 2 days','Longer','Depends'],null,open],
+  ['fa_reply_blocker','Who answers new leads, and what slows the reply down?','long',1,null,null,{f:'fa_response_time',in:['1 to 2 days','Longer','Depends']}],
+  ['leads_no_followup','Out of 10 quotes, how many never get a follow-up?','one',1,['None','1 to 2','3 to 5','More than half',"Don't know"],null,open],
+  ['avg_job_value',"What's your average job or sale worth?",'one',1,['Under $250','$250 to $1K','$1K to $5K','$5K to $20K','$20K+'],null,open],
   ['fa_crm','Where do you keep customer info?','one',1,['Nowhere consistent','Spreadsheet','Phone contacts','HubSpot','Other customer system']],
   ['fa_crm_other','Which system do you use, and do you like it?','line',1,null,null,{f:'fa_crm',in:['Other customer system']}],
+  ['fa_hubspot_tier','Which HubSpot plan are you on?','one',1,['Free','Starter','Professional',"Don't know"],null,{f:'fa_crm',in:['HubSpot']}],
+  ['fa_past_customers','About how many past customers do you have?','one',1,['Under 50','50 to 250','250 to 1,000','1,000+',"Don't know"],'A simple email to past customers is often the fastest win.',[{f:'fa_crm',in:['Nowhere consistent','Spreadsheet','Phone contacts']},open]],
+  ['fa_have','What do you already have that works?','many',1,o([site,siteForm,'Customer list or CRM','Automatic follow-up emails or texts','Review requests','Online booking','None of these yet']),"I'll only quote the pieces you need."],
+  ['fa_website_platform','What is your website built on?','one',1,['Wix','Squarespace','WordPress','GoDaddy','Shopify','Custom',"Don't know"],null,{f:'fa_have',has:[site]}],
+  ['fa_domain_owned','Do you own a domain name (yourbusiness.com)?','one',1,['Yes','No','Not sure'],null,{f:'fa_have',lacks:[site]}],
+  ['fa_site_form','Where do your form submissions go?','one',1,['My email','A CRM',"Don't know"],null,{f:'fa_have',has:[siteForm]}],
   ['fa_ad_platforms','Which ad platforms do you use?','line','x',null,null,{f:'fa_lead_sources',has:['Ads']}],
-  ['fa_marketplace_cost','About what do you pay marketplaces, per lead or per month?','line','x',null,null,{f:'fa_lead_sources',has:[marketplace]}],
-  ['fa_referral_system','Do you ask for referrals?','one','x',['No','Sometimes, by hand','Yes, I have a system'],null,{f:'fa_lead_sources',has:['Referrals']}],
   ['fa_close_rate','Out of 10 leads, about how many become customers?','one','x',['0 to 1','2 to 3','4 to 5','6+',"Don't know"],null,{f:'leads_per_month',not:["Don't know",'Not open yet']}],
-  ['fa_hubspot_tier','Which HubSpot plan are you on?','one','x',['Free','Starter','Professional',"Don't know"],null,{f:'fa_crm',in:['HubSpot']}],
-  ['fa_past_customers','About how many past customers do you have?','one','x',['Under 50','50 to 250','250 to 1,000','1,000+',"Don't know"],'A simple email to past customers is often the fastest win.',{f:'fa_crm',in:['Nowhere consistent','Spreadsheet','Phone contacts']}],
-  ['fa_website_platform','What is your website built on?','one','x',['No website','Wix','Squarespace','WordPress','GoDaddy','Shopify','Custom',"Don't know"]],
-  ['fa_domain_owned','Do you own a domain name (yourbusiness.com)?','one','x',['Yes','No','Not sure'],null,{f:'fa_website_platform',in:['No website']}],
-  ['fa_site_form','Where do website form submissions go?','one','x',['No form on the site','My email','A CRM',"Don't know"],null,{f:'fa_website_platform',not:['No website']}],
-  ['fa_have','What do you already have that works?','many','x',o(['Website or landing page','Contact or intake form','Customer list or CRM','Automatic follow-up emails or texts','Review requests','Online booking','None of these yet']),"I'll only quote the pieces you need."],
   ['fa_copy_help','Do you want help with the words (website, emails, ads)?','one','x',['Yes, write it for me','Help me polish what I have',"No, I've got it"]],
   ['fa_wish_automation','If one thing happened automatically, what would it be?','long','x'],
 ],
@@ -252,13 +259,14 @@ br:[
   ['br_who','Who is it for, and what problem does it solve for them?','long',1],
   ['br_stage','Where is it today?','one',1,['Just an idea','Notes or sketches','Started building','Launched, needs a real plan']],
   ['br_builder','Who will build it?','one',1,['Just me','My team','A contractor or agency','Not sure yet']],
-  ['br_launch','When do you want to launch?','line',0,null,'A month or season is fine.'],
-  ['br_budget',"What's your rough budget to build it?",'one',0,['Under $5K','$5K to $25K','$25K to $100K','$100K+','Not sure']],
-  ['br_tools','Where do you track work today?','many','x',o(['Nothing yet','Spreadsheets',...apps])],
+  ['br_tools','Where do you track that work today?','many',{core:{f:'br_stage',in:['Started building','Launched, needs a real plan']}},o(['Nothing yet','Spreadsheets',...apps]),null,{noTopic:'pm'}],
+  ['br_launch','When do you want to launch?','line',1,null,'A month or season is fine.'],
+  ['br_budget',"What's your rough budget to build it?",'one',1,['Under $5K','$5K to $25K','$25K to $100K','$100K+','Not sure']],
   ['br_win','What would make this launch a win?','long','x'],
 ],
 smb:[
   ['smb_stage','Where are you today?','one',1,['Just an idea','Side hustle, no LLC yet','Operating without an LLC','LLC formed, setup unfinished']],
+  ['smb_offer','What will you sell, and roughly at what price?','long',{core:{f:'smb_stage',in:['Just an idea']}}],
   ['smb_validated','Has anyone paid you for this yet?','one',1,['Not yet','A few people','Yes, regularly'],null,{f:'smb_stage',in:['Just an idea']}],
   ['smb_mixed_money','Are your business and personal money mixed together?','one',1,['Yes','Somewhat',"No, they're separate"],null,{f:'smb_stage',in:['Side hustle, no LLC yet','Operating without an LLC']}],
   ['smb_formed_when','What state and month was the LLC formed?','line',1,null,null,{f:'smb_stage',in:['LLC formed, setup unfinished']}],
@@ -267,11 +275,10 @@ smb:[
   ['smb_business_name',"What's the name?",'line',1,null,null,{f:'smb_name_chosen',in:["Yes, checked it's available",'Yes, not checked']}],
   ['smb_co_owners','Will anyone else own part of it?','one',1,['Just me','Spouse','Business partner','Not sure']],
   ['smb_split','How will you split ownership?','one',1,['50 / 50','Majority me','Not decided'],null,{f:'smb_co_owners',in:['Spouse','Business partner']}],
-  ['smb_done',"What's already done?",'many',0,o(['LLC filed','Operating Agreement','EIN','Business bank account','Business credit card','Bookkeeping','Insurance','Domain and email','Contracts'])],
+  ['smb_done',"What's already done?",'many',0,o(['LLC filed','Operating Agreement','EIN','Business bank account','Business credit card','Bookkeeping','Insurance','Domain and email','Contracts']),'Nothing yet? Skip this one.',{f:'smb_stage',not:['Just an idea']}],
   ['smb_revenue_12mo','About how much has it made in the last 12 months?','one','x',['Under $10K','$10K to $50K','$50K to $100K','$100K+'],null,{f:'smb_stage',in:['Side hustle, no LLC yet','Operating without an LLC']}],
   ['smb_formed_by','Who filed the LLC?','one','x',['I did, on the state site','An online service','An attorney or CPA'],null,{f:'smb_stage',in:['LLC formed, setup unfinished']}],
   ['smb_partner_role','What will each owner do?','line','x',null,null,{f:'smb_co_owners',in:['Spouse','Business partner']}],
-  ['smb_offer','What will you sell, and roughly at what price?','long','x'],
   ['smb_launch_date','When do you want to open?','line','x'],
 ],
 mp:[
@@ -280,22 +287,22 @@ mp:[
   ['mp_start_when','When do you want to start taking cards?','one',1,['Right away','In 1 to 3 months','Later this year'],null,{f:'mp_processor',in:['Not taking cards yet']}],
   ['mp_contract','Are you under a contract?','one',1,['Yes, with a cancellation fee','Yes, no fee that I know of','Month to month',"Don't know"],null,{f:'mp_processor',in:['Clover','Bank processor','Other',"Don't know"]}],
   ['mp_contract_end','About when does the contract end?','line',0,null,'A rough month and year is fine. It decides the best time to switch.',{f:'mp_contract',in:['Yes, with a cancellation fee']}],
+  ['mp_monthly_fees','About what do you pay in card fees each month?','one',1,['Under $200','$200 to $500','$500 to $1,500','$1,500+',"Don't know"],null,takesCards],
+  ['mp_equipment','Is your card terminal owned or leased?','one',1,['Owned','Leased','No terminal',"Don't know"],null,{f:'mp_processor',in:['Clover','Bank processor','Other',"Don't know"]}],
   ['mp_monthly_volume','How much do you take in card sales each month?','one',1,['Under $5K','$5K to $20K','$20K to $50K','$50K to $150K','$150K+'],"A guess is fine. If you're not taking cards yet, what do you expect?"],
   ['mp_channels','How do customers pay, or how will they?','many',1,o(['In person (tap or swipe)','Online checkout','Invoices','Over the phone (keyed in)','Recurring / subscriptions'])],
-  ['mp_statement_ok',"Can you share last month's card processing statement?",'one',0,["Yes, I'll email it",'Yes, but I need help finding it','No'],'Black out full account numbers first. The statement is how I find the savings.',{f:'mp_processor',not:['Not taking cards yet']}],
+  ['mp_online_platform','What runs your online checkout?','line',1,null,'Shopify, WooCommerce, a booking app, a payment link. "Not set up yet" is fine.',{f:'mp_channels',has:['Online checkout']}],
+  ['mp_recurring_count','How many active subscriptions or memberships do you have?','line',1,null,'A guess is fine.',[{f:'mp_channels',has:['Recurring / subscriptions']},takesCards]],
+  ['mp_statement_ok',"Can you share last month's card processing statement?",'one',1,["Yes, I'll email it",'Yes, but I need help finding it','No'],'Black out full account numbers first. The statement is how I find the savings.',takesCards],
   ['mp_rate_type',"Do you know how you're charged?",'one','x',['Same flat rate on every sale','Rates change by card type',"Don't know"],null,{f:'mp_processor',in:['Square','Stripe','PayPal']}],
-  ['mp_equipment','Is your card terminal owned or leased?','one','x',['Owned','Leased','No terminal',"Don't know"],null,{f:'mp_processor',in:['Clover','Bank processor','Other',"Don't know"]}],
   ['mp_avg_ticket',"What's your average card sale?",'one','x',['Under $25','$25 to $100','$100 to $500','$500 to $2K','$2K+']],
-  ['mp_monthly_fees','About what do you pay in card fees each month?','one','x',["Don't know",'Under $200','$200 to $500','$500 to $1,500','$1,500+'],null,{f:'mp_processor',not:['Not taking cards yet']}],
-  ['mp_online_platform','What runs your online checkout?','line','x',null,'Shopify, WooCommerce, a booking app, a payment link.',{f:'mp_channels',has:['Online checkout']}],
-  ['mp_recurring_count','How many active subscriptions or memberships do you have?','line','x',null,null,{f:'mp_channels',has:['Recurring / subscriptions']}],
 ],
 decide:[
   ['start_timing','When do you want to start?','one',1,['This month','Next 1 to 3 months','3 to 6 months','Just exploring']],
-  ['exploring_trigger','What would need to be true for this to be a yes?','long',0,null,null,{f:'start_timing',in:['Just exploring']}],
+  ['exploring_trigger','What would need to be true for this to be a yes?','long',1,null,null,{f:'start_timing',in:['Just exploring']}],
   ['investment_range','What are you thinking of investing?','one',1,['Under $1,500','$1,500 to $3,000','$3,000 to $6,000','$6,000 to $10,000','$10,000+','Not sure'],'So I only suggest options that fit.'],
   ['decision_style','How do you usually decide on an investment like this?','one',1,['Compare a few options','Need to see the return first','Once I trust the person','Need my spouse or partner on board','Other'],null,{f:'investment_range',in:['Not sure']}],
-  ['decision_makers','Who else is part of this decision?','line',0,null,'A spouse, a partner, an investor. Skip it if it\'s only you.'],
+  ['decision_makers','Who else is part of this decision?','line',{must:{any:[{f:'decision_style',in:['Need my spouse or partner on board']},{f:'smb_co_owners',in:['Spouse','Business partner']}]}},null,'A spouse, a partner, an investor. If they matter to the decision, bring them to the call.'],
 ],
 contact:[
   {title:"What's your name?", two:1, ask:[['firstname','First name','line',1],['lastname','Last name','line',1]]},
@@ -324,7 +331,6 @@ you:[   // the extra round starts with leftovers from the groups above, then the
   ['you_comm_avoid','Anything about how people communicate with you that drives you crazy?','line','x'],
   ['you_tests_taken','Have you ever taken a personality or strengths test?','many','x',o(tests)],
   ['you_test_results','What were your results?','long','x',null,'Your type, number or top strengths. Whatever you remember.',{f:'you_tests_taken',has:tests.filter(t => t !== 'Not yet')}],
-  ['years_in_business','How long have you been in business?','one','x',['Not started yet','Under 1','1 to 3','3 to 10','10+'],'In years.'],
   ['city_state','What city and state are you in?','line','x'],
   ['best_time',"When's the best time to reach you?",'one','x',['Mornings','Afternoons','Evenings']],
 ],
@@ -384,14 +390,14 @@ function addScreen(group, item) {
   const el = make('section', 'ask'), title = make('h2', '', Array.isArray(item) ? item[1] : item.title), help = Array.isArray(item) ? item[5] : item.help;
   title.id = 'h_' + id; title.tabIndex = -1; el.append(title); if (help) el.append(make('p', 'help', help));
   const holder = item.two ? make('div', 'two') : el; if (item.two) el.append(holder);
-  list.forEach(q => { fields[q[0]] = {group, name:q[0], kind:q[2], needed:q[3] === 1, only:q[6]}; holder.append(answerBox(q, list.length === 1)); });
+  list.forEach(q => { fields[q[0]] = {group, name:q[0], kind:q[2], need:q[3], only:q[6]}; holder.append(answerBox(q, list.length === 1)); });
   el.hidden = true; asks.append(el);
-  screens.push({id, group, el, names:list.map(q => q[0]), extra:list.every(q => q[3] === 'x')});
+  screens.push({id, group, el, names:list.map(q => q[0])});
 }
 // the first screen
 const hello = make('section', 'ask');
 { const title = make('h1', '', known.firstname ? `Hi ${known.firstname}. Let's figure out what to fix first.` : "Let's figure out what to fix first."); title.id = 'hello'; title.tabIndex = -1;
-  hello.append(title, make('p', '', `${booked ? "You're booked! " : ''}Your answers help me show up with ideas for your business. It takes about 5 minutes, and most of it is tapping.`),
+  hello.append(title, make('p', '', `${booked ? "You're booked! " : ''}Your answers help me show up with ideas for your business. It takes 5 to 7 minutes, and most of it is tapping.`),
     make('p', 'fine', "Free, no obligation. Only I see your answers. I use AI tools to help organize them into your plan, and nothing is ever sold or shared. Please don't include bank account, card or Social Security numbers.")); hello.hidden = true; asks.append(hello); }
 screens.push({id:'hello', group:'hello', el:hello, names:[]});
 Object.entries(questions).forEach(([group, list]) => list.forEach(item => addScreen(group, item)));
@@ -400,7 +406,7 @@ const finish = make('section', 'ask'), finishTitle = make('h2'), finishText = ma
 { const agree = make('label', 'opt many quiet'), input = make('input'); input.type = 'checkbox'; input.name = 'consent'; input.id = 'consent_0'; input.value = 'yes';
   agree.append(input, make('span', '', 'Karpos Consulting may email me about my plan and send its weekly email. I can unsubscribe anytime.'));
   const box = make('div', 'q'); box.dataset.q = 'consent'; box.append(agree); finish.append(finishTitle, finishText, box); finish.hidden = true; asks.append(finish); }
-fields.consent = {group:'finish', name:'consent', kind:'many', needed:true};
+fields.consent = {group:'finish', name:'consent', kind:'many', need:1};
 screens.push({id:'finish', group:'finish', el:finish, names:['consent']});
 // remembers that they chose the extra round, so a saved form comes back the same way
 const extraRound = make('input'); extraRound.type = 'checkbox'; extraRound.name = 'k_extra'; extraRound.value = 'yes'; extraRound.hidden = true; form.append(extraRound);
@@ -429,30 +435,39 @@ function topics() {
   if (unsure && !list.length) list = all.filter(k => val('tri_' + k) === 'Somewhat');
   return list;
 }
-function groups() { return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...topics(), 'decide','contact','you','finish']; }
+const nothingClear = () => val('services_interest').length > 0 && !topics().length;
+function groups() { const t = topics(); return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...t, ...(t.includes('pm') || nothingClear() ? ['cracks'] : []), 'decide','contact','you','finish']; }
 function applies(name) { const f = fields[name]; return groups().includes(f.group) && (!f.only || test(f.only)); }
 function test(rule) {
   if (Array.isArray(rule)) return rule.every(test);
+  if (rule.any) return rule.any.some(test);
+  if (rule.nothing) return nothingClear();
+  if (rule.noTopic) return !topics().includes(rule.noTopic);
   const v = val(rule.f);
   if (rule.empty) return !v;
   if (!applies(rule.f)) return false;                // a follow-up to a question they never saw stays hidden
+  if (rule.unless) return !rule.unless.includes(v);     // also true before they've answered
   if (rule.in) return rule.in.includes(v);
   if (rule.not) return v.length > 0 && !rule.not.includes(v);
+  if (rule.lacks) return v.length > 0 && !v.some(x => rule.lacks.includes(x));
   return v.some(x => rule.has.includes(x));
 }
+// how much a question matters for this person: 1 must answer, 0 can skip, 'x' only in the extra round
+function level(name) { const need = fields[name].need; return typeof need !== 'object' ? need : need.must ? +test(need.must) : test(need.core) ? 1 : 'x'; }
+const isExtra = s => s.names.length > 0 && s.names.every(name => level(name) === 'x');
 const skipKnown = {firstname:knowName, email:knowEmail};   // no need to ask again for what the calendar told us
 function path() {
   const now = groups(), show = s => s.names.length === 0 || s.names.some(applies);
-  const main = now.filter(g => g !== 'finish').flatMap(g => screens.filter(s => s.group === g && !s.extra && !skipKnown[s.id] && show(s)));
-  const extra = extraRound.checked ? now.flatMap(g => screens.filter(s => s.group === g && s.extra && show(s))) : [];
+  const main = now.filter(g => g !== 'finish').flatMap(g => screens.filter(s => s.group === g && !isExtra(s) && !skipKnown[s.id] && show(s)));
+  const extra = extraRound.checked ? now.flatMap(g => screens.filter(s => s.group === g && isExtra(s) && show(s))) : [];
   return [...main, ...extra, screens[screens.length - 1]];
 }
-const extrasLeft = () => groups().flatMap(g => screens.filter(s => s.group === g && s.extra && s.names.some(applies))).length;
+const extrasLeft = () => groups().flatMap(g => screens.filter(s => s.group === g && isExtra(s) && s.names.some(applies))).length;
 
 /* =====================================================================
    5. SHOWING A SCREEN AND MOVING ON
    ===================================================================== */
-let current = 'hello', shown = '', high = 0;
+let current = 'hello', shown = '', high = 0, lowest = 99;
 const hill = x => 27 - x * 18 - Math.sin(x * 9) * 4;
 const line = upTo => Array.from({length:61}, (_, i) => i / 60).filter(x => x <= upTo + .001).map((x, i) => (i ? 'L' : 'M') + (x * 100).toFixed(1) + ' ' + hill(x).toFixed(2)).join('');
 find('#hillAll').setAttribute('d', line(1));
@@ -463,10 +478,10 @@ function render() {
   screens.forEach(x => { x.el.hidden = x !== s; });
   if (shown !== s.id) { s.el.classList.remove('in'); void s.el.offsetWidth; if (shown) s.el.classList.add('in'); shown = s.id; }
 
-  const only = s.names.length === 1 && fields[s.names[0]], tapToGo = only && only.kind === 'one', must = s.names.some(name => fields[name].needed);
+  const only = s.names.length === 1 && fields[s.names[0]], tapToGo = only && only.kind === 'one', must = s.names.some(name => level(name) === 1);
   next.hidden = tapToGo && !answered(s) && must;       // one-tap questions move on by themselves
   next.textContent = s.id === 'hello' ? 'Start' : s.id === 'finish' ? 'Send my answers' : must || answered(s) ? 'Continue' : 'Skip';
-  const inExtras = s.extra, count = extrasLeft();
+  const inExtras = isExtra(s), count = extrasLeft();
   more.hidden = !(inExtras || (s.id === 'finish' && !extraRound.checked && count));
   more.textContent = inExtras ? "That's enough, take me to send" : `Answer ${count} more quick ones first`;
   if (s.id === 'finish') {
@@ -477,8 +492,10 @@ function render() {
   const part = at / (p.length - 1), ahead = p.length - 1 - at, seconds = p.slice(at).reduce((sum, x) => sum + (x.names.some(n => fields[n].kind === 'long') ? 25 : 8), 0);
   high = s.id === 'hello' ? 0 : Math.max(high, part); if (inExtras || (s.id === 'finish' && extraRound.checked)) high = part;
   find('#hillDone').setAttribute('d', line(high)); find('#sun').style.left = high * 100 + '%'; find('#sun').style.top = hill(high) + 'px';
-  const toCome = s.id === 'services_interest' ? 60 : 0;   // their picks are about to add questions
-  find('#left').textContent = s.id === 'hello' ? '' : ahead === 0 ? 'Last step' : `About ${Math.max(1, Math.round((seconds + toCome) / 60))} min left`;
+  // their next answers can add follow-ups, so leave room for a few until each group is behind them
+  const behind = name => p.findIndex(x => x.id === name) < at, toCome = (s.id === 'services_interest' ? 60 : 0) + topics().filter(t => t !== 'smb').length * (behind('start_timing') ? 0 : 25);
+  const minutes = Math.max(1, Math.round((seconds + toCome) / 60)); if (s.id === 'hello' || s.id === 'services_interest' || s.group === 'triage') lowest = 99; lowest = inExtras ? minutes : Math.min(lowest, minutes);
+  find('#left').textContent = s.id === 'hello' ? '' : ahead === 0 ? 'Last step' : `About ${lowest} min left`;
   find('#back').classList.toggle('off', at === 0);
   scene.want = high;
 }
@@ -497,7 +514,7 @@ function problem() {                                   // what's missing on this
   const s = screens.find(x => x.id === current);
   for (const name of s.names) {
     const f = fields[name], v = val(name); if (!applies(name)) continue;
-    const words = f.needed && !v.length ? (name === 'consent' ? "Check the box so I'm allowed to email you your plan." : f.kind === 'many' ? 'Pick at least one.' : f.kind === 'one' ? 'Pick one to keep going.' : "I need this one. A few words is fine.")
+    const words = level(name) === 1 && !v.length ? (name === 'consent' ? "Check the box so I'm allowed to email you your plan." : f.kind === 'many' ? 'Pick at least one.' : f.kind === 'one' ? 'Pick one to keep going.' : "I need this one. A few words is fine.")
       : f.kind === 'email' && v && !/^\S+@\S+\.\S+$/.test(v) ? 'That email looks incomplete. Example: name@business.com' : '';
     if (words) { const box = form.querySelector(`[data-q="${name}"]`); box.classList.add('bad-field'); error.textContent = words; error.hidden = false; box.querySelector('input,textarea').focus(); return true; }
   }
@@ -526,8 +543,8 @@ form.addEventListener('submit', event => event.preventDefault());
 next.onclick = forward;
 find('#back').onclick = () => step(-1);
 more.onclick = () => {
-  if (screens.find(s => s.id === current).extra) return goTo('finish');
-  extraRound.checked = true; high = 0; goTo(path().find(s => s.extra).id);
+  if (isExtra(screens.find(s => s.id === current))) return goTo('finish');
+  extraRound.checked = true; high = 0; goTo(path().find(isExtra).id);
 };
 
 /* =====================================================================
@@ -537,12 +554,15 @@ const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smo
 function collect() {
   const out = {};
   Object.keys(fields).forEach(name => { if (!applies(name)) return; const v = val(name); if (v.length) out[name] = Array.isArray(v) ? v.join(';') : v; });
+  // answers they already gave another way, so HubSpot has no blanks
+  if (out.years_in_business === 'Not started yet') { out.annual_revenue_range = 'Not started yet'; out.leads_per_month = 'Not open yet'; }
+  if (out.fa_have && !out.fa_have.includes(site)) out.fa_website_platform = 'No website';
   return out;
 }
 function send() {
   const data = collect();
   // lead_source is left alone here so the way they first found Karpos is kept. The Form Router zap fills it in if it's blank.
-  data.form_version = '2026-12-23';
+  data.form_version = '2026-12-24';
   data.submitted_at = new Date().toISOString();
   data.services_named = [...new Set(topics().map(t => serviceNames[t]))].join('; ') || 'Not sure yet';
   next.disabled = true; next.textContent = 'Sending...'; more.hidden = true;
