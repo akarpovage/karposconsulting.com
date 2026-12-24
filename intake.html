@@ -55,7 +55,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <!-- Dec 15 2026 theme: tan + topographic grounds; the form sits in a sand box. -->
 <link rel="stylesheet" href="/theme.css">
 <!-- Dec 22 2026: graphite theme with the roots and fruit artwork. Remove this line to go back to tan. -->
-<link rel="stylesheet" href="/graphite.css?v=8">
+<link rel="stylesheet" href="/graphite.css?v=9">
 </head>
 <body class="formpage">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@600&family=DM+Sans:wght@400;500&display=swap">
@@ -188,12 +188,12 @@ details summary{cursor:pointer}
 // showIf: {f:"field", in:[...]} | {f, not:[...]} (answered, and not one of these) | {f, has:[...]} (checkbox includes any) | {f, empty:true}; an array means all must match
 const o=a=>a.map(x=>({v:x,t:x}));
 const AREAS=[
- {v:"smb",t:"Start or set up my business right",d:"Start Strong Playbook"},
- {v:"br",t:"Plan and launch a new product, service or program",d:"Build Right"},
- {v:"pm",t:"Get organized so things stop slipping",d:"Run Smoother"},
- {v:"fa",t:"Capture leads and follow up automatically",d:"Grow Smarter"},
- {v:"mp",t:"Take card payments, or pay less to take them",d:"Grow Smarter"},
- {v:"unsure",t:"Not sure yet",d:"We'll figure it out together"}
+ {v:"smb",t:"Start or set up my business right"},
+ {v:"br",t:"Plan and launch a new product, service or program"},
+ {v:"pm",t:"Get organized so things stop slipping"},
+ {v:"fa",t:"Capture leads and follow up automatically"},
+ {v:"mp",t:"Take card payments, or pay less to take them"},
+ {v:"unsure",t:"Not sure yet"}
 ];
 const PM_APPS=["Asana","Monday.com","Trello","ClickUp","Jobber / ServiceTitan / similar"];
 const WORK=["Working with customers","Selling and closing","Doing the work itself (the craft)","Leading and training the team","Coming up with ideas","Marketing and posting","Numbers and money","Planning and organizing","Admin and paperwork","Following up with people","Tech and software"];
@@ -404,13 +404,14 @@ const PRE=(()=>{const o={};try{const q=new URLSearchParams(location.search);["fi
 const REF=(()=>{try{const r=(new URLSearchParams(location.search).get("ref")||localStorage.getItem("kp_ref")||"").trim().slice(0,80);return r;}catch(e){return "";}})();
 // answers from the interactive Welcome page (welcome.html), if they came that way in this tab
 const WEL=(()=>{try{const w=JSON.parse(sessionStorage.getItem("kp_welcome"))||{};
-  return {company:String(w.business||"").slice(0,120),need:{"Build Right":"br","Run Smoother":"pm","Grow Smarter":"fa"}[w.service],picks:Array.isArray(w.picks)?w.picks.join(", ").slice(0,200):""};}catch(e){return {};}})();
+  return {first:String(w.first||"").slice(0,120),company:String(w.business||"").slice(0,120),need:{"Build Right":"br","Run Smoother":"pm","Grow Smarter":"fa"}[w.service],picks:Array.isArray(w.picks)?w.picks.join(", ").slice(0,200):""};}catch(e){return {};}})();
 // The calendar and its confirmation email both send the name or email along. Without them, this person hasn't booked a time yet,
 // so the last step asks which times work and Alex emails them back.
 const BOOKED=!!(PRE.email||PRE.firstname);
 document.getElementById("bookedLine").hidden=!BOOKED;
 if(!BOOKED){const q=S.wrap.q.find(f=>f[0]==="anything_else");q[1]="What days and times work for a call? Add anything else I should know.";q[3]=1;q[5]="Two or three options is perfect. I'll email you back with a time.";}
 if(WEL.company&&!PRE.company)PRE.company=WEL.company;
+if(WEL.first&&!PRE.firstname)PRE.firstname=WEL.first;   // after BOOKED on purpose: a name typed on Welcome doesn't mean they booked
 if(PRE.firstname)document.getElementById("hello").textContent=`Hi ${PRE.firstname}. Let's figure out what to fix first.`;
 const MIN={you:1.5,wired:1,about:1,goals:2,numbers:1,areas:.5,triage:.5,pm:1.5,fa:1.5,smb:1.5,mp:1.5,wrap:1};
 function render(){
