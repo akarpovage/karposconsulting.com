@@ -81,6 +81,7 @@ header{position:fixed;z-index:5;inset:0 0 auto;height:var(--head);padding:0 max(
 /* a soft shade behind the top bar, so map lines never run behind the logo */
 header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-events:none;background:linear-gradient(#202226 45%,transparent)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 Marcellus,Georgia,serif}
+.logo span{white-space:nowrap}
 .logo svg{width:15px;height:20px;margin-left:2px;vertical-align:-1px}
 .logo b{font:600 11px/1 "Josefin Sans",sans-serif;letter-spacing:1.5px;padding:6px 7px 4px;border-radius:4px;background:var(--ink);color:var(--graphite)}
 .out{display:flex;align-items:center;gap:clamp(8px,2vw,22px)}
@@ -104,9 +105,10 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 #welcome{align-items:center;text-align:center;padding-top:clamp(12px,9vh,100px);gap:22px}
 #welcome>:first-child{margin-top:0!important}
 #welcome h1{max-width:15em}
-#welcome form{width:min(560px,100%);display:flex;gap:6px;padding:7px;border-radius:99px;background:rgba(42,44,49,.88);border:1.5px solid rgba(246,240,232,.38)}
+#welcome form{width:min(680px,100%);display:flex;gap:6px;padding:7px;border-radius:99px;background:rgba(42,44,49,.88);border:1.5px solid rgba(246,240,232,.38)}
 #welcome form:focus-within{border-color:var(--peach);box-shadow:0 0 60px rgba(232,80,74,.4)}
 #welcome input{flex:1;background:none;border:0;outline:0;padding:0 8px 0 20px;font-size:18px}
+#welcome #business{flex:1.3;border-left:1.5px solid rgba(246,240,232,.28);border-radius:0}
 #welcome input::placeholder{color:var(--sand);opacity:.75}
 
 /* Wide screens: the tree stands on the right, so the words line up on the left with the logo */
@@ -139,7 +141,7 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 #net>*{position:absolute;width:max-content;transform:translate(-50%,-50%)}
 .task{pointer-events:auto;min-height:48px;padding:8px 18px;border-radius:99px;border:1.5px solid rgba(246,240,232,.45);background:var(--graphite);color:var(--sand);font-weight:500;font-size:16px;line-height:1.2;transition:background .3s,color .3s,box-shadow .3s}
 .task:hover:enabled{border-color:var(--peach)}
-.task[aria-pressed=true],.connected .task{background:var(--sunset);color:var(--graphite);border-color:transparent;box-shadow:0 0 34px rgba(232,80,74,.5)}
+.task[aria-pressed=true],.connected .task{background:var(--sunset) border-box;color:var(--graphite);border-color:transparent;box-shadow:0 0 34px rgba(232,80,74,.5)}
 .task:disabled{cursor:default}
 #net small{display:none;font:400 13.5px/18px 'DM Sans',system-ui,sans-serif;white-space:nowrap}
 #net [aria-pressed=true] .without,#you .without,#net.connected .with{display:block}#net.connected .without{display:none !important}
@@ -221,7 +223,13 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   .logo{font-size:24px}.logo b{font-size:9px;padding:5px 5px 3px}
   .action{padding:0 14px;font-size:14px}.site{font-size:14px}
   @media(max-width:520px){.logo{flex-direction:column;align-items:flex-start;gap:5px}}   /* the tag sits under the name, so both links fit */
-  .split{padding-right:max(5vw,20px);justify-content:flex-start;bottom:calc(var(--foot) + 36vh)}
+  .split{padding-right:max(5vw,20px);justify-content:flex-start;bottom:calc(var(--foot) + 36%)}
+  /* the two name fields stack, with Start underneath */
+  #welcome form{flex-direction:column;gap:0;padding:4px 6px 6px;border-radius:28px;width:min(440px,100%)}
+  #welcome input,#welcome #business{flex:none;width:100%;height:50px;padding:0 16px;font-size:17px}
+  #welcome #business{border-left:0;border-top:1.5px solid rgba(246,240,232,.2)}
+  #welcome form .primary{width:100%;min-height:48px}
+  /* Heights here are in %, not vh: % is the part of the screen you can see, vh ignores the browser's bars and made the map ride up over the button */
   .split::before{background:linear-gradient(rgba(34,36,41,.94) 0 44%,transparent 60%);-webkit-mask:none;mask:none}
   .split>*+*,.split>:first-child{margin-top:10px}
   .split .primary{min-height:46px}
@@ -230,8 +238,9 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   #meet{gap:16px}#intro{grid-template-rows:auto;gap:14px 16px;padding:18px 20px;border-radius:22px}
   #intro img{grid-row:auto;width:88px}#intro .hello{align-self:center}#intro div{grid-column:1/-1;gap:10px}#intro div p{line-height:1.45}
   .split h2{font-size:clamp(27px,5.4vw,40px)}
-  #net{left:12px;right:12px;top:auto;bottom:calc(var(--foot) + 6px);height:36vh}
-  #net.connected{height:calc(36vh - 34px);bottom:calc(var(--foot) + 40px + 4vh)}   /* lifts off the ground, so the mound and roots show below the tags */
+  #net{left:12px;right:12px;top:auto;bottom:calc(var(--foot) + 6px);height:36%}
+  #fix.done{bottom:calc(var(--foot) + 40% + 6px)}
+  #net.connected{height:calc(36% - 34px);bottom:calc(var(--foot) + 40px + 4%)}   /* lifts off the ground, so the mound and roots show below the tags */
   .week{height:44px;gap:2px}
   .task{font-size:14px;padding:6px 12px;min-height:44px;max-width:138px}
   #you{width:82px;height:82px;font-size:22px;gap:1px}
@@ -258,12 +267,13 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   #problem{bottom:var(--foot)}#problem>*+*{margin-top:18px}
   #problem>:first-child{margin-top:auto!important}#problem>:last-child{margin-bottom:auto!important}
 }
-@media(max-width:860px) and (min-height:481px) and (max-height:700px){#meet{gap:12px;padding-top:2px}#intro .sign{display:none}#intro img{width:78px}}
+@media(max-width:860px) and (min-height:481px) and (max-height:700px){#welcome{padding-top:18px;gap:16px}#meet{gap:12px;padding-top:2px}#intro .sign{display:none}#intro img{width:78px}}
 /* Small phones, or any phone while the browser's bars are showing */
 @media(max-width:860px) and (min-height:481px) and (max-height:620px){
   :root{--head:58px;--foot:64px}
-  #welcome{padding-top:8px;gap:14px}#welcome h1{font-size:29px}
-  .split{bottom:calc(var(--foot) + 38vh)}.split p{line-height:1.42}#net{height:37vh}#net.connected{height:calc(36vh - 34px);bottom:calc(var(--foot) + 44px)}
+  #welcome{padding-top:4px;gap:8px}#welcome .link{margin-top:-9px}#welcome h1{font-size:29px}
+  .split,#fix.done{bottom:calc(var(--foot) + 38%)}.split p{line-height:1.42}#net{height:37%}#net.connected{height:calc(36% - 18px);bottom:calc(var(--foot) + 30px)}#net.connected #you{width:70px;height:70px;font-size:19px}#net.connected #you small{font-size:10.5px;line-height:12px}
+  #welcome input,#welcome #business{height:44px}#welcome form .primary{min-height:44px}
   #meet{gap:12px}#meet h2{font-size:25px}#intro{padding:14px 16px;gap:10px 14px}#intro img{width:70px}#intro div{gap:8px}#intro div p{font-size:15px;line-height:1.4}#intro .sign{display:none}
 }
 /* Phones turned sideways: words on the left, map on the right, both tighter */
@@ -273,9 +283,9 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   #welcome{padding-top:0;gap:10px}.split>*+*{margin-top:10px}.primary,#welcome form .primary{min-height:44px}
   footer{padding-bottom:6px}#rail{height:44px}.step{width:44px;height:44px}
   .task{font-size:13px;min-height:44px;padding:4px 10px}#net small{font-size:11px;line-height:13px}#you{width:70px;height:70px;font-size:20px}
-  #trail{height:250px;margin:8px auto}.week{height:18px}#intro{padding:14px 20px}#intro img{width:110px}
+  #trail{height:250px;margin:8px auto 76px}.stop div{padding:9px 11px;font-size:13px}.stop strong{font-size:17px}.week{height:18px}#intro{padding:14px 20px}#intro img{width:110px}
 }
-@media(max-width:350px){#net.connected{height:37vh!important;bottom:calc(var(--foot) + 8px)!important}header{padding:0 12px}.action{padding:0 11px}.split h2{font-size:24px!important}}
+@media(max-width:350px){#net .task{font-size:13px;padding:6px 7px}#net .task.wide{max-width:47vw}#net small{font-size:10.5px}.logo{font-size:21px}.out{gap:4px}.action{font-size:13px}#net.connected{height:37%!important;bottom:calc(var(--foot) + 8px)!important}header{padding:0 12px}.action{padding:0 11px}.split h2{font-size:24px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -300,12 +310,13 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
 
 <main>
   <section class="scene" id="welcome">
-    <h1 data-stream><span id="hello">Welcome</span>. What's your business called?</h1>
+    <h1 data-stream><span id="hello">Welcome</span>. Who am I meeting?</h1>
     <form id="start">
-      <input id="business" maxlength="40" autocomplete="organization" aria-label="Your business name" placeholder="Your business name">
+      <input id="first" maxlength="30" autocomplete="given-name" autocapitalize="words" aria-label="Your first name" placeholder="Your first name">
+      <input id="business" maxlength="40" autocomplete="organization" autocapitalize="words" aria-label="Your business name" placeholder="Your business name">
       <button class="primary">Start</button>
     </form>
-    <p class="small">About three minutes, no sign-up. If you book a call, your answers carry over to the form.<br><button type="button" class="link" id="noName">I don't have a name yet</button></p>
+    <p class="small">About three minutes, no sign-up.<br><button type="button" class="link" id="noName">I don't have a business name yet</button></p>
   </section>
 
   <section class="scene" id="meet">
@@ -459,11 +470,11 @@ const welcomeVideo = '';
 /* =====================================================================
    2. WHAT THE VISITOR HAS DONE SO FAR
    ===================================================================== */
-let visitor = {scene:0, business:'', named:false, picks:[], connected:false, service:-1};
+let visitor = {scene:0, first:'', business:'', noName:false, named:false, picks:[], connected:false, service:-1};
 
 /* A step has to be finished before the next one opens. Screens not listed here have nothing to fill in. */
 const finished = {
-  welcome:{yes:() => visitor.named,            hint:"Type your business name first, or tap \"I don't have a name yet.\""},
+  welcome:{yes:() => visitor.named,            get hint() { return visitor.first ? "Add your business name, or tap \"I don't have a business name yet.\"" : 'Type your first name to get started.'; }},
   test:   {yes:() => visitor.picks.length > 0, hint:'Tap at least one to keep going.'},
   fix:    {yes:() => visitor.connected,        hint:'Tap "Connect the systems" to keep going.'},
   fit:    {yes:() => visitor.service >= 0,     hint:'Pick the one that sounds like you to keep going.'},
@@ -476,7 +487,7 @@ function showHint() {
 }
 
 /* Tracking: sends the step to Google Analytics when this runs on karposconsulting.com.
-   Only the step and the picks are sent, never the business name. */
+   Only the step and the picks are sent, never their name or the business name. */
 const track = (name, details) => { if (window.kTrack) kTrack(name, {page:location.pathname, ...details}); };
 
 /* =====================================================================
@@ -551,7 +562,7 @@ function showOpen() { const last = farthest(), wait = visitor.scene >= last && v
 const wordsOnly = matchMedia('(max-width:860px) and (min-height:481px) and (max-height:900px)');   // same rule as the styles
 wordsOnly.addEventListener('change', () => render());
 function render() {
-  const {scene, business, picks, connected, service} = visitor;
+  const {scene, first, business, picks, connected, service} = visitor;
   const id = scenes[scene].id;
   furthest = Math.max(furthest, scene); railFruit.forEach((fruit, i) => fruit.classList.toggle('ripe', i <= furthest));
   find('#tree').classList.toggle('gone', scene > 0);      // the opening tree fades into the map
@@ -560,10 +571,10 @@ function render() {
   // The task map shows in three scenes, but can only be tapped in the first
   const mapOn = ['test', 'problem', 'fix'].includes(id) && !(id === 'problem' && wordsOnly.matches);
   find('#net').classList.toggle('on', mapOn);
-  find('#net').classList.toggle('connected', id === 'fix' && connected);
+  find('#net').classList.toggle('connected', id === 'fix' && connected); find('#fix').classList.toggle('done', connected);
   taskButtons.forEach((button, i) => { button.disabled = id !== 'test'; button.setAttribute('aria-pressed', picks.includes(i)); });
 
-  find('#nice').textContent = business ? `Nice to meet you, ${business}. I'm Alex.` : "Nice to meet you. I'm Alex.";
+  find('#nice').textContent = first ? `Nice to meet you, ${first}. I'm Alex.` : "Nice to meet you. I'm Alex.";
   find('#count').textContent = picks.length ? `${picks.length} of ${tasks.length} would have to wait for you.` : 'Tap anything that would have to wait for you.';
   find('#picked').textContent = picks.length
     ? `You picked ${picks.length} of ${tasks.length}. Right now, ${picks.length === 1 ? 'that waits' : 'those all wait'} on you. It's the most common problem I see.`
@@ -589,7 +600,7 @@ function render() {
   diyLink.dataset.track = playbook ? 'playbook_click' : 'health_check_click'; diyLink.dataset.loc = 'welcome-recap';
   diyText.textContent = ''; diyText.append(playbook ? 'A good place to start is the ' : 'Not sure where to start? Take the free ', diyLink, playbook ? `. It ${playbook.has}` : '. It takes 3 minutes.');
 
-  find('#callTitle').textContent = business ? `Let's talk about ${business}` : "Let's talk about your business";
+  find('#callTitle').textContent = `${first ? first + ', let' : 'Let'}'s talk about ${business || 'your business'}`;
   const recap = find('#recap'); recap.textContent = '';
   [['What waits on you right now', picks.length ? picks.map(p => tasks[p].name).join(', ') : 'Nothing picked yet'],
    ['Where you are today', service < 0 ? 'Not picked yet' : services[service].says],
@@ -622,10 +633,16 @@ function go(i) {
 }
 const step = direction => { if (performance.now() - lastMove > 1100) { if (visitor.scene === 0) takeName(); go(visitor.scene + direction); } };
 
-const takeName = () => { visitor.business = find('#business').value.trim(); if (visitor.business) visitor.named = true; else if (!visitor.noName) visitor.named = false; };
-find('#start').onsubmit = event => { event.preventDefault(); takeName(); if (visitor.named) find('#business').blur(); else find('#business').focus(); go(1); };
-find('#noName').onclick = () => { find('#business').value = visitor.business = ''; visitor.named = visitor.noName = true; go(1); };
-find('#business').oninput = () => { ripple(); takeName(); showOpen(); };
+// The first name is always needed. The business name is too, unless they said they don't have one yet.
+const takeName = () => {
+  visitor.first = find('#first').value.trim(); visitor.business = find('#business').value.trim();
+  if (visitor.business) visitor.noName = false;
+  visitor.named = !!visitor.first && !!(visitor.business || visitor.noName);
+};
+const startTour = () => { takeName(); if (visitor.named) document.activeElement.blur(); else find(visitor.first ? '#business' : '#first').focus(); go(1); };
+find('#start').onsubmit = event => { event.preventDefault(); startTour(); };
+find('#noName').onclick = () => { find('#business').value = ''; visitor.noName = true; startTour(); };
+find('#first').oninput = find('#business').oninput = () => { ripple(); takeName(); showOpen(); };
 document.querySelectorAll('[data-next]').forEach(button => button.onclick = () => go(visitor.scene + 1));
 find('#back').onclick = () => go(visitor.scene - 1);
 find('#next').onclick = () => { if (visitor.scene === 0) takeName(); go(visitor.scene + 1); };
@@ -674,7 +691,7 @@ function stopVideo() { video.pause(); }
 function remember() {
   if (!visitor.named) return;
   try { sessionStorage.setItem('kp_welcome', JSON.stringify({
-    business: visitor.business,
+    first: visitor.first, business: visitor.business,
     picks: visitor.picks.map(i => tasks[i].name),
     service: visitor.service < 0 ? '' : services[visitor.service].name,
     noName: !!visitor.noName, connected: visitor.connected,
@@ -974,18 +991,18 @@ function frame() {
 function begin(saved) {
   try { // after a refresh, or coming back from another page, pick up where they left off
     const kept = JSON.parse(sessionStorage.getItem('kp_welcome'));
-    if (kept) Object.assign(visitor, {business:kept.business || '', noName:kept.noName, named:!!(kept.business || kept.noName), connected:!!kept.connected,
+    if (kept) Object.assign(visitor, {first:kept.first || '', business:kept.business || '', noName:!!kept.noName, named:!!(kept.first && (kept.business || kept.noName)), connected:!!kept.connected,
       picks:(kept.picks || []).map(name => tasks.findIndex(t => t.name === name)).filter(i => i >= 0), service:services.findIndex(s => s.name === kept.service)});
   } catch (error) {}
   Object.assign(visitor, saved);
   const linked = scenes.findIndex(s => s.id === location.hash.slice(1));
   if (linked > 0) visitor.scene = Math.min(linked, farthest());
-  find('#business').value = visitor.business;
+  find('#first').value = visitor.first; find('#business').value = visitor.business;
   const s = scenes[visitor.scene];
   Object.assign(view, s, {travel:visitor.scene * 9});
   render(); requestAnimationFrame(frame);
 }
-self.claude?.hot?.snapshot?.(() => ({...visitor, business:visitor.business || find('#business').value}));
+self.claude?.hot?.snapshot?.(() => ({...visitor, first:visitor.first || find('#first').value, business:visitor.business || find('#business').value}));
 if (self.claude?.hot?.ready) self.claude.hot.ready(begin); else begin({});
 }
 </script>

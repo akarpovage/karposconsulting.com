@@ -572,7 +572,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
 <!-- Dec 15 2026 theme: graphite header, tan grounds. Loaded last so it wins. -->
 <link rel="stylesheet" href="/theme.css">
 <!-- Dec 22 2026: graphite theme with the roots and fruit artwork. Remove this line to go back to tan. -->
-<link rel="stylesheet" href="/graphite.css?v=8">
+<link rel="stylesheet" href="/graphite.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -638,16 +638,12 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
   <section class="band" id="problem" aria-labelledby="pb-h">
     <div class="wrap">
       <div class="pb-top">
-      <div class="pb-head">
-        <h2 id="pb-h">You built something that will last. It deserves systems that last too. <span class="pb-solve">Let's get you to the next level!</span></h2>
-        <p class="lede">Running your own business is something to be proud of. But when everything waits on you, growth stalls.</p>
-      </div>
         <!-- The live "You" map. The lines and the switch are run by /owner-map.js.
              Visitors can use the switch or tap anywhere on the map.
              Each task has two small lines: "without" shows when it runs on the owner, "with" shows once the systems run it.
              Move a task by changing its data-x and data-y (percent). -->
         <figure class="owner-fig">
-          <h3>If you're the owner, all of this runs on you. <span>It doesn't have to.</span></h3>
+          <h2 id="pb-h">If you're the owner, all of this runs on you. <span>It doesn't have to.</span></h2>
           <p class="owner-hint" id="owner-hint" hidden>Tap a side to see the difference</p>
           <div class="owner-switch" role="group" aria-label="Compare your business with and without systems" hidden>
             <button type="button" data-systems="off" aria-pressed="true"><span class="long">Running </span>on you</button><button type="button" data-systems="on" aria-pressed="false"><span class="long">Running </span>in the background</button>
@@ -662,7 +658,8 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
             <span class="task" data-x="24" data-y="85">Invoices<small class="without">wait on you to send</small><small class="with">sent and tracked</small></span>
             <span class="task" data-x="14" data-y="50">Your numbers<small class="without">only you know them</small><small class="with">ready every week</small></span>
           </div>
-          <figcaption id="owner-map-caption" aria-live="polite">Right now, nothing moves until you get to it.</figcaption>
+          <!-- Read out by screen readers when the map switches. The tags on the map say it for everyone else. -->
+          <figcaption class="for-readers" id="owner-map-caption" aria-live="polite">Right now, nothing moves until you get to it.</figcaption>
         </figure>
       </div>
       <!-- RESEARCH: every number here comes from "Karpos Problem Messaging" in the Claude project. Re-check sources each January. -->
@@ -674,7 +671,7 @@ footer.site .fcopy{padding-bottom:28px;opacity:.8}
       </div>
       <div class="ba-intro">
         <p class="pb-turn">Karpos Consulting helps you set up simple systems, so the work keeps moving even when you step away.</p>
-        <h3 id="ba-h" class="ba-h">Here's what changes when your systems work.</h3>
+        <h3 id="ba-h" class="for-readers">Here's what changes when your systems work.</h3>
       </div>
       <div class="ba" aria-labelledby="ba-h">
         <div class="before">
@@ -916,7 +913,8 @@ window.addEventListener("message",function(e){
 <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 <script src="/hero-land.js?v=3" defer></script>
 <script src="/owner-map.js?v=2" defer></script>
-<script src="/product-motion.js" defer></script>
+<script src="/swipe.js" defer></script>
+<script src="/product-motion.js?v=2" defer></script>
 <script src="/forms.js" defer></script>
 <script src="/checkout.js?v=20261223" defer></script>
 </body>

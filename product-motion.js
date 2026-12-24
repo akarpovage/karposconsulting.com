@@ -1,7 +1,7 @@
 /* =====================================================================
    Plays the small pictures on the kit, Playbook and free guide cards.
    With a mouse: a picture holds still until the cursor is over its card, then plays once.
-   On a phone or tablet (no cursor): a picture plays once when its card reaches the middle of the screen.
+   On a phone or tablet (no cursor): a picture plays every time you slide or scroll to its card.
    Used by resources.html, index.html, the service pages and small-business-consulting.html.
    The movements are in graphite.css, section 20. The pictures come from make_product_art.py in Drive.
    ===================================================================== */
@@ -21,10 +21,10 @@
     if (hasCursor) {
       card.addEventListener("mouseenter", function () { play(picture); });
     } else if (window.IntersectionObserver) {
-      var watcher = new IntersectionObserver(function (entries) {
-        if (entries[entries.length - 1].isIntersecting) { watcher.disconnect(); play(picture); }
-      }, { rootMargin: "-40% -30% -40% -30%" });
-      watcher.observe(picture);
+      // plays each time the card slides or scrolls into view, as soon as most of the picture shows
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) play(picture);
+      }, { threshold: .6 }).observe(picture);
     }
   });
 })();
