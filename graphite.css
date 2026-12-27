@@ -379,7 +379,6 @@ body .cal-embed,body section.cal{min-height:0;background:#2A2C31}
 .cost-row{order:5;margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .items>.item .cost-row .btn{margin-top:0;align-self:auto}
 .buy-row .cost{margin-right:-4px}
-.worth{flex:0 0 100%;font-size:15px;line-height:20px;color:#FFA36C;margin-bottom:-2px}
 
 /* ---- 22. Swipe rows on phones: one full card at a time, arrows and dots under it. Run by swipe.js ---- */
 .swipe-nav{display:none}
@@ -414,7 +413,6 @@ body .cal-embed,body section.cal{min-height:0;background:#2A2C31}
   #problem .pstat .src{margin-top:0}
 }
 /* The kits line on the sunset banner was peach on peach */
-.cta-band .worth,.final .worth{color:#2A2C31}
 
 /* ---- 24. The same 24px gap between every box, on every page, wide screens and phones (Dad's "less empty space" note) ---- */
 .rl{gap:0 !important}
@@ -438,7 +436,6 @@ body .book{padding-top:0 !important}
 .peek-btn{order:4;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-block:4px 8px;padding:0;border:0;background:none;font:500 16px/24px var(--f-body);color:#FFA36C;cursor:pointer;text-align:left}
 .peek-btn::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
 .peek-btn:hover{text-decoration:underline;text-underline-offset:4px}.peek-btn:hover::after{transform:translateX(3px) rotate(45deg)}
-.items.pbs .worth{display:none}
 
 html:has(dialog.peek[open]){overflow:hidden}
 .peek{width:min(1000px,calc(100vw - 48px));max-width:none;max-height:min(860px,calc(100dvh - 48px));padding:0;border:1.5px solid transparent;border-radius:28px;color:#D2CBC2;background:linear-gradient(#26282D,#26282D) padding-box,linear-gradient(110deg,#E8504A,#FFA36C) border-box;overflow:hidden}
@@ -463,12 +460,10 @@ html:has(dialog.peek[open]){overflow:hidden}
 .peek-all b{font-size:17px;line-height:25px}
 .peek-all i{font-style:normal;font-size:15px;line-height:25px;color:#FFA36C;white-space:nowrap}
 .peek-all span{grid-column:1/-1;font-size:16px;line-height:24px}
-.peek-sum{margin-top:6px;padding:16px 0 0;border-top:1px solid rgba(246,240,232,.14);font-size:17px;line-height:26px;color:#E9E1DA}
 .peek-note{margin-top:16px;font-size:16px;line-height:24px}.peek-note+.peek-note{margin-top:6px}
 .peek-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 .peek-buy.buy-row{flex:none;margin:0;padding:18px 32px;gap:10px 20px;border-top:1px solid rgba(246,240,232,.16);background:#1F2125}
 .peek-buy p{font-size:15px;line-height:22px;margin-left:auto}
-.peek-buy .worth{display:none}
 .peek-x{position:absolute;right:16px;top:16px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#363940;color:#F6F0E8;cursor:pointer}
 .peek-x:hover{background:#4A4D55}
 @media (prefers-reduced-motion:no-preference){.peek[open]{animation:peek-in .28s cubic-bezier(.2,.8,.3,1)}.peek[open]::backdrop{animation:art-fade .2s}@keyframes peek-in{from{opacity:0;transform:translateY(18px)}}}
