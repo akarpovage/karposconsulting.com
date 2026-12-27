@@ -15,7 +15,7 @@
 (function () {
   var hero = document.querySelector(".hero"); if (!hero) return;
   var canvas = document.createElement("canvas"), pen = canvas.getContext("2d"); if (!pen) return;
-  canvas.className = "hero-land"; canvas.setAttribute("aria-hidden", "true"); hero.appendChild(canvas);
+  canvas.className = "hero-land"; canvas.setAttribute("aria-hidden", "true"); canvas.style.height = hero.clientHeight + "px"; hero.appendChild(canvas);      // full height from the start, so the page never jumps
   function layer() { var c = document.createElement("canvas"); return { c: c, p: c.getContext("2d") }; }
   var sky = layer(), hill = layer(), veins = layer(), wood = layer();                      // drawn once and reused, so each frame is cheap
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, GROW = 2400;
@@ -109,8 +109,9 @@
   ].join("\n");
   function hillsAt(x, z) { var a = x + .9 * Math.sin(z * .33 + .4), b = z + .9 * Math.sin(x * .33 + 1.7); return 1.35 * (.34 * Math.sin(a * .23 + b * .11 + 1.3) + .27 * Math.sin(a * -.17 + b * .31 + 4.1) + .14 * Math.sin(a * .47 - b * .29 + 2.2) + .05 * Math.sin(a * .71 + b * .63 + .7)); }
   var EYE = 2.2, NEAR = 5, FAR = 118, COLS = 230, ROWS = 150, land3d = null, view = {}, waves = [[0, 0, -99], [0, 0, -99]], nextWave = 3.4, mouse = { x: 0, z: 0, on: 0, want: 0 };
+  // Devices without a graphics chip say no here and get the flat map lines, because 3D would freeze the page for them
   function build3d() {
-    var c = document.createElement("canvas"), gl = c.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
+    var c = document.createElement("canvas"), gl = c.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }); if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
     var program = gl.createProgram();
     [[gl.VERTEX_SHADER, ["precision highp float;attribute vec2 spot;uniform vec2 size,tree;uniform float lens,eye,skyline,near,far_,rest;varying vec3 world;", HEIGHT,
       "void main(){float z=near*pow(far_/near,spot.y),x=spot.x*(size.x*.5+30.)*z/lens,h=ground_(vec2(x,z));world=vec3(x,h,z);",
@@ -182,7 +183,8 @@
   }
   function at(p) { return [S.x + p.x * S.size, ground + p.y * S.size]; }
   function limbs(c, list, limit, color, extra, part) { c.lineCap = "round"; list.forEach(function (p) { if (p.up < 0 || p.far > limit) return; var a = at(list[p.up]), b = at(p); c.strokeStyle = rgb(color(p)); c.lineWidth = (Math.max(1.3, p.w * S.size) + (extra ? extra(p) : 0)) * (part || 1); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }); }
-  function leaves(c, swell) { c.beginPath(); tree.clumps.forEach(function (k) { var b = at({ x: k[0], y: k[1] }), r = k[2] * S.size * swell; c.moveTo(b[0] + r * 1.5 * Math.cos(k[3]), b[1] + r * 1.5 * Math.sin(k[3])); c.ellipse(b[0], b[1], r * 1.5, r * .85, k[3], 0, 7); }); c.fill(); }
+  // Leaves are filled in small bunches. One giant shape looks the same but takes phones many times longer to draw.
+  function leaves(c, swell) { c.beginPath(); tree.clumps.forEach(function (k, n) { if (n % 40 == 39) { c.fill(); c.beginPath(); } var b = at({ x: k[0], y: k[1] }), r = k[2] * S.size * swell; c.moveTo(b[0] + r * 1.5 * Math.cos(k[3]), b[1] + r * 1.5 * Math.sin(k[3])); c.ellipse(b[0], b[1], r * 1.5, r * .85, k[3], 0, 7); }); c.fill(); }
   function paintTree(c, grown) {
     var swell = Math.max(0, Math.min(1, (grown - .45) / .5));
     // above the ground the tree is a dark shape against the sun; the foot of the trunk still carries the light from the roots
@@ -232,7 +234,10 @@
     canvas.style.height = H + "px"; [canvas, sky.c, hill.c, veins.c, wood.c].forEach(function (c) { c.width = Math.round(W * sharp); c.height = Math.round(H * sharp); }); aim(); paintSky(); paintHill(); ready = false; draw(performance.now());
   }
   // About 30 pictures a second, and only while it's on screen, to save battery
-  function frame(now) { if (!onScreen) { running = false; return; } if (now - last > 30) { if (ready) watch(now - last); draw(now); } requestAnimationFrame(frame); }
+  function frame(now) { if (!onScreen) { running = false; return; } if (now - last > 30) { if (ready) watch(now - last); var began = performance.now(); draw(now); tired(performance.now() - began); } if (calm) { running = false; return; } requestAnimationFrame(frame); }
+  // If drawing one picture takes too long, the page feels stuck. First drop the 3D. If flat lines are still too slow, finish the tree and hold still.
+  var heavy = 0;
+  function tired(took) { heavy = took > 40 ? heavy + (took > 200 ? 3 : 1) : 0; if (heavy < 3) return; heavy = 0; if (land3d) land3d = null; else calm = true; resize(); }
   // On a slow phone or computer: first draw it less sharp, and if that isn't enough, switch to flat map lines
   function watch(gap) { if (gap > 1500 || !land3d) return; slow = gap > 75 ? slow + 1 : Math.max(0, slow - 1); if (slow < 14) return; slow = 0; if (quality == 1) quality = .5; else land3d = null; resize(); }
   function start() { if (!running && !calm) { running = true; last = performance.now(); requestAnimationFrame(frame); } }

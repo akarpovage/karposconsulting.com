@@ -1,8 +1,7 @@
+# Book, intake and onboarding stay out of search with a "noindex" tag on each page. Google has to be able to
+# open a page to see that tag, so they are not blocked here.
 User-agent: *
 Allow: /
-Disallow: /book.html
-Disallow: /intake.html
-Disallow: /onboarding.html
 Disallow: /thanks/
 Disallow: /playbooks/
 
