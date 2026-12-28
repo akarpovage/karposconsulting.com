@@ -622,7 +622,18 @@ more.onclick = () => {
 /* =====================================================================
    6. SENDING IT TO HUBSPOT, AND THE THANK-YOU
    ===================================================================== */
-const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smoother', web:'Grow Smarter (landing page and online presence)', fa:'Grow Smarter', mp:'Grow Smarter'};   // for Alex in HubSpot; never shown here
+const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smoother', fa:'Grow Smarter', mp:'Grow Smarter'};   // for Alex in HubSpot; never shown here
+// The online choice fits a different service depending on what they need. Grow Smarter already includes the landing page.
+function onlineService() {
+  const needs = val('web_needs');
+  const page = needs.includes('A landing page or website');
+  const found = ['Google Business Profile', 'Showing up in Google search', 'Social media profiles'].some(n => needs.includes(n));
+  const lead = topics().includes('fa');
+  if (page && found) return lead ? 'Get Found (added to Grow Smarter)' : 'Landing page + Get Found';
+  if (found) return lead ? 'Get Found (added to Grow Smarter)' : 'Get Found';
+  if (page) return lead ? 'Grow Smarter' : 'Landing page (Grow Smarter)';
+  return 'Online presence (talk through on the call)';
+}
 function collect() {
   forget();
   const out = {};
@@ -644,7 +655,7 @@ function send() {
   // lead_source is left alone here so the way they first found Karpos is kept. The Form Router zap fills it in if it's blank.
   data.form_version = '2026-12-27';
   data.submitted_at = new Date().toISOString();
-  data.services_named = [...new Set(topics().map(t => serviceNames[t]))].join('; ') || 'Not sure yet';
+  data.services_named = [...new Set(topics().map(t => t === 'web' ? onlineService() : serviceNames[t]))].join('; ') || 'Not sure yet';
   next.disabled = true; next.textContent = 'Sending...'; more.hidden = true;
   kSubmit('913070b5-1d7f-4bd1-b861-7c6628ab258e', data).then(() => { saved.clear(); thanks(data); })
     .catch(problemSending => { next.disabled = false; render(); error.textContent = problemSending.message; error.hidden = false; });
