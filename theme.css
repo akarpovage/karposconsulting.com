@@ -286,8 +286,8 @@ main .faq-s summary{font-size:18px}
 main .faq-s details p{font-size:17px}
 main .journey-s .jn{width:44px;height:44px;flex:0 0 44px;font-size:21px}
 
-/* 9k. Service cards (homepage step 4): three across, dark title bar full width again */
-body .jbody .tiles.seasons>.tile{flex-basis:calc((100% - 48px)/3)}
+/* 9k. Service cards (homepage step 4): two by two, dark title bar full width again */
+body .jbody .tiles.seasons>.tile{flex-basis:calc((100% - 16px)/2)}
 body .tiles.seasons .tile .key{align-self:stretch;text-align:center}
 body .tiles.seasons .tile .outcome{justify-content:center;text-align:left}
 
