@@ -59,9 +59,10 @@ p{margin:0;text-wrap:pretty}
 a{color:var(--peach)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+button,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}   /* taps answer right away */
 :focus-visible{outline:2px solid var(--peach);outline-offset:3px}
 h1:focus,h2:focus{outline:none}
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#scene{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1}   /* full height even when the phone's bars slide away, so the view never jumps */
 
 /* top bar */
 .top{display:flex;align-items:center;gap:10px;padding:16px max(3vw,18px)}
@@ -73,8 +74,10 @@ h1:focus,h2:focus{outline:none}
 main{flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(6px,7vh,80px) 14px 28px}
 .card{width:min(720px,100%);background:var(--graphite);border:1px solid var(--edge);border-radius:28px;padding:clamp(22px,4vw,40px)}
 .ask{display:grid;gap:18px}
-.ask.in{animation:in .35s ease-out}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ask .w{display:inline-block}
+/* the line that greets each new part, in the voice of the Welcome page */
+.cheer{font:400 21px/1.25 Marcellus,Georgia,serif;color:var(--peach)}
+.cheer+h2{margin-top:-8px}
 .help{color:var(--muted)}
 .ask h2+.help,.lead{margin-top:-8px}
 .q{display:grid;gap:8px}
@@ -89,7 +92,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--peach);box-shadow:0 0
 .opts{display:grid;gap:10px}
 .opts.half{grid-template-columns:1fr 1fr}
 .opts.days{grid-template-columns:repeat(7,1fr);gap:8px}
-.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 20px;border-radius:27px;border:1.5px solid rgba(246,240,232,.42);line-height:1.3;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 20px;border-radius:27px;border:1.5px solid rgba(246,240,232,.42);line-height:1.3;font-weight:500;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:active,.main:active{transform:scale(.97)}
+.opt.pop{animation:pop .28s ease-out}
+@keyframes pop{40%{transform:scale(1.035)}}
 .opt input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
 @media (hover:hover){.opt:hover{border-color:var(--peach)}}
 .opt:has(input:checked){background:var(--sunset) border-box;border-color:transparent;color:var(--graphite)}
@@ -103,7 +109,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--peach);box-shadow:0 0
 
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
 .go:not(:has(>:not([hidden]))){display:none}
-.main{min-height:52px;padding:0 30px;border:0;border-radius:99px;background:var(--sunset);color:var(--graphite);font-weight:500}
+.main{transition:transform .15s;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:var(--sunset);color:var(--graphite);font-weight:500}
 .main:hover{filter:brightness(1.07)}.main:disabled{opacity:.6}
 .link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--peach);font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .bad{color:var(--peach);font-weight:500}
@@ -119,10 +125,17 @@ footer{position:sticky;bottom:0;padding:26px max(3vw,14px) max(14px,env(safe-are
 .hill{position:relative;height:34px}
 .hill svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hill path{fill:none;stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
-#sun{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--sunset);box-shadow:0 0 24px #E8504A;transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1)}
+#sun{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--sunset);box-shadow:0 0 24px #E8504A;transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1)}
+/* one piece of fruit for each part of the form. It ripens when that part is done. */
+.hill i{position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#202226;border:1.5px solid rgba(246,240,232,.55)}
+.hill i.ripe{background:var(--sunset) border-box;border-color:transparent;animation:ripen .5s .35s ease-out both}
+@keyframes ripen{from{transform:scale(.4)}60%{transform:scale(1.7)}}
 #left{font-size:15px;line-height:20px;color:var(--sand)}
 
-/* thank you */
+/* thank you: rings of light spread from the sun when the answers are in */
+#burst{position:fixed;z-index:-1;width:0;height:0;pointer-events:none}
+#burst i{position:absolute;width:150px;height:150px;margin:-75px;border-radius:50%;border:2px solid var(--peach);opacity:0;animation:burst 1.9s calc(var(--i)*.22s) ease-out}
+@keyframes burst{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(6)}}
 .heard{margin:0;background:var(--raised);border-radius:16px;padding:20px 22px;display:grid;gap:14px}
 .heard dt{font-size:15px;color:var(--peach);font-weight:500}.heard dd{margin:2px 0 0;overflow-wrap:anywhere}
 .next{margin:0;padding:0;list-style:none;display:grid;gap:12px}
@@ -162,7 +175,7 @@ footer{position:sticky;bottom:0;padding:26px max(3vw,14px) max(14px,env(safe-are
 </main>
 <footer>
   <button type="button" id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
-  <div class="climb" id="climb"><div class="hill" aria-hidden="true"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path id="hillAll" stroke="rgba(246,240,232,.4)"/><path id="hillDone" stroke="#FFA36C"/></svg><div id="sun"></div></div><span id="left" aria-live="polite"></span></div>
+  <div class="climb" id="climb"><div class="hill" aria-hidden="true"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path id="hillAll" stroke="rgba(246,240,232,.4)"/><path id="hillDone" stroke="#FFA36C"/></svg><span id="fruit"></span><div id="sun"></div></div><span id="left" aria-live="polite"></span></div>
   <span></span>
 </footer>
 
@@ -391,10 +404,12 @@ function answerBox(q, alone) {                       // the part they tap or typ
   }
   return box;
 }
+// headlines arrive a word at a time, like the Welcome page
+function wordByWord(title) { const words = title.textContent.split(' '); title.textContent = ''; words.forEach((word, i) => title.append(i ? ' ' : '', make('span', 'w', word))); }
 function addScreen(group, item) {
   const list = Array.isArray(item) ? [item] : item.ask, id = list[0][0];
   const el = make('section', 'ask'), title = make('h2', '', Array.isArray(item) ? item[1] : item.title), help = Array.isArray(item) ? item[5] : item.help;
-  title.id = 'h_' + id; title.tabIndex = -1; el.append(title); if (help) el.append(make('p', 'help', help));
+  title.id = 'h_' + id; title.tabIndex = -1; wordByWord(title); el.append(title); if (help) el.append(make('p', 'help', help));
   const holder = item.two ? make('div', 'two') : el; if (item.two) el.append(holder);
   list.forEach(q => { fields[q[0]] = {group, name:q[0], kind:q[2], need:q[3], only:q[6]}; holder.append(answerBox(q, list.length === 1)); });
   el.hidden = true; asks.append(el);
@@ -402,7 +417,7 @@ function addScreen(group, item) {
 }
 // the first screen
 const hello = make('section', 'ask');
-{ const title = make('h1', '', known.firstname ? `Hi ${known.firstname}. Let's figure out what to fix first.` : "Let's figure out what to fix first."); title.id = 'hello'; title.tabIndex = -1;
+{ const title = make('h1', '', known.firstname ? `Hi ${known.firstname}. Let's figure out what to fix first.` : "Let's figure out what to fix first."); title.id = 'hello'; title.tabIndex = -1; wordByWord(title);
   hello.append(title, make('p', '', `${booked ? "You're booked! " : ''}Your answers help me show up with ideas for your business. It takes 5 to 7 minutes, and most of it is tapping.`),
     make('p', 'fine', "Free, no obligation. Only I see your answers. I use AI tools to help organize them into your plan, and nothing is ever sold or shared. Please don't include bank account, card or Social Security numbers.")); hello.hidden = true; asks.append(hello); }
 screens.push({id:'hello', group:'hello', el:hello, names:[]});
@@ -428,14 +443,21 @@ if (referrer) { form.querySelector('[name=heard_about][value=Referral]').checked
 /* =====================================================================
    4. WHICH SCREENS THIS PERSON SEES
    ===================================================================== */
-function val(name) {
+// Checking every question against every answer is slow on a phone, so each answer is read once and remembered until something changes.
+let kept = new Map();
+const forget = () => { kept = new Map(); };
+function remembered(key, work) { if (!kept.has(key)) kept.set(key, work()); return kept.get(key); }
+['input', 'change'].forEach(type => form.addEventListener(type, forget, true));
+const val = name => remembered('answer ' + name, () => readAnswer(name));
+function readAnswer(name) {
   const f = fields[name];
   if (f.kind === 'many') return [...form.querySelectorAll(`[name="${name}"]:checked`)].map(x => x.value);
   if (f.kind === 'one') return (form.querySelector(`[name="${name}"]:checked`) || {value:''}).value;
   return form.elements[name].value.trim();
 }
 // "Yes" on the quick check opens a group. If nothing is a clear yes, "Somewhat" does.
-function topics() {
+const topics = () => remembered('topics', findTopics), groups = () => remembered('groups', findGroups);
+function findTopics() {
   const picked = val('services_interest'), all = ['smb','br','pm','web','fa','mp'], unsure = picked.includes('unsure');
   let list = all.filter(k => picked.includes(k) || (unsure && val('tri_' + k) === 'Yes'));
   if (unsure && !list.length) list = all.filter(k => val('tri_' + k) === 'Somewhat');
@@ -444,8 +466,9 @@ function topics() {
 const nothingClear = () => val('services_interest').length > 0 && !topics().length;
 // the landing page and lead follow-up share the website questions, so those get asked once
 const topicGroups = t => t.flatMap(k => k === 'web' ? ['online'] : k === 'fa' && !t.includes('web') ? ['online','fa'] : [k]);
-function groups() { const t = topics(); return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...topicGroups(t), ...(t.includes('pm') || nothingClear() ? ['cracks'] : []), 'decide','contact','you','finish']; }
-function applies(name) { const f = fields[name]; return groups().includes(f.group) && (!f.only || test(f.only)); }
+function findGroups() { const t = topics(); return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...topicGroups(t), ...(t.includes('pm') || nothingClear() ? ['cracks'] : []), 'decide','contact','you','finish']; }
+const applies = name => remembered('asks ' + name, () => checkApplies(name));
+function checkApplies(name) { const f = fields[name]; return groups().includes(f.group) && (!f.only || test(f.only)); }
 function test(rule) {
   if (Array.isArray(rule)) return rule.every(test);
   if (rule.any) return rule.any.some(test);
@@ -476,17 +499,38 @@ const extrasLeft = () => groups().flatMap(g => screens.filter(s => s.group === g
 /* =====================================================================
    5. SHOWING A SCREEN AND MOVING ON
    ===================================================================== */
-let current = 'hello', shown = '', high = 0, lowest = 99;
+let current = 'hello', shown = '', high = 0, lowest = 99, changing = false;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* The parts of the form, and the line that opens each one. Reword these freely. */
+const chapters = [
+  {has:['hello','start','triage']},
+  {has:['goals'],    says:"Got it! Now tell me what's going on."},
+  {has:['business'], says:'That helps. Now a little about the business.'},
+  {has:['smb','br','pm','online','fa','mp','cracks'], says:'Halfway there! Now the part you asked about.'},
+  {has:['decide'],   says:"Almost done. Let's make sure the plan fits you."},
+  {has:['contact'],  says:'Last stretch, then I can get to work!'},
+];
+const extrasSay = "Thanks for sticking with me! These are quick, and there's no wrong answer.";
+const chapterOf = s => chapters.findIndex(c => c.has.includes(s.group)), cheer = make('p', 'cheer');
 const hill = x => 27 - x * 18 - Math.sin(x * 9) * 4;
 const line = upTo => Array.from({length:61}, (_, i) => i / 60).filter(x => x <= upTo + .001).map((x, i) => (i ? 'L' : 'M') + (x * 100).toFixed(1) + ' ' + hill(x).toFixed(2)).join('');
 find('#hillAll').setAttribute('d', line(1));
+chapters.forEach((_, i) => { const dot = make('i'), x = (i + 1) / chapters.length; dot.style.left = x * 100 + '%'; dot.style.top = hill(x) + 'px'; find('#fruit').append(dot); });
+// where the sun sits: each part of the form is one stretch of the hill, so a new follow-up question never sends it backward
+function climbed(p, at) {
+  const s = p[at], c = chapterOf(s); if (s.id === 'finish') return 1; if (c < 0 || isExtra(s)) return at / (p.length - 1);
+  const part = p.filter(x => !isExtra(x) && chapterOf(x) === c); return (c + Math.max(0, part.indexOf(s)) / part.length) / chapters.length;
+}
 const answered = s => s.names.some(name => val(name).length);
 
 function render() {
-  const p = path(), at = Math.max(0, p.findIndex(s => s.id === current)), s = p[at], first = known.firstname || form.elements.firstname.value.trim();
+  forget(); const p = path(), at = Math.max(0, p.findIndex(s => s.id === current)), s = p[at], first = known.firstname || form.elements.firstname.value.trim();
   screens.forEach(x => { x.el.hidden = x !== s; });
-  if (shown !== s.id) { s.el.classList.remove('in'); void s.el.offsetWidth; if (shown) s.el.classList.add('in'); shown = s.id; }
+  shown = s.id;
 
+  // the first question of each part gets a friendly line above it
+  const firstExtra = isExtra(s) && !p.slice(0, at).some(isExtra), c = chapterOf(s), opens = c > 0 && !isExtra(s) && !p.slice(0, at).some(x => !isExtra(x) && chapterOf(x) === c);
+  cheer.remove(); if (firstExtra || opens) { cheer.textContent = firstExtra ? extrasSay : chapters[c].says; s.el.prepend(cheer); }
   const only = s.names.length === 1 && fields[s.names[0]], tapToGo = only && only.kind === 'one', must = s.names.some(name => level(name) === 1);
   next.hidden = tapToGo && !answered(s) && must;       // one-tap questions move on by themselves
   next.textContent = s.id === 'hello' ? 'Start' : s.id === 'finish' ? 'Send my answers' : must || answered(s) ? 'Continue' : 'Skip';
@@ -498,22 +542,39 @@ function render() {
     finishText.textContent = extraRound.checked ? "Send it over and I'll start on your plan." : `Send it over and I'll start on your plan. Got a few more minutes? The extra questions are about how you like to work, so the plan fits you.`;
   }
   // how far along: the sun never slides back when an answer adds a question
-  const part = at / (p.length - 1), ahead = p.length - 1 - at, seconds = p.slice(at).reduce((sum, x) => sum + (x.names.some(n => fields[n].kind === 'long') ? 25 : 8), 0);
+  const part = climbed(p, at), ahead = p.length - 1 - at, seconds = p.slice(at).reduce((sum, x) => sum + (x.names.some(n => fields[n].kind === 'long') ? 25 : 8), 0);
   high = s.id === 'hello' ? 0 : Math.max(high, part); if (inExtras || (s.id === 'finish' && extraRound.checked)) high = part;
+  [...find('#fruit').children].forEach((dot, i) => dot.classList.toggle('ripe', high >= (i + 1) / chapters.length - .001));
   find('#hillDone').setAttribute('d', line(high)); find('#sun').style.left = high * 100 + '%'; find('#sun').style.top = hill(high) + 'px';
   // their next answers can add follow-ups, so leave room for a few until each group is behind them
   const behind = name => p.findIndex(x => x.id === name) < at, toCome = (s.id === 'services_interest' ? 60 : 0) + topics().filter(t => t !== 'smb').length * (behind('start_timing') ? 0 : 25);
   const minutes = Math.max(1, Math.round((seconds + toCome) / 60)); if (s.id === 'hello' || s.id === 'services_interest' || s.group === 'triage') lowest = 99; lowest = inExtras ? minutes : Math.min(lowest, minutes);
   find('#left').textContent = s.id === 'hello' ? '' : ahead === 0 ? 'Last step' : `About ${lowest} min left`;
   find('#back').classList.toggle('off', at === 0);
-  scene.want = high;
+  if (scene.want !== high) { scene.want = high; if (scene.go) scene.go(); }
 }
 const saveNow = () => form.dispatchEvent(new Event('input', {bubbles:true}));
-function goTo(id) {
-  current = id; clearBad(); const back = find('#intake>.prefilled'); if (back) back.remove(); render(); saveNow(); scrollTo({top:0});
-  const s = screens.find(x => x.id === id), typed = s.el.querySelector('textarea,input:not([type=radio]):not([type=checkbox])');
+const card = find('.card'), glide = 'cubic-bezier(.2,.8,.2,1)';
+function move(el, from, to, options) { return el.animate([from, to], {easing:glide, fill:'backwards', ...options}); }
+// The old question slides off, the card settles to its new size, and the new one arrives piece by piece.
+async function goTo(id) {
+  if (changing) return; changing = true;
+  const p = path(), way = p.findIndex(s => s.id === id) < p.findIndex(s => s.id === current) ? -1 : 1, go = find('.go');
+  const old = screens.find(s => s.id === current).el, before = card.offsetHeight;
+  if (!calm) await Promise.all([old, go].map(el => move(el, {opacity:1, transform:'none'}, {opacity:0, transform:`translateX(${way * -26}px)`}, {duration:120, easing:'ease-in', fill:'forwards'}).finished)).catch(() => {});
+  current = id; clearBad(); const back = find('#intake>.prefilled'); if (back) back.remove(); render(); scrollTo({top:0, behavior:'instant'});
+  [old, go].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  const s = screens.find(x => x.id === id);
+  if (!calm) {
+    const after = card.offsetHeight; if (Math.abs(after - before) > 4) { card.style.overflow = 'hidden'; move(card, {height:before + 'px'}, {height:after + 'px'}, {duration:300}).onfinish = () => { card.style.overflow = ''; }; }
+    let wait = 0; const arrive = (el, gap) => { move(el, {opacity:0, transform:`translate(${way * 22}px,6px)`}, {opacity:1, transform:'none'}, {duration:300, delay:wait}); wait += gap; };
+    [...s.el.children].forEach(el => { if (el.matches('h1,h2') && el.querySelector('.w')) el.querySelectorAll('.w').forEach((w, i) => arrive(w, i < 6 ? 14 : 5)); else if (el.matches('.q') && el.querySelector('.opt')) el.querySelectorAll('.opt').forEach((opt, i) => arrive(opt, i < 8 ? 20 : 0)); else arrive(el, 25); });
+    arrive(go, 0);
+  }
+  changing = false; saveNow();
+  const typed = s.el.querySelector('textarea,input:not([type=radio]):not([type=checkbox])');
   // On a computer the cursor is ready to type. On a phone the keyboard would jump up over the question, so it waits for a tap.
-  if (typed && matchMedia('(hover:hover) and (pointer:fine)').matches) typed.focus(); else s.el.querySelector('h1,h2').focus({preventScroll:true});
+  if (typed && matchMedia('(hover:hover) and (pointer:fine)').matches) typed.focus({preventScroll:true}); else s.el.querySelector('h1,h2').focus({preventScroll:true});
   if (window.kTrack) kTrack('intake_step', {step:id});
 }
 function step(by) { const p = path(), at = Math.max(0, p.findIndex(s => s.id === current)), to = p[at + by]; if (to) goTo(to.id); }
@@ -528,7 +589,7 @@ function problem() {                                   // what's missing on this
     if (words) { const box = form.querySelector(`[data-q="${name}"]`); box.classList.add('bad-field'); error.textContent = words; error.hidden = false; box.querySelector('input,textarea').focus(); return true; }
   }
 }
-function forward() { clearBad(); if (problem()) return; if (current === 'finish') send(); else step(1); }
+function forward() { if (changing) return; clearBad(); if (problem()) return; if (current === 'finish') send(); else step(1); }
 
 let moving;
 form.addEventListener('change', event => {
@@ -536,7 +597,8 @@ form.addEventListener('change', event => {
   const f = fields[event.target.name];
   // "I'm not sure yet" and the other picks can live together, but "None" style answers are left to them
   render();
-  if (f && f.kind === 'one' && tapped) { clearTimeout(moving); const from = current; moving = setTimeout(() => { if (current === from) step(1); }, 320); }
+  const opt = event.target.closest('.opt'); if (opt && event.target.checked) { opt.classList.remove('pop'); void opt.offsetWidth; opt.classList.add('pop'); }
+  if (f && f.kind === 'one' && tapped) { clearTimeout(moving); const from = current; moving = setTimeout(() => { if (current === from) step(1); }, 230); }
 });
 // Arrow keys also change a one-tap answer. Only a real tap, click, space or Enter moves on.
 let tapped = false;
@@ -545,15 +607,16 @@ form.addEventListener('keydown', event => {
   tapped = event.key === ' ';
   if (event.key === 'Enter' && event.target.tagName === 'INPUT') { event.preventDefault(); forward(); }
 });
-form.addEventListener('input', event => { if (event.isTrusted) { clearBad(); render(); } });
+let typing;   // while they type, wait for a pause before redrawing, so the keyboard never stutters
+form.addEventListener('input', event => { if (!event.isTrusted || event.target.matches('[type=radio],[type=checkbox]')) return; if (!error.hidden) clearBad(); clearTimeout(typing); typing = setTimeout(() => { if (!changing) render(); }, 160); });
 // tapping the answer they already had moves on too
-form.addEventListener('click', event => { if (event.target.type === 'radio' && tapped && event.detail) { const from = current; clearTimeout(moving); moving = setTimeout(() => { if (current === from) step(1); }, 320); } });
+form.addEventListener('click', event => { if (event.target.type === 'radio' && tapped && event.detail) { const from = current; clearTimeout(moving); moving = setTimeout(() => { if (current === from) step(1); }, 230); } });
 form.addEventListener('submit', event => event.preventDefault());
 next.onclick = forward;
 find('#back').onclick = () => step(-1);
 more.onclick = () => {
   if (isExtra(screens.find(s => s.id === current))) return goTo('finish');
-  extraRound.checked = true; high = 0; goTo(path().find(isExtra).id);
+  extraRound.checked = true; forget(); high = 0; goTo(path().find(isExtra).id);
 };
 
 /* =====================================================================
@@ -561,6 +624,7 @@ more.onclick = () => {
    ===================================================================== */
 const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smoother', web:'Grow Smarter (landing page and online presence)', fa:'Grow Smarter', mp:'Grow Smarter'};   // for Alex in HubSpot; never shown here
 function collect() {
+  forget();
   const out = {};
   Object.keys(fields).forEach(name => { if (!applies(name)) return; const v = val(name); if (v.length) out[name] = Array.isArray(v) ? v.join(';') : v; });
   // answers they already gave another way, so HubSpot has no blanks
@@ -593,7 +657,11 @@ function thanks(data) {
   const list = make('ul', 'next');
   ['I read every answer myself.' + (booked ? '' : ' Then I email you a time for our call.'), 'Before the call, I build a plan around what you wrote: what to fix first, what it takes, and one quick win you can do this week.', 'On the call, we walk through it together and you decide what makes sense. No pressure.'].forEach(words => list.append(make('li', '', words)));
   done.append(title, make('h3', '', "Here's what I heard"), heard, make('h3', '', 'What happens next'), list);
-  form.hidden = true; done.hidden = false; find('footer').hidden = true; high = scene.want = 1; scrollTo({top:0}); title.focus({preventScroll:true});
+  form.hidden = true; done.hidden = false; find('footer').hidden = true; high = scene.want = 1; scene.go(); scrollTo({top:0}); title.focus({preventScroll:true});
+  if (!calm) {
+    [...done.children].forEach((el, i) => move(el, {opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'none'}, {duration:520, delay:150 + i * 130}));
+    const burst = make('div'); burst.id = 'burst'; burst.style.left = '82%'; burst.style.top = '40%'; for (let i = 0; i < 4; i++) { const ring = make('i'); ring.style.setProperty('--i', i); burst.append(ring); } document.body.append(burst); setTimeout(() => burst.remove(), 3200);
+  }
   if (window.kTrack) kTrack('intake_sent', {extra_round:extraRound.checked});
 }
 
@@ -602,29 +670,40 @@ function thanks(data) {
    ===================================================================== */
 const scene = {want:0, now:0};
 {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, canvas = find('#scene'), c = canvas.getContext('2d'); let W, H, last = -1;
+  const canvas = find('#scene'), c = canvas.getContext('2d', {alpha:false}); let W, H, last = -1, ridges;
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t)))), paint = (rgb, a = 1) => `rgba(${rgb},${a})`, coral = [232, 80, 74], peach = [255, 163, 108];
-  const size = () => { const s = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; canvas.width = W * s; canvas.height = H * s; c.setTransform(s, 0, 0, s, 0, 0); last = -1; };
-  size(); addEventListener('resize', size);
+  const size = () => { const s = Math.min(devicePixelRatio, 1.5), w = canvas.clientWidth, h = canvas.clientHeight; if (w === W && h === H) return; W = w; H = h; canvas.width = W * s; canvas.height = H * s; c.setTransform(s, 0, 0, s, 0, 0); last = -1; ridges = mountains.map(m => { const line = []; for (let x = -4; x <= W + 4; x += 4) line.push([x, H * .7 + 3 - H * .105 * m[2] * ridge(x / H * 1.54, m[0], m[1])]); return line; }); };
+  const mountains = [[.35, 1.25, 1, [122, 59, 56], .5], [2.1, 1.2, .63, [74, 44, 47], .45]];   // the mountain outlines never change, so they're worked out once
   const ridge = (x, shift, sharp) => { let u = x + shift, y = 0, a = 1, f = 1; for (let i = 0; i < 5; i++) { y += a * (1 - Math.abs(Math.sin(u * f * 1.7 + i * 1.9 + shift))); a *= .46; f *= 2.07; } return (y / 1.8) ** sharp; };
-  function draw(p) {
+  size(); addEventListener('resize', size);
+  function draw(p, trip = 0) {
     const skyline = H * .7, warm = .12 + p * .88, sky = mix([168, 74, 67], [232, 118, 90], warm);
     c.fillStyle = '#1b1d21'; c.fillRect(0, 0, W, H);
     const g = c.createLinearGradient(0, skyline, 0, skyline - H * (.26 + warm * .4)); g.addColorStop(0, paint(sky, .55 + warm * .45)); g.addColorStop(.45, paint(sky, .2 + warm * .2)); g.addColorStop(1, paint([168, 74, 67], 0)); c.fillStyle = g; c.fillRect(0, 0, W, skyline + 2);
     const sx = W * (.14 + p * .68), r = Math.max(46, H * .085), sy = skyline + r * 1.3 - p * (H * .3 + r * 1.3);
     const halo = c.createRadialGradient(sx, sy, r * .6, sx, sy, H * .42); halo.addColorStop(0, paint(peach, .2 + .35 * p)); halo.addColorStop(1, paint(peach, 0)); c.fillStyle = halo; c.fillRect(0, 0, W, skyline + 2);
     const disc = c.createLinearGradient(sx - r, sy, sx + r, sy + r * .4); disc.addColorStop(0, paint(coral)); disc.addColorStop(1, paint(peach)); c.fillStyle = disc; c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill();
-    [[.35, 1.25, 1, [122, 59, 56], .5], [2.1, 1.2, .63, [74, 44, 47], .45]].forEach(([shift, sharp, tall, fill, light]) => {
-      c.beginPath(); for (let x = -4; x <= W + 4; x += 3) c.lineTo(x, skyline + 3 - H * .105 * tall * ridge(x / H * 1.54, shift, sharp)); c.strokeStyle = paint([255, 190, 150], light * (.4 + p * .6)); c.lineWidth = 1.2; c.stroke(); c.lineTo(W + 4, skyline + 12); c.lineTo(-4, skyline + 12); c.fillStyle = paint(mix([44, 34, 38], fill, warm)); c.fill(); });
+    mountains.forEach(([, , , fill, light], i) => {
+      c.beginPath(); ridges[i].forEach(([x, y]) => c.lineTo(x, y)); c.strokeStyle = paint([255, 190, 150], light * (.4 + p * .6)); c.lineWidth = 1.2; c.stroke(); c.lineTo(W + 4, skyline + 12); c.lineTo(-4, skyline + 12); c.fillStyle = paint(mix([44, 34, 38], fill, warm)); c.fill(); });
     for (let n = 0, rows = 16, deep = H - skyline; n <= rows; n++) {
       const t = n / rows, y = skyline + deep * t ** 1.5, high = 3 + 16 * t, wide = .55 + t * .9, move = p * 2.4;
-      c.beginPath(); for (let x = -8; x <= W + 8; x += 8) { const u = (x - W / 2) / (190 * wide); c.lineTo(x, y + high * (.55 * Math.sin(u * 1.1 + n * .52 + move) + .35 * Math.sin(u * 2.1 - n * .37 + 1.4 - move * .7) + .16 * Math.sin(u * 3.7 + n * .8))); }
+      const land = x => { const u = (x - W / 2) / (190 * wide); return y + high * (.55 * Math.sin(u * 1.1 + n * .52 + move) + .35 * Math.sin(u * 2.1 - n * .37 + 1.4 - move * .7) + .16 * Math.sin(u * 3.7 + n * .8)); };
+      c.beginPath(); for (let x = -12; x <= W + 12; x += 12) c.lineTo(x, land(x));
       const strong = n % 3 === 0; c.strokeStyle = strong ? (n % 6 === 0 ? paint(mix(coral, peach, .4), .35 + p * .35) : paint([200, 192, 190], .3)) : paint([246, 240, 232], .12); c.lineWidth = strong ? 1.5 : 1; c.stroke();
       c.lineTo(W + 8, H + 40); c.lineTo(-8, H + 40); c.closePath(); c.fillStyle = paint(mix([44, 32, 35], [28, 28, 32], t * 2.2), .82); c.fill();
+      // each answer sends a few lights running along the ground
+      if (trip > 0 && trip < 1 && n % 4 === 2) { const x = W * (trip * 1.5 - .1 - n * .025), glow = Math.sin(trip * Math.PI); [[10, .22], [3, 1]].forEach(([r, a]) => { c.fillStyle = paint([255, 217, 188], a * glow); c.beginPath(); c.arc(x, land(x), r, 0, 7); c.fill(); }); }
     }
   }
-  // draws only while the sun is moving, so it never drains a phone
-  (function frame() { scene.now += (scene.want - scene.now) * (calm ? 1 : .05); if (Math.abs(scene.now - last) > .0006) { last = scene.now; draw(last); } requestAnimationFrame(frame); })();
+  // draws only for a moment after each answer, then rests, so it never drains a phone
+  let from = 0, began = 0;
+  function frame(now) {
+    const trip = Math.min(1, Math.max(0, (now - began) / 1100)), eased = 1 - (1 - trip) ** 3; scene.now = from + (scene.want - from) * eased;
+    draw(scene.now, trip); if (trip < 1) requestAnimationFrame(frame); else running = false;
+  }
+  let running = false;
+  scene.go = () => { from = scene.now; if (calm) { scene.now = scene.want; draw(scene.now); return; } began = performance.now(); if (!running) { running = true; requestAnimationFrame(frame); } };
+  draw(0); addEventListener('resize', () => { if (last === -1 && !running) { draw(scene.now); last = 0; } });
 }
 
 /* =====================================================================
