@@ -295,11 +295,17 @@ const R={
   svc:"Stay Healthy",svcDesc:"Monthly support as you grow: a 60-minute review of your systems and numbers, fixes as things change and quarterly planning. Two plans, Check-In and Partner.",
   prod:{name:"Fees & Reconciliation Kit",desc:"A fee audit sheet that does the math and a weekly check that every payment landed."}}
 };
+// Dec 28, 2026: business runs well, but few people reach out (question 4, first answer). Get Found fits better than follow-up.
+const QUIET={line:"The business runs well, but not enough people are finding it. Next step: show up where they look, with the right details.",
+  fixes:["Claim your Google Business Profile and fill in every section","Make your name, phone number and hours match everywhere online","Ask your last few customers for an honest Google review"],
+  svc:"Get Found",svcDesc:"Your Google profile, website search basics, local listings and social profiles, set up so people who look for you find the right details.",
+  prod:{name:"Get Found Kit",desc:"What to say to people you already know, how to earn honest reviews and a Google Business Profile checklist."}};
+const report=()=>season()==="grow"&&ans[3]===0?{...R.grow,...QUIET}:R[season()];
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
 function show(id){["start","quiz","gate","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo({top:0,behavior:"smooth"});}
 function renderTeaser(){
-  const s=R[season()];
+  const s=report();
   const lk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   $("teaser").innerHTML=`<span class="k">Your result is ready!</span><h3>Your business is in the <em>${s.name}</em> season</h3><p>${s.line}</p>
    <div class="lock"><div>${lk}<span><strong>Your top 3 fixes</strong><span class="b">${s.fixes[0]}</span></span></div>
@@ -341,7 +347,7 @@ kSubmit("d49dc730-ab5f-4f1c-a607-285127b1f3f7",{firstname:f,email:em,start_timin
 });
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function renderResult(first,timing,bottleneck){
-  const s=R[season()],ready=timing!=="Just exploring";
+  const s=report(),ready=timing!=="Just exploring";
   const call=`<div class="card"><h3>Talk it through with Alex</h3><p class="muted">A free 30 minute call about your business. You'll leave with a clear next step, whether you work with me or not.</p><a class="btn ${ready?"btn-sun":"btn-line"}" href="/book.html" data-track="book_call_click" data-loc="health-check-${s.name}">Book my free call</a></div>`;
   const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><a class="btn btn-sun" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
   $("result").innerHTML=`
@@ -350,7 +356,7 @@ function renderResult(first,timing,bottleneck){
    ${bottleneck?`<p class="heard">You said: "${esc(bottleneck)}" I'll keep that in mind if we talk.</p>`:""}
    <div class="fixes"><h2>Fix these first</h2><ol>${s.fixes.map(x=>`<li>${x}</li>`).join("")}</ol></div>
    <div class="guide"><div class="t"><span class="small">Your free guide</span><h3>${s.guide}</h3><p>${s.guideDesc}</p></div><a class="btn btn-dark" href="${s.url}" target="_blank" rel="noopener" data-track="guide_download" data-guide="${s.guide}" data-loc="health-check-${s.name}">Download the free guide</a></div>
-   <div><h2 style="margin-bottom:8px">Your next step</h2><p class="muted" style="margin-bottom:20px">The best next step right now is <strong style="color:var(--text);font-weight:500">${s.svc}</strong>. ${s.svcDesc} Planning a new product or service too? Ask about Build Right on the call.</p>
+   <div><h2 style="margin-bottom:8px">Your next step</h2><p class="muted" style="margin-bottom:20px">The best next step right now is <strong style="color:var(--text);font-weight:500">${s.svc}</strong>. ${s.svcDesc} ${s.svc==="Grow Smarter"?"Hard to find online? Ask about Get Found on the call.":"Planning a new product or service too? Ask about Build Right on the call."}</p>
    <div class="next rail">${ready?call+prod:prod+call}</div></div>
    <p class="muted small">Your free guide is on its way to your inbox too. Unsubscribe anytime.</p>`;
   show("result");

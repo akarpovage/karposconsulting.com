@@ -169,11 +169,13 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 <script src="/formsave.js"></script>
 <script>
 // Question format: [id, label, type, required, options, help, showIf]
+// Dec 28, 2026: Get Found answers (gf_...) have no HubSpot fields of their own. addGetFound() below puts them in "Anything else".
 const o=a=>a.map(x=>({v:x,t:x}));
 const STACKS=[
  {v:"br",t:"Build Right",d:"Product roadmap plus the project management to build it"},
  {v:"pm",t:"Run Smoother",d:"Your jobs and to-dos in one simple system"},
  {v:"fa",t:"Grow Smarter: leads",d:"Web page, lead capture and automatic follow-up"},
+ {v:"gf",t:"Get Found",d:"Google profile, website search basics, local listings and social profiles"},
  {v:"mp",t:"Grow Smarter: card payments",d:"Card payments set up the right way"}
 ];
 const S={
@@ -220,6 +222,20 @@ const S={
   ["fa_reviews","About how many Google reviews?","select",0,["Under 10","10 to 50","50 to 200","200+"],null,{f:"fa_gbp",in:["Yes"]}],
   ["fa_brand_assets","Link to your logo and brand files","url",0,null,"A Google Drive or Dropbox link works."]
  ]},
+ // Questions marked lacks:["fa"] are skipped when they also picked Grow Smarter, which already asks them.
+ gf:{name:"Get Found",eyebrow:"Get Found",title:"So people find the right details",q:[
+  ["gf_details","How should your business show up everywhere online?","textarea",1,null,"Your exact business name, public phone number, website and hours. We'll make every listing match this."],
+  ["gf_location","Where do customers meet you?","select",1,["At my location","I go to them","Both","Online only"],"Google asks for this. If you go to customers, your address can stay hidden."],
+  ["gf_area","What address or towns should it show?","text",1,null,"A storefront address, or the towns you serve. Leave out your home address if you don't want it public.",{f:"gf_location",in:["At my location","I go to them","Both"]}],
+  ["gf_services","What do you want to be found for?","textarea",1,null,"Your top 3 to 5 services, in the words customers use."],
+  ["gf_profile","Do you have a Google Business Profile?","select",1,["Yes, and I can sign in","Yes, but I can't get into it","No","Not sure"]],
+  ["gf_site","Who manages your website?","select",1,["Me","An employee","A web person or agency","I don't have a website"],null,{f:"ob_stack",lacks:["fa"]}],
+  ["gf_site_contact","Their name and email","text",1,null,"I'll coordinate with them directly.",{f:"gf_site",in:["An employee","A web person or agency"]}],
+  ["gf_page","Does your agreement include a landing page?","select",1,["Yes","No","Not sure"],null,{f:"ob_stack",lacks:["fa"]}],
+  ["gf_page_goal","What should that page get people to do?","text",1,null,"Book a call, ask for a quote, buy something...",{f:"gf_page",in:["Yes"]}],
+  ["gf_social","Links to your social profiles and any listings you know about","textarea",0,null,"Facebook, Instagram, LinkedIn, Yelp, Apple Maps. Old ones too, so we can clean them up."],
+  ["gf_photos","Link to your logo and real photos of your work","url",0,null,"A Google Drive or Dropbox link works."]
+ ]},
  smb:{name:"Setup",eyebrow:"Getting set up",title:"So I can map your setup",q:[
   ["smb_name_options","Business name, plus two backups","text",1,null,"I'll walk you through checking availability together."],
   ["two",[["smb_address_type","Business address you'll use","select",1,["Home address","Virtual office or mailbox","Office or storefront"]],["smb_registered_agent","Registered agent","select",1,["Myself","A registered agent service","Not sure yet"]]]],
@@ -264,8 +280,9 @@ function field(f,inPair){
   const [id,label,type,req,opts,help,show]=f;
   const star=req?' <span class="req" aria-hidden="true">*</span>':' <span class="opt-tag">(optional)</span>';
   const h=help?`<span class="help">${esc(help)}</span>`:"";
-  const cls="q"+(show&&!inPair?" fu":"");
-  const tag=show&&!inPair?'<span class="fu-tag">Follow-up</span>':"";
+  const fu=show&&!inPair&&!show.lacks;
+  const cls="q"+(fu?" fu":"");
+  const tag=fu?'<span class="fu-tag">Follow-up</span>':"";
   const attr=`data-q="${id}"`+(show&&!inPair?" hidden":"");
   if(type==="textarea") return `<div class="${cls}" ${attr}>${tag}<label for="${id}">${esc(label)}${star}</label>${h}<textarea id="${id}" name="${id}"></textarea></div>`;
   if(type==="select") return `<div class="${cls}" ${attr}>${tag}<label for="${id}">${esc(label)}${star}</label>${h}<select id="${id}" name="${id}"><option value="">Choose one</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`;
@@ -294,6 +311,7 @@ function test(c){
   if(Array.isArray(c)) return c.every(test);
   const v=val(c.f);
   if(c.empty) return !v;
+  if(c.lacks) return !v.some(x=>c.lacks.includes(x));
   if(!isShown(c.f)) return false;            // a follow-up to a hidden question stays hidden
   if(c.in) return c.in.includes(v);
   if(c.not) return v!=="" && v.length!==0 && !c.not.includes(v);
@@ -315,7 +333,7 @@ function visible(id){
   return !box.hidden && !(pair&&pair.hidden);
 }
 
-const MIN={kickoff:3,stack:.5,pm:4,fa:3,smb:3,mp:2,access:.5};
+const MIN={kickoff:3,stack:.5,pm:4,fa:3,gf:3,smb:3,mp:2,access:.5};
 function render(){
   rail.innerHTML=order.map((k,n)=>`<span class="${n<i?"done":n===i?"on":""}">${esc(S[k].name)}</span>`).join("");
   [...panel.children].forEach(c=>c.hidden=true);
@@ -361,6 +379,17 @@ function collect(){
   }));
   return out;
 }
+// HubSpot's "What did you sign up for" has no Get Found choice, so it's saved as Grow Smarter ("fa") and spelled out in "Anything else".
+function addGetFound(data){
+  const out={},lines=[];
+  Object.entries(data).forEach(([k,v])=>{if(k.startsWith("gf_"))lines.push(ALL[k][1]+" "+v);else out[k]=v;});
+  const picks=(data.ob_stack||"").split(";");
+  if(!picks.includes("gf"))return out;
+  out.ob_stack=[...new Set(picks.map(v=>v==="gf"?"fa":v))].join(";");
+  const signed=STACKS.filter(s=>picks.includes(s.v)).map(s=>s.t).join(", ");
+  out.ob_anything=[data.ob_anything,"Signed up for: "+signed,...lines].filter(Boolean).join("\n\n");
+  return out;
+}
 form.addEventListener("change",()=>{applyConds();clearBad();err.hidden=true;});
 form.addEventListener("input",e=>{if(e.target.matches("input[type=tel],textarea"))applyConds()});
 // a link like ?stack=pm,fa pre-checks what they signed for
@@ -371,9 +400,9 @@ document.getElementById("next").addEventListener("click",()=>{
   const k=order[i],miss=check(k);
   if(miss){err.textContent="One more thing on this page: "+miss;err.hidden=false;return;}
   clearBad();
-  if(k==="stack"){const picked=val("ob_stack");order=[...BASE,...["smb","br","pm","fa","mp"].filter(x=>picked.includes(x)),...END];}
+  if(k==="stack"){const picked=val("ob_stack");order=[...BASE,...["smb","br","pm","fa","gf","mp"].filter(x=>picked.includes(x)),...END];}
   if(i<order.length-1){i++;render();prefill();window.scrollTo({top:0,behavior:"smooth"});return;}
-  const data=collect();
+  const data=addGetFound(collect());
   data.onboarding_complete="Yes";
   // the contact record is matched on email: the link's ?email= (the person who signed) wins, otherwise the main contact's email
   data.email=SIGNER||data.ob_main_email;
