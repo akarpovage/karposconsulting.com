@@ -141,6 +141,7 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 -6px;pointer-ev
 #net.on{visibility:visible;opacity:1;transition:opacity .8s .4s,height 1.3s cubic-bezier(.5,0,.2,1),bottom 1.3s cubic-bezier(.5,0,.2,1)}
 #net>*{position:absolute;width:max-content;transform:translate(-50%,-50%)}
 .task{pointer-events:auto;min-height:48px;padding:8px 18px;border-radius:99px;border:1.5px solid rgba(246,240,232,.45);background:var(--graphite);color:var(--sand);font-weight:500;font-size:16px;line-height:1.2;transition:background .3s,color .3s,box-shadow .3s}
+#net .task{width:146px}#net .task.wide{width:192px}   /* tags facing each other are the same width, so the map stays centered on "You" */
 .task:hover:enabled{border-color:var(--peach)}
 .task[aria-pressed=true],.connected .task{background:var(--sunset) border-box;color:var(--graphite);border-color:transparent;box-shadow:0 0 34px rgba(232,80,74,.5)}
 .task:disabled{cursor:default}
@@ -239,14 +240,15 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   #meet{gap:16px}#intro{grid-template-rows:auto;gap:14px 16px;padding:18px 20px;border-radius:22px}
   #intro img{grid-row:auto;width:88px}#intro .hello{align-self:center}#intro div{grid-column:1/-1;gap:10px}#intro div p{line-height:1.45}
   .split h2{font-size:clamp(27px,5.4vw,40px)}
-  #net{left:12px;right:12px;top:auto;bottom:calc(var(--foot) + 6px);height:36%}
+  #net{left:12px;right:12px;top:auto;bottom:calc(var(--foot) + 6px + var(--lift,0px));height:36%}   /* --lift is set by placeMap() */
+  .split{text-align:center;align-items:center}.week{width:100%}   /* centered over the map, like the other screens */
   #fix.done{bottom:calc(var(--foot) + 40% + 6px)}
   #net.connected{height:calc(36% - 34px);bottom:calc(var(--foot) + 40px + 4%)}   /* lifts off the ground, so the mound and roots show below the tags */
   .week{height:44px;gap:2px}
   .task{font-size:14px;padding:6px 12px;min-height:44px;max-width:138px}
   #you{width:82px;height:82px;font-size:22px;gap:1px}
-  #net small{font-size:11.5px;line-height:14px;white-space:normal}#net .task{padding:7px 10px;max-width:min(122px,31vw);border-radius:18px}
-  #net .task.wide{max-width:min(158px,43vw)}   /* the top and bottom rows have room, so they stay two lines tall */
+  #net small{font-size:11.5px;line-height:14px;white-space:normal}#net .task{padding:7px 8px;width:min(116px,30vw);max-width:none;border-radius:18px}
+  #net .task.wide{width:min(158px,43vw)}   /* the top and bottom rows have room, so they stay two lines tall */
   #rail::before{inset:2px -9px}#rail .fruit{width:9px;height:9px;margin:-4.5px}
   #fit .box,#call .box{grid-template-columns:minmax(0,1fr);border-radius:22px;gap:14px}
   #call .box{padding:16px 18px}#call dl{gap:8px;padding:14px}
@@ -283,10 +285,10 @@ footer{position:fixed;z-index:5;inset:auto 0 0;height:var(--foot);padding:0 max(
   body{font-size:15px}h1,h2,.split h2,#fit h2,#call h2,#meet h2{font-size:25px}
   #welcome{padding-top:0;gap:10px}.split>*+*{margin-top:10px}.primary,#welcome form .primary{min-height:44px}
   footer{padding-bottom:6px}#rail{height:44px}.step{width:44px;height:44px}
-  .task{font-size:13px;min-height:44px;padding:4px 10px}#net small{font-size:11px;line-height:13px}#you{width:70px;height:70px;font-size:20px}
+  .task{font-size:13px;min-height:44px;padding:4px 8px}#net .task{width:112px}#net .task.wide{width:150px}#net small{font-size:11px;line-height:13px}#you{width:70px;height:70px;font-size:20px}
   #trail{height:250px;margin:8px auto 76px}.stop div{padding:9px 11px;font-size:13px}.stop strong{font-size:17px}.week{height:18px}#intro{padding:14px 20px}#intro img{width:110px}
 }
-@media(max-width:350px){#net .task{font-size:13px;padding:6px 7px}#net .task.wide{max-width:47vw}#net small{font-size:10.5px}.logo{font-size:21px}.out{gap:4px}.action{font-size:13px}#net.connected{height:37%!important;bottom:calc(var(--foot) + 8px)!important}header{padding:0 12px}.action{padding:0 11px}.split h2{font-size:24px!important}}
+@media(max-width:350px){#net .task{font-size:13px;padding:6px 5px}#net .task.wide{width:45vw}#net small{font-size:10.5px}.logo{font-size:21px}.out{gap:4px}.action{font-size:13px}#net.connected{height:37%!important;bottom:calc(var(--foot) + 8px)!important}header{padding:0 12px}.action{padding:0 11px}.split h2{font-size:24px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}#trail path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -428,12 +430,12 @@ const sunrise = {day:.5};   // what "Connect the systems" does to the sky; the s
 /* Tasks on the map, with their place as a percent of the map area */
 /* "without" = how it waits on the owner. "withSystems" = what it looks like once the systems run it. */
 const tasks = [
-  {name:'New leads',          x:24, y:14, without:'need your reply',     withSystems:'followed up for you'},
-  {name:'Quotes',             x:76, y:14, without:'wait on you to send', withSystems:'sent and tracked'},
-  {name:'The schedule',       x:86, y:50, without:'lives in your head',  withSystems:'everyone sees it'},
-  {name:'Team tasks',         x:74, y:86, without:'need your OK',        withSystems:'already assigned'},
-  {name:'Customer questions', x:26, y:86, without:'all come to you',     withSystems:'answered in one place'},
-  {name:'Invoices',           x:14, y:50, without:'wait on you',         withSystems:'paid and tracked'},
+  {name:'New leads',          x:25, y:14, without:'need your reply',     withSystems:'followed up for you'},
+  {name:'Quotes',             x:75, y:14, without:'wait on you to send', withSystems:'sent and tracked'},
+  {name:'The schedule',       x:85, y:50, without:'lives in your head',  withSystems:'everyone sees it'},
+  {name:'Team tasks',         x:75, y:86, without:'need your OK',        withSystems:'already assigned'},
+  {name:'Customer questions', x:25, y:86, without:'all come to you',     withSystems:'answered in one place'},
+  {name:'Invoices',           x:15, y:50, without:'wait on you',         withSystems:'paid and tracked'},
 ];
 
 /* The root drawing for each service, the same ones as the service pages. Made by make_roots_and_fruit.py in Drive. */
@@ -450,7 +452,7 @@ const playbooks = {
   'Grow Smarter': {link:'playbook-grow-smarter', has:'covers leads, follow-up and payments, with 3 kits inside.'},
 };
 const services = [
-  {says:"We're running, but it's messy", name:'Run Smoother', plain:'Project management and operations setup', does:'We put your projects in Asana and plan the work in sprints. A sprint is a two-week block of work with a set list of what gets done.'},
+  {says:"We're running, but it's messy", name:'Run Smoother', plain:'Project management and operations setup', does:'We put every project, job and to-do in one easy place, so you and your team always know what\'s next. Keep the tool you like, or I\'ll recommend one.'},
   {says:"I'm ready for more customers", name:'Grow Smarter', plain:'Lead capture, follow-up and payments setup', does:'We connect your lead form, your follow-up and your payments, so a new lead gets an answer without you typing it.'},
   {says:"I'm launching something new", name:'Build Right', plain:'Plan and launch a new product or service', does:'We turn the idea into a roadmap and a project plan, so you know what gets built first, who does it and when.'},
   {says:"It's set up and I want to keep it healthy", name:'Stay Healthy', plain:'Monthly support for your systems and numbers', does:'I check your numbers and systems every month, and we fix what needs fixing. Cancel anytime.'},
@@ -612,7 +614,7 @@ function render() {
   find('#marker').style.top = hillHeight(railSpot(scene)) + 'px';
   showOpen();
   railButtons.forEach((button, i) => i === scene ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'));
-  remember(); requestAnimationFrame(checkMore);
+  remember(); requestAnimationFrame(checkMore); placeMap();
   find('#back').disabled = scene === 0;
   find('#next').disabled = scene === scenes.length - 1;
 }
@@ -672,6 +674,23 @@ function checkMore() {
 }
 find('#more button').onclick = () => { const el = current(); el.scrollBy({top:el.clientHeight * .7, behavior:smooth}); };
 addEventListener('resize', checkMore);
+
+/* Phones: centers the map in the space between the button and the progress line, with room below for the note */
+let lift = 0, liftFor = '';
+function placeMap() {
+  const net = find('#net'), id = scenes[visitor.scene].id, key = id + innerWidth + 'x' + innerHeight;
+  let next = 0;
+  if (id === 'test' && matchMedia('(max-width:860px) and (min-height:481px)').matches) {
+    const tall = net.offsetHeight, foot = find('footer').getBoundingClientRect().top;
+    const below = 6 + tall * .14 - 23, above = foot - 6 - tall * .86 - 23 - find('#test .primary').getBoundingClientRect().bottom;
+    next = Math.max(0, Math.min(Math.max((above - below) / 2, 62 - below), above - 14));
+    if (key === liftFor) next = Math.min(lift, next);   // tapping a tag never makes the map jump up
+  }
+  lift = next; liftFor = key;
+  net.style.setProperty('--lift', Math.round(lift) + 'px');
+}
+addEventListener('resize', placeMap);
+if (document.fonts) document.fonts.ready.then(() => { liftFor = ''; placeMap(); });
 const watchSize = new ResizeObserver(checkMore);          // catches the fonts and the photo arriving late
 scenes.forEach(s => { const el = document.getElementById(s.id); el.addEventListener('scroll', checkMore, {passive:true}); [...el.children].forEach(child => watchSize.observe(child)); });
 // After they pick, bring the answer into view if it landed below the screen
