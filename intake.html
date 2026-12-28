@@ -177,7 +177,7 @@ footer{position:sticky;bottom:0;padding:26px max(3vw,14px) max(14px,env(safe-are
    needed   1 = must answer, 0 = can skip, "x" = nice to know: asked only in the extra round at the end
             {must:rule} = must answer when the rule is true, otherwise can skip
             {core:rule} = must answer when the rule is true, otherwise saved for the extra round
-   only-if  {f:"name",in:[...]} | {f,not:[...]} | {f,has:[...]} | {f,lacks:[...]} | {f,unless:[...]} | {f,empty:true} | {noTopic:"pm"} | {nothing:true}
+   only-if  {f:"name",in:[...]} | {f,not:[...]} | {f,has:[...]} | {f,lacks:[...]} | {f,unless:[...]} | {f,empty:true} | {noTopic:"pm"} | {nothing:true} | {topic:"web"}
             a list means all must be true; {any:[...]} means one is enough
    The names and answers must match HubSpot exactly. The questions can be reworded freely.
    A screen is one question, or {title, help, ask:[questions]} for short ones that belong together.
@@ -185,7 +185,7 @@ footer{position:sticky;bottom:0;padding:26px max(3vw,14px) max(14px,env(safe-are
 const o = list => list.map(a => a.v ? a : {v:a, t:a});   // v is what HubSpot stores, t is what they read
 const needs = {   // what they can ask for help with, and the group of questions it opens
   smb:'Start or set up my business right', br:'Plan and launch a new product, service or program', pm:'Get organized so things stop slipping',
-  fa:'Capture leads and follow up automatically', mp:'Take card payments, or pay less to take them', unsure:"I'm not sure yet",
+  web:'Build a landing page and get found online', fa:'Capture leads and follow up automatically', mp:'Take card payments, or pay less to take them', unsure:"I'm not sure yet",
 };
 const apps = ['Asana','Monday.com','Trello','ClickUp','Jobber / ServiceTitan / similar'];
 const work = ['Working with customers','Selling and closing','Doing the work itself (the craft)','Leading and training the team','Coming up with ideas','Marketing and posting','Numbers and money','Planning and organizing','Admin and paperwork','Following up with people','Tech and software'];
@@ -200,6 +200,7 @@ start:[
 triage:[
   ['tri_pm',"Jobs, tasks or my team's work fall through the cracks.",'one',1,sounds,'Does this sound like you?'],
   ['tri_fa','Leads come in, but follow-up is slow or inconsistent.','one',1,sounds,'Does this sound like you?'],
+  ['tri_web',"People can't find me online, or my website doesn't bring in work.",'one',1,sounds,'Does this sound like you?'],
   ['tri_smb',"My business isn't fully set up (LLC, bank, books, contracts).",'one',1,sounds,'Does this sound like you?'],
   ['tri_mp',"I take cards and think I'm paying too much.",'one',1,sounds,'Does this sound like you?'],
   ['tri_br','I have an idea for a new product or service, but no clear plan to build it.','one',1,sounds,'Does this sound like you?'],
@@ -232,6 +233,16 @@ pm:[
 cracks:[   // asked up front when nothing on the quick check was a yes, so there's still something to work from
   ['pm_dropped_balls','Where do things fall through the cracks?','long',{core:{nothing:true}},null,'Follow-ups, scheduling, invoices, something else. One example is plenty.'],
 ],
+online:[   // the website questions, for anyone who picks the landing page or lead follow-up
+  // web_ questions have no HubSpot field of their own. addOnline() below puts them in "Anything else".
+  ['web_needs','What do you need online?','many',1,o(['A landing page or website','Google Business Profile','Showing up in Google search','Social media profiles','Marketing advice','Not sure yet']),'Pick everything that fits.',{topic:'web'}],
+  ['web_goal','What should people do when they land on your page?','one',1,['Call or text me','Fill out a form','Book a time','Buy something','Not sure yet'],null,{f:'web_needs',has:['A landing page or website']}],
+  ['fa_have','What do you already have that works?','many',1,o([site,siteForm,'Customer list or CRM','Automatic follow-up emails or texts','Review requests','Online booking','None of these yet']),"I'll only quote the pieces you need."],
+  ['fa_website_platform','What is your website built on?','one',1,['Wix','Squarespace','WordPress','GoDaddy','Shopify','Custom',"Don't know"],null,{f:'fa_have',has:[site]}],
+  ['fa_domain_owned','Do you own a domain name (yourbusiness.com)?','one',1,['Yes','No','Not sure'],null,{f:'fa_have',lacks:[site]}],
+  ['fa_site_form','Where do your form submissions go?','one',1,['My email','A CRM',"Don't know"],null,{f:'fa_have',has:[siteForm]}],
+  ['fa_copy_help','Do you want help with the words (website, emails, ads)?','one',{core:{topic:'web'}},['Yes, write it for me','Help me polish what I have',"No, I've got it"]],
+],
 fa:[
   ['fa_lead_sources','Where do your leads come from, or where will they?','many',1,o(['Referrals','Google','Facebook / Instagram','Website form','Phone calls','Walk-ins','Ads',marketplace])],
   ['fa_ad_spend','What do you spend on ads each month?','one',1,['Under $500','$500 to $2K','$2K to $5K','$5K+'],null,{f:'fa_lead_sources',has:['Ads']}],
@@ -245,13 +256,8 @@ fa:[
   ['fa_crm_other','Which system do you use, and do you like it?','line',1,null,null,{f:'fa_crm',in:['Other customer system']}],
   ['fa_hubspot_tier','Which HubSpot plan are you on?','one',1,['Free','Starter','Professional',"Don't know"],null,{f:'fa_crm',in:['HubSpot']}],
   ['fa_past_customers','About how many past customers do you have?','one',1,['Under 50','50 to 250','250 to 1,000','1,000+',"Don't know"],'A simple email to past customers is often the fastest win.',[{f:'fa_crm',in:['Nowhere consistent','Spreadsheet','Phone contacts']},open]],
-  ['fa_have','What do you already have that works?','many',1,o([site,siteForm,'Customer list or CRM','Automatic follow-up emails or texts','Review requests','Online booking','None of these yet']),"I'll only quote the pieces you need."],
-  ['fa_website_platform','What is your website built on?','one',1,['Wix','Squarespace','WordPress','GoDaddy','Shopify','Custom',"Don't know"],null,{f:'fa_have',has:[site]}],
-  ['fa_domain_owned','Do you own a domain name (yourbusiness.com)?','one',1,['Yes','No','Not sure'],null,{f:'fa_have',lacks:[site]}],
-  ['fa_site_form','Where do your form submissions go?','one',1,['My email','A CRM',"Don't know"],null,{f:'fa_have',has:[siteForm]}],
   ['fa_ad_platforms','Which ad platforms do you use?','line','x',null,null,{f:'fa_lead_sources',has:['Ads']}],
   ['fa_close_rate','Out of 10 leads, about how many become customers?','one','x',['0 to 1','2 to 3','4 to 5','6+',"Don't know"],null,{f:'leads_per_month',not:["Don't know",'Not open yet']}],
-  ['fa_copy_help','Do you want help with the words (website, emails, ads)?','one','x',['Yes, write it for me','Help me polish what I have',"No, I've got it"]],
   ['fa_wish_automation','If one thing happened automatically, what would it be?','long','x'],
 ],
 br:[
@@ -430,18 +436,21 @@ function val(name) {
 }
 // "Yes" on the quick check opens a group. If nothing is a clear yes, "Somewhat" does.
 function topics() {
-  const picked = val('services_interest'), all = ['smb','br','pm','fa','mp'], unsure = picked.includes('unsure');
+  const picked = val('services_interest'), all = ['smb','br','pm','web','fa','mp'], unsure = picked.includes('unsure');
   let list = all.filter(k => picked.includes(k) || (unsure && val('tri_' + k) === 'Yes'));
   if (unsure && !list.length) list = all.filter(k => val('tri_' + k) === 'Somewhat');
   return list;
 }
 const nothingClear = () => val('services_interest').length > 0 && !topics().length;
-function groups() { const t = topics(); return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...t, ...(t.includes('pm') || nothingClear() ? ['cracks'] : []), 'decide','contact','you','finish']; }
+// the landing page and lead follow-up share the website questions, so those get asked once
+const topicGroups = t => t.flatMap(k => k === 'web' ? ['online'] : k === 'fa' && !t.includes('web') ? ['online','fa'] : [k]);
+function groups() { const t = topics(); return ['hello','start', ...(val('services_interest').includes('unsure') ? ['triage'] : []), 'goals','business', ...topicGroups(t), ...(t.includes('pm') || nothingClear() ? ['cracks'] : []), 'decide','contact','you','finish']; }
 function applies(name) { const f = fields[name]; return groups().includes(f.group) && (!f.only || test(f.only)); }
 function test(rule) {
   if (Array.isArray(rule)) return rule.every(test);
   if (rule.any) return rule.any.some(test);
   if (rule.nothing) return nothingClear();
+  if (rule.topic) return topics().includes(rule.topic);
   if (rule.noTopic) return !topics().includes(rule.noTopic);
   const v = val(rule.f);
   if (rule.empty) return !v;
@@ -550,19 +559,26 @@ more.onclick = () => {
 /* =====================================================================
    6. SENDING IT TO HUBSPOT, AND THE THANK-YOU
    ===================================================================== */
-const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smoother', fa:'Grow Smarter', mp:'Grow Smarter'};   // for Alex in HubSpot; never shown here
+const serviceNames = {smb:'Start Strong Playbook', br:'Build Right', pm:'Run Smoother', web:'Grow Smarter (landing page and online presence)', fa:'Grow Smarter', mp:'Grow Smarter'};   // for Alex in HubSpot; never shown here
 function collect() {
   const out = {};
   Object.keys(fields).forEach(name => { if (!applies(name)) return; const v = val(name); if (v.length) out[name] = Array.isArray(v) ? v.join(';') : v; });
   // answers they already gave another way, so HubSpot has no blanks
   if (out.years_in_business === 'Not started yet') { out.annual_revenue_range = 'Not started yet'; out.leads_per_month = 'Not open yet'; }
   if (out.fa_have && !out.fa_have.includes(site)) out.fa_website_platform = 'No website';
-  return out;
+  return addOnline(out);
+}
+// HubSpot has no "web" choice, so it's saved as Grow Smarter ("fa"). What they need online goes at the end of "Anything else".
+function addOnline(out) {
+  const {web_needs, web_goal, tri_web, ...rest} = out;
+  if (rest.services_interest) rest.services_interest = [...new Set(rest.services_interest.split(';').map(v => v === 'web' ? 'fa' : v))].join(';');
+  if (topics().includes('web')) rest.anything_else = [rest.anything_else, 'Wants help online: ' + web_needs.split(';').join(', ') + (web_goal ? '. Page goal: ' + web_goal : '')].filter(Boolean).join('\n\n');
+  return rest;
 }
 function send() {
   const data = collect();
   // lead_source is left alone here so the way they first found Karpos is kept. The Form Router zap fills it in if it's blank.
-  data.form_version = '2026-12-24';
+  data.form_version = '2026-12-27';
   data.submitted_at = new Date().toISOString();
   data.services_named = [...new Set(topics().map(t => serviceNames[t]))].join('; ') || 'Not sure yet';
   next.disabled = true; next.textContent = 'Sending...'; more.hidden = true;
