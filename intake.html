@@ -434,7 +434,7 @@ const extraRound = make('input'); extraRound.type = 'checkbox'; extraRound.name 
 
 // fill in what we know
 Object.entries(known).forEach(([name, value]) => { form.elements[name].value = value; });
-const welcomeNeed = {'Build Right':'br', 'Run Smoother':'pm', 'Grow Smarter':'fa'}[welcome.service];
+const welcomeNeed = {'Build Right':'br', 'Run Smoother':'pm', 'Grow Smarter':'fa', 'Get Found':'web'}[welcome.service];
 if (welcomeNeed) form.querySelector(`[name=services_interest][value=${welcomeNeed}]`).checked = true;
 if (Array.isArray(welcome.picks) && welcome.picks.length) form.elements.biggest_bottleneck.value = `These wait on me right now: ${welcome.picks.join(', ').slice(0, 200)}.`;
 if (referrer) { form.querySelector('[name=heard_about][value=Referral]').checked = true; form.elements.referred_by.value = referrer; }
