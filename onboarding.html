@@ -159,7 +159,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   <div class="panel result" id="done" hidden>
     <span class="eyebrow">Thank you</span>
     <h2>You're all set.</h2>
-    <p class="muted">Alex reviews this before kickoff and sends your Asana project and first-week plan.</p>
+    <p class="muted">Alex reviews this before kickoff and sends your project and first-week plan.</p>
   </div>
 
   <p class="foot">Karpos Consulting · Business consulting, built to last. · Never include passwords, bank account numbers, card numbers, EINs or Social Security numbers in this form.</p>
@@ -206,7 +206,7 @@ const S={
   ["two",[["pm_sops","Are your processes written down?","select",0,["Not at all","A few","Most","All of them"]],["pm_system_owner","Who will own the system after handoff?","text",1]]],
   ["pm_sop_first","Which process should we document first?","text",0,null,null,{f:"pm_sops",in:["Not at all","A few"]}],
   ["pm_protected_time","Do you protect your best working hours on your calendar?","select",0,["Yes, they're blocked","Sometimes","No, they get eaten"]],
-  ["pm_asana","Do you have an Asana account?","select",1,["No, help me set one up","Yes, free plan","Yes, paid plan"]],
+  ["pm_asana","If we use Asana for your tasks, do you already have an account?","select",1,["No, help me set one up","Yes, free plan","Yes, paid plan"]],
   ["pm_asana_admin","Who is the admin on it?","text",0,null,"You'll add Alex as a member from inside Asana. No passwords needed.",{f:"pm_asana",in:["Yes, free plan","Yes, paid plan"]}]
  ]},
  fa:{name:"Leads",eyebrow:"Grow Smarter",title:"So leads land in one place and get followed up",q:[
