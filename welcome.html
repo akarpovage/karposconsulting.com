@@ -583,8 +583,8 @@ function render() {
   find('#nice').textContent = first ? `Nice to meet you, ${first}. I'm Alex.` : "Nice to meet you. I'm Alex.";
   find('#count').textContent = picks.length ? `${picks.length} of ${tasks.length} would have to wait for you.` : 'Tap anything that would have to wait for you.';
   find('#picked').textContent = picks.length
-    ? `You picked ${picks.length} of ${tasks.length}. Right now, ${picks.length === 1 ? 'that waits' : 'those all wait'} on you. It's the most common problem I see.`
-    : "Right now, the work waits on you. It's the most common problem I see.";
+    ? `You picked ${picks.length} of ${tasks.length}. Right now, ${picks.length === 1 ? 'that waits' : 'those all wait'} on you.`
+    : "Right now, the work waits on you.";
   find('#fixText').textContent = connected
     ? 'We set up the systems together, and all of this runs in the background.'
     : 'Right now, nothing moves until you get to it. Connect the systems and see what changes.';

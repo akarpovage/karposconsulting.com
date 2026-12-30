@@ -55,7 +55,7 @@ document.getElementById('page').innerHTML = `
     <div class="many"><span>Read our story</span><span>See services</span><span>Follow us</span><span>Contact</span></div>
     <div class="proof" data-part="proof"><svg aria-hidden="true"><use data-art/></svg><svg aria-hidden="true" data-crop preserveAspectRatio="xMidYMid slice"><use data-art width="640" height="260"/></svg><span>A real customer review goes here</span></div>
     <div class="area" data-part="area" data-t="area"></div></div></div>
-  <div><div class="intro"><h2>A landing page has one job</h2><p id="sitecopy" aria-live="polite"></p></div>
+  <div><div class="intro"><h2>What a landing page does</h2><p id="sitecopy" aria-live="polite"></p></div>
     <div class="switch" style="margin-top:18px" id="siteswitch"><button aria-pressed="false" data-v="regular">Regular website</button><button aria-pressed="true" data-v="landing">Landing page</button></div>
     <div class="points" id="points"></div></div>
 </div></section>

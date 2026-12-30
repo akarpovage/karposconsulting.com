@@ -352,7 +352,7 @@ function renderResult(first,timing,bottleneck){
   const prod=`<div class="card"><span class="muted small">Want to start on your own?</span><h3>${s.prod.name}</h3><p class="muted">${s.prod.desc}</p><a class="btn btn-sun" href="resources.html" data-track="resource_click" data-loc="health-check-${s.name}">See it in the resource library</a></div>`;
   $("result").innerHTML=`
    <div class="r-hero"><span class="kicker">${esc(first)}, your business is in</span><h1>The <em>${s.name}</em> season</h1><p>${s.line}</p></div>
-   <p class="muted small" style="border-left:3px solid #E8504A;padding-left:12px">You're not alone. ${s.proof} <span style="opacity:.8">(${s.src})</span></p>
+   <p class="muted small" style="border-left:3px solid #E8504A;padding-left:12px">${s.proof} <span style="opacity:.8">(${s.src})</span></p>
    ${bottleneck?`<p class="heard">You said: "${esc(bottleneck)}" I'll keep that in mind if we talk.</p>`:""}
    <div class="fixes"><h2>Fix these first</h2><ol>${s.fixes.map(x=>`<li>${x}</li>`).join("")}</ol></div>
    <div class="guide"><div class="t"><span class="small">Your free guide</span><h3>${s.guide}</h3><p>${s.guideDesc}</p></div><a class="btn btn-dark" href="${s.url}" target="_blank" rel="noopener" data-track="guide_download" data-guide="${s.guide}" data-loc="health-check-${s.name}">Download the free guide</a></div>
